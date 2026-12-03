@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-subtle: #F3F1EC;
+  --border: #E5E2DC;
+  --fg: #18181B;
+  --muted: #52525B;
+  --accent: #18181B;
+  --accent-fg: #FAF9F6;
+
+  --optimal: #15803D;
+  --optimal-bg: #ECFDF3;
+  --standard: #B45309;
+  --standard-bg: #FFFBEB;
+  --alert: #B91C1C;
+  --alert-bg: #FEF2F2;
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #09090B;
+  --surface: #121215;
+  --surface-subtle: #18181C;
+  --border: #27272A;
+  --fg: #F4F4F5;
+  --muted: #A1A1AA;
+  --accent: #F4F4F5;
+  --accent-fg: #09090B;
+
+  --optimal: #4ADE80;
+  --optimal-bg: #052E16;
+  --standard: #FBBF24;
+  --standard-bg: #2E1A04;
+  --alert: #F87171;
+  --alert-bg: #350B0B;
+
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area support for standalone iOS PWA bottom nav */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body,
+  .dark {
+    background: #ffffff !important;
+    color: #111111 !important;
+    color-scheme: light !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
