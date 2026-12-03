@@ -1,0 +1,18 @@
+# Protocol 0 - Cursor IDE Rules
+
+Follow @AGENTS.md and @SPEC.md as the single source of truth.
+
+## Architecture & Principles
+- Local-first, offline-first PWA. ZERO backend in V1.
+- Strict monorepo: `packages/core` (pure TypeScript, zero DOM/React imports) and `apps/web` (React, Vite, Tailwind CSS, shadcn/ui, Dexie.js).
+- All calculations, thresholds, and datasets must originate from `@protocol0/core`.
+
+## Coding Standards
+- TypeScript strict mode with `noUncheckedIndexedAccess: true`.
+- Functional programming preferred for deterministic calculations.
+- Always apply `tabular-nums` via CSS classes for numerical data, lab results, and dosages.
+
+## Prohibitions
+- DO NOT introduce external telemetry, analytics, or third-party font CDNs.
+- DO NOT use UI libraries other than shadcn/ui and Tailwind CSS.
+- NEVER store lab values in SI units internally; normalize to conventional units.
