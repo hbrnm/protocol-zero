@@ -1,0 +1,223 @@
+{
+  "app": {
+    "name": "Protocol 0",
+    "tagline": "Protocoale de sănătate și longevitate bazate pe dovezi umane. Zero costuri, zero marketing.",
+    "disclaimer": "Instrument strict educațional. Nu oferă diagnostic medical, prescripții sau tratament. Discută valorile anormale cu medicul."
+  },
+  "nav": {
+    "plan": "Plan",
+    "labs": "Analize",
+    "supplements": "Suplimente",
+    "protocols": "Protocoale",
+    "settings": "Setări"
+  },
+  "common": {
+    "optimal": "Optim preventiv",
+    "standard": "Standard laborator",
+    "outOfRange": "În afara limitelor",
+    "save": "Salvează",
+    "cancel": "Anulează",
+    "reset": "Resetează",
+    "delete": "Șterge",
+    "export": "Exportă",
+    "import": "Importă",
+    "days": "zile",
+    "week": "Săptămâna",
+    "perDay": "/ zi",
+    "perWeek": "/ săpt.",
+    "capsules": "capsule"
+  },
+  "plan": {
+    "title": "Plan Progresiv",
+    "subtitle": "Construiește baza înainte de optimizări avansate.",
+    "levels": {
+      "1": {
+        "title": "Nivel 1 — Fundația",
+        "timeframe": "Zilele 1–30",
+        "summary": "Ritmul circadian, somnul profund și mișcarea zilnică de bază."
+      },
+      "2": {
+        "title": "Nivel 2 — Structura",
+        "timeframe": "Lunile 2–3",
+        "summary": "Adaugă antrenamentul de forță, Zona 2, diversitatea plantelor și expunerea la frig."
+      },
+      "3": {
+        "title": "Nivel 3 — Optimizare",
+        "timeframe": "Peste 3 luni",
+        "summary": "VO2 max (4×4), stres termic regulat, FMD trimestrial și monitorizare analize."
+      }
+    },
+    "anchors": {
+      "morning_light": {
+        "title": "Lumină naturală dimineața",
+        "detail": "10–15 min afară (nu prin geam) în prima oră după trezire."
+      },
+      "early_dinner": {
+        "title": "Ultima masă cu 3h înainte de somn",
+        "detail": "Oprește alimentația seara pentru puls nocturn scăzut și somn profund."
+      },
+      "cool_sleep": {
+        "title": "7–9 ore somn în cameră răcoroasă",
+        "detail": "Dormitor la 18–19°C și întuneric complet."
+      },
+      "daily_walk": {
+        "title": "Mers alert 30 min",
+        "detail": "Mișcare zilnică de intensitate joasă pentru control glicemic."
+      },
+      "strength_training": {
+        "title": "Antrenament de forță",
+        "detail": "3–4 sesiuni/săptămână (Upper/Lower) pentru masă musculară și miokine."
+      },
+      "zone2_150": {
+        "title": "Cardio Zona 2 (150 min cumulat)",
+        "detail": "3–5 blocuri la ritm constant în care poți purta o conversație."
+      },
+      "thirty_plants": {
+        "title": "30 alimente vegetale diferite",
+        "detail": "Legume, fructe, verdețuri, condimente, nuci, semințe și leguminoase."
+      },
+      "cold_exposure": {
+        "title": "Expunere la frig (~11 min total)",
+        "detail": "Duș rece 2–3 min dimineața (separat de antrenamentul de forță)."
+      },
+      "norwegian_4x4": {
+        "title": "Protocol Norvegian 4×4",
+        "detail": "4 min efort intens (85–95% puls max) + 3 min mers ușor × 4."
+      },
+      "sauna_heat": {
+        "title": "Saună sau căldură (15–20 min)",
+        "detail": "3–4 sesiuni/săptămână la 80–100°C (sau baie fierbinte ~40°C)."
+      },
+      "fmd_quarterly": {
+        "title": "Ciclu FMD DIY (5 zile)",
+        "detail": "1 ciclu de 5 zile per trimestru pentru autofagie și resetare metabolică."
+      },
+      "lab_checkup": {
+        "title": "Panou analize preventive",
+        "detail": "Verificare semestrială/anuală a markerilor inflamatori și metabolici."
+      },
+      "slow_breathing": {
+        "title": "Respirație lentă 4–6 (5–10 min)",
+        "detail": "4 secunde inspir nazal, 6 secunde expir lent pentru activarea nervului vag."
+      }
+    }
+  },
+  "labs": {
+    "title": "Decodor Analize",
+    "subtitle": "Compară valorile tale cu țintele preventive optime, 100% offline.",
+    "categories": {
+      "inflammation_liver": "Inflamație cronică și ficat",
+      "metabolic_glycemic": "Sănătate metabolică și glicemie",
+      "lipids_micronutrients": "Profil lipidic avansat și micronutrienți"
+    },
+    "preDraw": {
+      "title": "3 reguli înainte de recoltare",
+      "rule1": "Fără antrenament greu cu 48h înainte (crește fals hs-CRP, TGP și feritina).",
+      "rule2": "Așteaptă 2 săptămâni după orice răceală sau infecție.",
+      "rule3": "Post de 10–12 ore doar cu apă, fără cafea, recoltare între 7:30 și 9:30."
+    },
+    "biomarkers": {
+      "hsCrp": {
+        "name": "hs-CRP (Proteina C-reactivă înalt sensibilă)",
+        "note": "Cel mai bun marker al inflamației sistemice de grad scăzut."
+      },
+      "homocysteine": {
+        "name": "Homocisteină",
+        "note": "Inflamație vasculară și status B12 / folat."
+      },
+      "ferritin": {
+        "name": "Feritină",
+        "note": "Depozitul de fier, dar și reactant inflamator acut. Interpretează în funcție de sex."
+      },
+      "ggt": {
+        "name": "GGT (Gama-GT)",
+        "note": "Marker hepatic și indicator al stresului oxidativ."
+      },
+      "alt": {
+        "name": "TGP (ALT)",
+        "note": "Valori peste 25–30 U/L pot semnala început de încărcare grasă a ficatului."
+      },
+      "fastingGlucose": {
+        "name": "Glicemie à jeun",
+        "note": "Nivelul glucozei pe nemâncate."
+      },
+      "fastingInsulin": {
+        "name": "Insulină bazală (à jeun)",
+        "note": "Cel mai timpuriu semnal de rezistență la insulină (crește cu ani înaintea glicemiei)."
+      },
+      "homaIr": {
+        "name": "Indice HOMA-IR (calculat)",
+        "note": "Calculat automat din glicemie și insulina bazală: (Glicemie × Insulină) / 405."
+      },
+      "hba1c": {
+        "name": "HbA1c (Hemoglobină glicozilată)",
+        "note": "Media glicemiei din ultimele 3 luni."
+      },
+      "uricAcid": {
+        "name": "Acid uric",
+        "note": "Motor direct al inflamației și rezistenței la insulină când este crescut."
+      },
+      "apoB": {
+        "name": "ApoB (Apolipoproteina B)",
+        "note": "Numărul exact de particule aterogene — cel mai precis predictor cardiovascular."
+      },
+      "triglycerides": {
+        "name": "Trigliceride (TG)",
+        "note": "Reflectă excesul energetic și sănătatea metabolică a ficatului."
+      },
+      "hdl": {
+        "name": "HDL Colesterol",
+        "note": "Valori mai mari sunt asociate cu un profil metabolic mai bun."
+      },
+      "tgHdlRatio": {
+        "name": "Raport TG / HDL (calculat)",
+        "note": "Calculat în mg/dL. Indicator rapid al rezistenței la insulină."
+      },
+      "lpA": {
+        "name": "Lp(a) — Lipoproteina (a)",
+        "note": "Factor de risc genetic. Se testează o singură dată în viață."
+      },
+      "vitaminD": {
+        "name": "25-OH Vitamina D",
+        "note": "Esențială pentru imunitate, densitate osoasă și controlul inflamației."
+      }
+    }
+  },
+  "supplements": {
+    "title": "Suplimente & Etichete",
+    "subtitle": "Filtrează hype-ul și verifică concentrația reală la raft.",
+    "tiers": {
+      "all": "Toate",
+      "1": "Nivel 1: Dovezi solide",
+      "2": "Nivel 2: Promițător",
+      "3": "Nivel 3: Marketing"
+    },
+    "calculators": {
+      "omega3": "Calculator Omega-3",
+      "magnesium": "Calculator Magneziu",
+      "vitaminD": "Convertor Vitamina D3"
+    }
+  },
+  "protocols": {
+    "title": "Protocoale & Știință",
+    "subtitle": "Ce protocoale am ales, ce fac biologic și cum le aplici concret.",
+    "tabs": {
+      "overview": "De ce & Știință",
+      "nutrition": "Alimentație",
+      "fmd": "FMD DIY (5 zile)",
+      "routine": "Rutină Săptămânală",
+      "timers": "Cronometre"
+    },
+    "busyWeekLabel": "Mod Săptămână Aglomerată (minim viabil)"
+  },
+  "settings": {
+    "title": "Setări, Date & Manifest",
+    "language": "Limbă",
+    "theme": "Temă vizuală",
+    "units": "Unități analize",
+    "backup": "Suveranitatea datelor (100% local)",
+    "exportJson": "Exportă Backup (.json)",
+    "importJson": "Importă Backup (.json)",
+    "wipeData": "Șterge toate datele locale"
+  }
+}

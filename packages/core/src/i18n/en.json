@@ -1,0 +1,223 @@
+{
+  "app": {
+    "name": "Protocol 0",
+    "tagline": "Human-evidence health and longevity protocols. Zero cost, zero marketing.",
+    "disclaimer": "Strictly educational tool. Does not provide medical diagnosis, prescriptions, or treatment. Discuss abnormal values with a physician."
+  },
+  "nav": {
+    "plan": "Plan",
+    "labs": "Labs",
+    "supplements": "Supplements",
+    "protocols": "Protocols",
+    "settings": "Settings"
+  },
+  "common": {
+    "optimal": "Preventive optimal",
+    "standard": "Lab standard",
+    "outOfRange": "Out of range",
+    "save": "Save",
+    "cancel": "Cancel",
+    "reset": "Reset",
+    "delete": "Delete",
+    "export": "Export",
+    "import": "Import",
+    "days": "days",
+    "week": "Week",
+    "perDay": "/ day",
+    "perWeek": "/ wk",
+    "capsules": "capsules"
+  },
+  "plan": {
+    "title": "Progressive Plan",
+    "subtitle": "Build the foundation before advanced optimizations.",
+    "levels": {
+      "1": {
+        "title": "Level 1 — Foundation",
+        "timeframe": "Days 1–30",
+        "summary": "Circadian alignment, deep sleep, and daily baseline movement."
+      },
+      "2": {
+        "title": "Level 2 — Structure",
+        "timeframe": "Months 2–3",
+        "summary": "Add resistance training, Zone 2 cardio, plant diversity, and cold exposure."
+      },
+      "3": {
+        "title": "Level 3 — Optimization",
+        "timeframe": "Month 3+",
+        "summary": "VO2 max (4×4), regular heat stress, quarterly FMD, and lab monitoring."
+      }
+    },
+    "anchors": {
+      "morning_light": {
+        "title": "Morning natural sunlight",
+        "detail": "10–15 min outdoors (not through glass) within 1 hour of waking."
+      },
+      "early_dinner": {
+        "title": "Last meal 3h before sleep",
+        "detail": "Close eating window early for lower resting heart rate and deeper sleep."
+      },
+      "cool_sleep": {
+        "title": "7–9h sleep in a cool room",
+        "detail": "Bedroom at 18–19°C (65–66°F) and complete darkness."
+      },
+      "daily_walk": {
+        "title": "30 min brisk walk",
+        "detail": "Daily low-intensity movement for glycemic control."
+      },
+      "strength_training": {
+        "title": "Resistance training",
+        "detail": "3–4 sessions/week (Upper/Lower) for muscle mass and anti-inflammatory myokines."
+      },
+      "zone2_150": {
+        "title": "Zone 2 cardio (150 min cumulative)",
+        "detail": "3–5 sessions at a steady conversational pace."
+      },
+      "thirty_plants": {
+        "title": "30 different plant foods",
+        "detail": "Vegetables, fruits, herbs, spices, nuts, seeds, and legumes."
+      },
+      "cold_exposure": {
+        "title": "Cold exposure (~11 min total)",
+        "detail": "2–3 min cold shower in the morning (separated from strength workouts)."
+      },
+      "norwegian_4x4": {
+        "title": "Norwegian 4×4 protocol",
+        "detail": "4 min high effort (85–95% max HR) + 3 min easy walk × 4."
+      },
+      "sauna_heat": {
+        "title": "Sauna or heat stress (15–20 min)",
+        "detail": "3–4 sessions/week at 80–100°C (or hot bath ~40°C)."
+      },
+      "fmd_quarterly": {
+        "title": "DIY FMD cycle (5 days)",
+        "detail": "1 five-day cycle per quarter for deep autophagy and metabolic reset."
+      },
+      "lab_checkup": {
+        "title": "Preventive blood panel",
+        "detail": "Semi-annual or annual check of inflammatory and metabolic markers."
+      },
+      "slow_breathing": {
+        "title": "Slow 4–6 breathing (5–10 min)",
+        "detail": "4 seconds nasal inhale, 6 seconds slow exhale to stimulate the vagus nerve."
+      }
+    }
+  },
+  "labs": {
+    "title": "Lab Decoder",
+    "subtitle": "Compare your results against preventive optimal targets, 100% offline.",
+    "categories": {
+      "inflammation_liver": "Chronic inflammation & liver",
+      "metabolic_glycemic": "Metabolic & glycemic health",
+      "lipids_micronutrients": "Advanced lipids & micronutrients"
+    },
+    "preDraw": {
+      "title": "3 rules before blood draw",
+      "rule1": "No heavy resistance training 48h prior (falsely elevates hs-CRP, ALT, and ferritin).",
+      "rule2": "Wait 2 weeks after any cold or acute infection.",
+      "rule3": "10–12h water-only fast, no coffee, draw between 7:30 and 9:30 AM."
+    },
+    "biomarkers": {
+      "hsCrp": {
+        "name": "hs-CRP (High-Sensitivity C-Reactive Protein)",
+        "note": "Best systemic marker for low-grade chronic inflammation."
+      },
+      "homocysteine": {
+        "name": "Homocysteine",
+        "note": "Vascular inflammation and B12 / folate methylation status."
+      },
+      "ferritin": {
+        "name": "Ferritin",
+        "note": "Iron stores and acute-phase inflammatory reactant. Interpret with biological sex context."
+      },
+      "ggt": {
+        "name": "GGT (Gamma-GT)",
+        "note": "Liver enzyme and sensitive marker of oxidative stress / glutathione demand."
+      },
+      "alt": {
+        "name": "ALT (TGP)",
+        "note": "Values above 25–30 U/L may signal early fatty liver stress."
+      },
+      "fastingGlucose": {
+        "name": "Fasting Glucose",
+        "note": "Baseline blood glucose after 10–12h fast."
+      },
+      "fastingInsulin": {
+        "name": "Fasting Insulin",
+        "note": "Earliest warning sign of insulin resistance (rises years before glucose)."
+      },
+      "homaIr": {
+        "name": "HOMA-IR Index (calculated)",
+        "note": "Computed automatically from fasting glucose and insulin: (Glucose × Insulin) / 405."
+      },
+      "hba1c": {
+        "name": "HbA1c (Glycated Hemoglobin)",
+        "note": "3-month average blood glucose exposure."
+      },
+      "uricAcid": {
+        "name": "Uric Acid",
+        "note": "Direct driver of inflammation and insulin resistance when elevated."
+      },
+      "apoB": {
+        "name": "ApoB (Apolipoprotein B)",
+        "note": "Exact count of atherogenic particles — strongest lipid cardiovascular predictor."
+      },
+      "triglycerides": {
+        "name": "Triglycerides (TG)",
+        "note": "Reflects energy surplus and hepatic metabolic health."
+      },
+      "hdl": {
+        "name": "HDL Cholesterol",
+        "note": "Higher values associate with stronger metabolic health."
+      },
+      "tgHdlRatio": {
+        "name": "TG / HDL Ratio (calculated)",
+        "note": "Computed in mg/dL. Simple proxy for insulin sensitivity."
+      },
+      "lpA": {
+        "name": "Lp(a) — Lipoprotein(a)",
+        "note": "Genetic cardiovascular risk factor. Test once in a lifetime."
+      },
+      "vitaminD": {
+        "name": "25-OH Vitamin D",
+        "note": "Essential for immune regulation, bone density, and inflammation control."
+      }
+    }
+  },
+  "supplements": {
+    "title": "Supplements & Labels",
+    "subtitle": "Filter out marketing hype and verify real potency on the shelf.",
+    "tiers": {
+      "all": "All",
+      "1": "Tier 1: Solid Evidence",
+      "2": "Tier 2: Promising",
+      "3": "Tier 3: Marketing"
+    },
+    "calculators": {
+      "omega3": "Omega-3 Calculator",
+      "magnesium": "Magnesium Calculator",
+      "vitaminD": "Vitamin D3 Converter"
+    }
+  },
+  "protocols": {
+    "title": "Protocols & Science",
+    "subtitle": "Which protocols we chose, what they do biologically, and how to execute them.",
+    "tabs": {
+      "overview": "Why & Science",
+      "nutrition": "Nutrition",
+      "fmd": "DIY FMD (5 Days)",
+      "routine": "Weekly Routine",
+      "timers": "Timers"
+    },
+    "busyWeekLabel": "Busy Week Mode (minimum viable)"
+  },
+  "settings": {
+    "title": "Settings, Data & Manifesto",
+    "language": "Language",
+    "theme": "Theme",
+    "units": "Lab units",
+    "backup": "Data sovereignty (100% local)",
+    "exportJson": "Export Backup (.json)",
+    "importJson": "Import Backup (.json)",
+    "wipeData": "Wipe all local data"
+  }
+}
