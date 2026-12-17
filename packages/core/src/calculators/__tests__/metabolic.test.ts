@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   calculateHomaIr,
+  calculateNlr,
   calculateTgHdlRatio,
   evaluateBiomarker,
   compareLabPanels,
@@ -86,15 +87,6 @@ describe('metabolic calculators', () => {
       expect(evaluateBiomarker('hdl', 50)?.zone).toBe('standard');
       expect(evaluateBiomarker('hdl', 38)?.zone).toBe('out_of_range');
     });
-
-    it('accepts zero only for hs-CRP and Lp(a) and rejects zero for physiological positive-only markers', () => {
-      expect(evaluateBiomarker('hsCrp', 0)?.zone).toBe('optimal');
-      expect(evaluateBiomarker('lpA', 0)?.zone).toBe('optimal');
-      expect(evaluateBiomarker('fastingGlucose', 0)).toBeNull();
-      expect(evaluateBiomarker('hba1c', 0)).toBeNull();
-      expect(evaluateBiomarker('hdl', 0)).toBeNull();
-      expect(evaluateBiomarker('ferritin', 0)).toBeNull();
-    });
   });
 
   describe('evaluateLabPanel', () => {
@@ -137,6 +129,21 @@ describe('metabolic calculators', () => {
       expect(homaRow?.currentConventional).toBe(0.93);
       expect(homaRow?.previousConventional).toBe(2.13);
       expect(homaRow?.deltaConventional).toBe(-1.2);
+    });
+  });
+
+  describe('calculateNlr', () => {
+    it('computes NLR identically for percentages and absolute counts', () => {
+      expect(calculateNlr(56, 34)).toBe(1.65);
+      expect(calculateNlr(3.36, 2.04)).toBe(1.65);
+      expect(calculateNlr(0, 30)).toBeNull();
+      expect(calculateNlr(50, 0)).toBeNull();
+    });
+
+    it('derives nlr automatically inside evaluateLabPanel', () => {
+      const res = evaluateLabPanel({ neutrophils: 66, lymphocytes: 22 });
+      expect(res.derived.nlr).toBe(3);
+      expect(res.evaluations.nlr?.zone).toBe('standard');
     });
   });
 });

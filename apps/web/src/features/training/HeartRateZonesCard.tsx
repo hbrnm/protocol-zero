@@ -6,7 +6,6 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useBloodPressureLogs } from '@/db/hooks';
 import { WEB_UI_COPY } from '@/lib/uiCopy';
-import { parseDecimalInput } from '@/lib/utils';
 
 interface HeartRateZonesCardProps {
   locale: Locale;
@@ -27,12 +26,7 @@ export function HeartRateZonesCard({
   const [userEditedRhr, setUserEditedRhr] = useState(false);
 
   useEffect(() => {
-    const localAge = parseDecimalInput(age);
-    if (profile.age === undefined) {
-      if (age !== '40' && Number.isFinite(localAge)) {
-        setAge('40');
-      }
-    } else if (localAge !== profile.age) {
+    if (profile.age !== undefined) {
       setAge(String(profile.age));
     }
   }, [profile.age]);
@@ -44,8 +38,8 @@ export function HeartRateZonesCard({
   }, [latestRestingHr, userEditedRhr]);
 
   const zones = useMemo(() => {
-    const parsedAge = parseDecimalInput(age);
-    const parsedRhr = restingHr.trim() ? parseDecimalInput(restingHr) : undefined;
+    const parsedAge = Number(age);
+    const parsedRhr = restingHr.trim() ? Number(restingHr) : undefined;
     return calculateHeartRateZones(parsedAge, parsedRhr);
   }, [age, restingHr]);
 

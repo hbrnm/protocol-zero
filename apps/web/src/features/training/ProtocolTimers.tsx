@@ -1,27 +1,86 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw, SkipForward, Volume2, VolumeX } from 'lucide-react';
 import type { Locale, UserProfile } from '@protocol0/core';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { playCue, useWakeLock } from '@/lib/audioWakeLock';
 import { WEB_UI_COPY } from '@/lib/uiCopy';
+import { formatMmSs, useDriftFreeTimer } from '@/lib/useDriftFreeTimer';
 import { cn } from '@/lib/utils';
 import { HeartRateZonesCard } from './HeartRateZonesCard';
-import {
-  formatMmSs,
-  NORWEGIAN_PHASES,
-  resolveNorwegianPosition,
-  useProtocolTimers,
-  type TimerKind,
-} from './TimerContext';
 
-export type { TimerKind } from './TimerContext';
+export type TimerKind = 'breathing' | 'nsdr' | 'norwegian' | 'cold' | 'sauna';
 
 interface ProtocolTimersProps {
   locale: Locale;
   profile: UserProfile;
   onUpdateProfile: (patch: Partial<UserProfile>) => Promise<void>;
   initialTimer?: TimerKind;
+}
+
+interface IntervalPhase {
+  kind: 'warmup' | 'work' | 'recovery' | 'cooldown';
+  durationSec: number;
+  round?: number;
+}
+
+const NORWEGIAN_PHASES: readonly IntervalPhase[] = [
+  { kind: 'warmup', durationSec: 180 },
+  { kind: 'work', durationSec: 240, round: 1 },
+  { kind: 'recovery', durationSec: 180, round: 1 },
+  { kind: 'work', durationSec: 240, round: 2 },
+  { kind: 'recovery', durationSec: 180, round: 2 },
+  { kind: 'work', durationSec: 240, round: 3 },
+  { kind: 'recovery', durationSec: 180, round: 3 },
+  { kind: 'work', durationSec: 240, round: 4 },
+  { kind: 'recovery', durationSec: 180, round: 4 },
+  { kind: 'cooldown', durationSec: 120 },
+];
+
+const NORWEGIAN_TOTAL_SEC = NORWEGIAN_PHASES.reduce((sum, p) => sum + p.durationSec, 0);
+
+function resolveNorwegianPosition(elapsedSec: number): {
+  done: boolean;
+  phaseIdx: number;
+  phaseRemainingSec: number;
+  totalRemainingSec: number;
+} {
+  if (elapsedSec >= NORWEGIAN_TOTAL_SEC) {
+    return {
+      done: true,
+      phaseIdx: NORWEGIAN_PHASES.length - 1,
+      phaseRemainingSec: 0,
+      totalRemainingSec: 0,
+    };
+  }
+  let cursor = 0;
+  for (let i = 0; i < NORWEGIAN_PHASES.length; i += 1) {
+    const p = NORWEGIAN_PHASES[i]!;
+    if (elapsedSec < cursor + p.durationSec) {
+      return {
+        done: false,
+        phaseIdx: i,
+        phaseRemainingSec: cursor + p.durationSec - elapsedSec,
+        totalRemainingSec: NORWEGIAN_TOTAL_SEC - elapsedSec,
+      };
+    }
+    cursor += p.durationSec;
+  }
+  return {
+    done: true,
+    phaseIdx: NORWEGIAN_PHASES.length - 1,
+    phaseRemainingSec: 0,
+    totalRemainingSec: 0,
+  };
+}
+
+function getPhaseStartSec(phaseIndex: number): number {
+  let sum = 0;
+  for (let i = 0; i < phaseIndex && i < NORWEGIAN_PHASES.length; i += 1) {
+    sum += NORWEGIAN_PHASES[i]!.durationSec;
+  }
+  return sum;
 }
 
 export function ProtocolTimers({
@@ -31,60 +90,101 @@ export function ProtocolTimers({
   initialTimer,
 }: ProtocolTimersProps) {
   const copy = WEB_UI_COPY[locale].protocols.timers;
-  const {
-    activeTimer,
-    setActiveTimer,
-    muted,
-    toggleMuted,
-    breathMinutes,
-    setBreathMinutes,
-    coldMinutes,
-    setColdMinutes,
-    saunaMinutes,
-    setSaunaMinutes,
-    breath,
-    norwegian,
-    cold,
-    sauna,
-    skipNorwegianPhase,
-  } = useProtocolTimers();
+  const [activeTimer, setActiveTimer] = useState<TimerKind>(initialTimer ?? 'breathing');
+  const [muted, setMuted] = useState(false);
+
+  const [breathMinutes, setBreathMinutes] = useState<3 | 5 | 10>(5);
+  const [nsdrMinutes, setNsdrMinutes] = useState<10 | 15 | 20>(10);
+  const [coldMinutes, setColdMinutes] = useState<1 | 2 | 3>(2);
+  const [saunaMinutes, setSaunaMinutes] = useState<15 | 20>(15);
+
+  const mutedRef = useRef(muted);
+  mutedRef.current = muted;
+
+  const triggerDoneCue = useMemo(() => () => playCue('done', mutedRef.current), []);
+
+  const breath = useDriftFreeTimer(breathMinutes * 60, triggerDoneCue);
+  const nsdr = useDriftFreeTimer(nsdrMinutes * 60, triggerDoneCue);
+  const norwegian = useDriftFreeTimer(NORWEGIAN_TOTAL_SEC, triggerDoneCue);
+  const cold = useDriftFreeTimer(coldMinutes * 60, triggerDoneCue);
+  const sauna = useDriftFreeTimer(saunaMinutes * 60, triggerDoneCue);
 
   useEffect(() => {
     if (initialTimer) {
       setActiveTimer(initialTimer);
     }
-  }, [initialTimer, setActiveTimer]);
+  }, [initialTimer]);
 
-  // Breathing display helpers
+  useWakeLock(breath.running || nsdr.running || norwegian.running || cold.running || sauna.running);
+
+  // Breathing cues
   const totalBreathCycles = breathMinutes * 6;
   const secInCycle = breath.elapsedSec % 10;
   const breathPhase: 'inhale' | 'exhale' = secInCycle < 4 ? 'inhale' : 'exhale';
   const breathPhaseRemaining = breathPhase === 'inhale' ? 4 - secInCycle : 10 - secInCycle;
   const currentCycleNumber = Math.min(totalBreathCycles, Math.floor(breath.elapsedSec / 10) + 1);
 
-  // Norwegian 4x4 display helpers
+  const lastBreathPhaseRef = useRef<'inhale' | 'exhale' | null>(null);
+  useEffect(() => {
+    if (!breath.running || breath.done) {
+      lastBreathPhaseRef.current = null;
+      return;
+    }
+    if (lastBreathPhaseRef.current !== breathPhase) {
+      lastBreathPhaseRef.current = breathPhase;
+      playCue(breathPhase, mutedRef.current);
+    }
+  }, [breath.running, breath.done, breathPhase]);
+
+  // Norwegian 4x4 cues
   const nPos = resolveNorwegianPosition(norwegian.elapsedSec);
   const currentNPhase = NORWEGIAN_PHASES[nPos.phaseIdx] ?? NORWEGIAN_PHASES[0]!;
+  const lastNPhaseIdxRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!norwegian.running || nPos.done) {
+      lastNPhaseIdxRef.current = null;
+      return;
+    }
+    if (lastNPhaseIdxRef.current !== null && lastNPhaseIdxRef.current !== nPos.phaseIdx) {
+      playCue(currentNPhase.kind === 'work' ? 'work' : 'rest', mutedRef.current);
+    }
+    lastNPhaseIdxRef.current = nPos.phaseIdx;
+  }, [norwegian.running, nPos.done, nPos.phaseIdx, currentNPhase.kind]);
+
+  const handleSkipNorwegianPhase = () => {
+    const nextIdx = nPos.phaseIdx + 1;
+    if (nextIdx >= NORWEGIAN_PHASES.length) {
+      norwegian.seekElapsedSec(NORWEGIAN_TOTAL_SEC);
+      playCue('done', muted);
+      return;
+    }
+    norwegian.seekElapsedSec(getPhaseStartSec(nextIdx));
+    if (norwegian.running) {
+      const nextPhase = NORWEGIAN_PHASES[nextIdx]!;
+      playCue(nextPhase.kind === 'work' ? 'work' : 'rest', muted);
+    }
+  };
 
   return (
     <div className="space-y-4">
-      {/* Intro & Mute Bar */}
       <Card className="flex flex-wrap items-center justify-between gap-2 bg-[var(--surface-subtle)]/60 py-3">
         <div className="space-y-0.5 text-xs">
           <div className="font-medium text-[var(--fg)]">{copy.intro}</div>
           <div className="text-[11px] text-[var(--muted)]">{copy.wakeLockNote}</div>
         </div>
-        <Button size="sm" variant="secondary" onClick={toggleMuted}>
+        <Button size="sm" variant="secondary" onClick={() => setMuted((m) => !m)}>
           {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
           <span>{muted ? copy.soundMuted : copy.soundOn}</span>
         </Button>
       </Card>
 
-      {/* 4 Timer Selectors */}
-      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+      {/* 5 Timer Selectors */}
+      <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-5">
         {(
           [
             { id: 'breathing', label: copy.breathingShort },
+            { id: 'nsdr', label: copy.nsdrShort },
             { id: 'norwegian', label: copy.norwegianShort },
             { id: 'cold', label: copy.coldShort },
             { id: 'sauna', label: copy.saunaShort },
@@ -97,7 +197,7 @@ export function ProtocolTimers({
               type="button"
               onClick={() => setActiveTimer(item.id)}
               className={cn(
-                'rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors cursor-pointer',
+                'rounded-lg border px-2 py-2 text-xs font-semibold transition-colors cursor-pointer',
                 active
                   ? 'border-[var(--fg)] bg-[var(--accent)] text-[var(--accent-fg)]'
                   : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--fg)]',
@@ -109,7 +209,7 @@ export function ProtocolTimers({
         })}
       </div>
 
-      {/* TIMER 1: SLOW 4-6 BREATHING */}
+      {/* 1. SLOW 4-6 BREATHING */}
       {activeTimer === 'breathing' && (
         <Card className="space-y-5">
           <div className="space-y-1">
@@ -191,7 +291,66 @@ export function ProtocolTimers({
         </Card>
       )}
 
-      {/* TIMER 2: NORWEGIAN 4x4 + HR ZONES */}
+      {/* 2. NSDR (10 / 15 / 20 min) */}
+      {activeTimer === 'nsdr' && (
+        <Card className="space-y-5">
+          <div className="space-y-1">
+            <h2 className="text-sm font-semibold">{copy.nsdrTitle}</h2>
+            <p className="text-xs text-[var(--muted)]">{copy.nsdrDesc}</p>
+          </div>
+
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <span className="text-[var(--muted)]">{copy.durationLabel}:</span>
+            <div className="flex items-center gap-1.5">
+              {([10, 15, 20] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => {
+                    nsdr.reset();
+                    setNsdrMinutes(m);
+                  }}
+                  className={cn(
+                    'rounded-md border px-2.5 py-1 text-xs font-medium tabular-nums cursor-pointer',
+                    nsdrMinutes === m
+                      ? 'border-[var(--fg)] bg-[var(--accent)] text-[var(--accent-fg)]'
+                      : 'border-[var(--border)] bg-[var(--bg)] text-[var(--muted)]',
+                  )}
+                >
+                  {m} min
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-6 text-center">
+            {nsdr.done && <Badge tone="optimal">{copy.completed}</Badge>}
+            <div className="mt-2 text-6xl font-semibold tracking-tight tabular-nums">
+              {formatMmSs(nsdr.remainingSec)}
+            </div>
+            <p className="mt-2 max-w-sm text-xs leading-relaxed text-[var(--muted)]">
+              {copy.nsdrTip}
+            </p>
+          </div>
+
+          <div className="flex items-center justify-center gap-2">
+            <Button
+              variant="primary"
+              onClick={() => (nsdr.running ? nsdr.pause() : nsdr.startOrResume())}
+              className="min-w-[130px]"
+            >
+              {nsdr.running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+              <span>{nsdr.running ? copy.pause : copy.start}</span>
+            </Button>
+            <Button variant="secondary" onClick={nsdr.reset}>
+              <RotateCcw className="h-4 w-4" />
+              <span>{copy.reset}</span>
+            </Button>
+          </div>
+        </Card>
+      )}
+
+      {/* 3. NORWEGIAN 4x4 + HR ZONES */}
       {activeTimer === 'norwegian' && (
         <div className="space-y-4">
           <Card className="space-y-5">
@@ -260,7 +419,7 @@ export function ProtocolTimers({
                 {norwegian.running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                 <span>{norwegian.running ? copy.pause : copy.start}</span>
               </Button>
-              <Button variant="secondary" onClick={skipNorwegianPhase} disabled={nPos.done}>
+              <Button variant="secondary" onClick={handleSkipNorwegianPhase} disabled={nPos.done}>
                 <SkipForward className="h-4 w-4" />
                 <span>{copy.skipPhase}</span>
               </Button>
@@ -279,7 +438,7 @@ export function ProtocolTimers({
         </div>
       )}
 
-      {/* TIMER 3: COLD SHOWER (2m / 3m) */}
+      {/* 4. COLD SHOWER (1 / 2 / 3 min) */}
       {activeTimer === 'cold' && (
         <Card className="space-y-5">
           <div className="space-y-1">
@@ -290,7 +449,7 @@ export function ProtocolTimers({
           <div className="flex items-center justify-between gap-2 text-xs">
             <span className="text-[var(--muted)]">{copy.durationLabel}:</span>
             <div className="flex items-center gap-1.5">
-              {([2, 3] as const).map((m) => (
+              {([1, 2, 3] as const).map((m) => (
                 <button
                   key={m}
                   type="button"
@@ -338,7 +497,7 @@ export function ProtocolTimers({
         </Card>
       )}
 
-      {/* TIMER 4: SAUNA / HEAT (15m / 20m) */}
+      {/* 5. SAUNA / HEAT (15 / 20 min) */}
       {activeTimer === 'sauna' && (
         <Card className="space-y-5">
           <div className="space-y-1">

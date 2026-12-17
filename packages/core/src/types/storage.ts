@@ -52,6 +52,8 @@ export const LabValuesSchema = z.object({
   ferritin: nonNegativeFinite,
   ggt: nonNegativeFinite,
   alt: nonNegativeFinite,
+  neutrophils: nonNegativeFinite,
+  lymphocytes: nonNegativeFinite,
   fastingGlucose: nonNegativeFinite,
   fastingInsulin: nonNegativeFinite,
   hba1c: nonNegativeFinite,
@@ -80,6 +82,13 @@ export const FmdChecklistItemSchema = z.object({
 });
 export type FmdChecklistItem = z.infer<typeof FmdChecklistItemSchema>;
 
+export const GroceryChecklistItemSchema = z.object({
+  itemId: z.string().min(1),
+  checked: z.boolean(),
+  updatedAt: z.string().min(1),
+});
+export type GroceryChecklistItem = z.infer<typeof GroceryChecklistItemSchema>;
+
 export const BloodPressureTimeOfDaySchema = z.enum(['morning', 'evening']);
 export type BloodPressureTimeOfDay = z.infer<typeof BloodPressureTimeOfDaySchema>;
 
@@ -98,10 +107,54 @@ export const ActiveFmdCycleSchema = z.object({
   id: z.literal('active'),
   startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   checkedByDay: z.record(z.string(), z.array(z.string())),
+  eligibilityConfirmedAt: z.string().nullable().optional(),
   completedAt: z.string().nullable(),
   updatedAt: z.string().min(1),
 });
 export type ActiveFmdCycle = z.infer<typeof ActiveFmdCycleSchema>;
+
+export const DailyLogEntrySchema = z.object({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  morningLight: z.boolean(),
+  screensOff: z.boolean(),
+  postMealWalk: z.boolean(),
+  nsdr: z.boolean(),
+  sleepHours: z.number().finite().min(0).max(24).optional(),
+  sleepQuality: z.number().int().min(1).max(5).optional(),
+  socialInteractions: z.number().int().min(0).max(50),
+  updatedAt: z.string().min(1),
+});
+export type DailyLogEntry = z.infer<typeof DailyLogEntrySchema>;
+
+export const WorkoutExerciseLogSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1).max(120),
+  sets: z.number().int().min(1).max(30),
+  reps: z.number().int().min(1).max(200),
+  weightKg: z.number().finite().min(0).max(1000),
+});
+export type WorkoutExerciseLog = z.infer<typeof WorkoutExerciseLogSchema>;
+
+export const WorkoutTemplateIdSchema = z.enum([
+  'upper_strength',
+  'lower_strength',
+  'fullbody_endurance',
+  'cardio_zone2',
+]);
+export type WorkoutTemplateId = z.infer<typeof WorkoutTemplateIdSchema>;
+
+export const WorkoutSessionSchema = z.object({
+  id: z.string().min(1),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  isoWeek: z.string().regex(/^\d{4}-W\d{2}$/),
+  templateId: WorkoutTemplateIdSchema,
+  title: z.string().min(1).max(120),
+  exercises: z.array(WorkoutExerciseLogSchema),
+  zone2Minutes: z.number().int().min(0).max(600),
+  notes: z.string().max(500).optional(),
+  createdAt: z.string().min(1),
+});
+export type WorkoutSession = z.infer<typeof WorkoutSessionSchema>;
 
 export const BackupPayloadV1Schema = z.object({
   schemaVersion: z.literal(1),
@@ -114,6 +167,9 @@ export const BackupPayloadV1Schema = z.object({
     fmdChecklist: z.array(FmdChecklistItemSchema),
     bpLogs: z.array(BloodPressureLogSchema).optional(),
     fmdCycle: ActiveFmdCycleSchema.nullable().optional(),
+    dailyLogs: z.array(DailyLogEntrySchema).optional(),
+    workoutSessions: z.array(WorkoutSessionSchema).optional(),
+    groceryChecklist: z.array(GroceryChecklistItemSchema).optional(),
   }),
 });
 export type BackupPayloadV1 = z.infer<typeof BackupPayloadV1Schema>;

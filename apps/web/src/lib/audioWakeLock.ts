@@ -4,6 +4,12 @@ interface WakeLockSentinelLike {
   release: () => Promise<void>;
 }
 
+type NavigatorWithWakeLock = Omit<Navigator, 'wakeLock'> & {
+  wakeLock?: {
+    request: (type: 'screen') => Promise<WakeLockSentinelLike>;
+  };
+};
+
 let sharedAudioCtx: AudioContext | null = null;
 
 function getAudioContext(): AudioContext | null {
@@ -19,17 +25,6 @@ function getAudioContext(): AudioContext | null {
     void sharedAudioCtx.resume();
   }
   return sharedAudioCtx;
-}
-
-/**
- * Unlocks / resumes the shared Web Audio context synchronously inside a user gesture (required on iOS Safari).
- */
-export function unlockAudio(muted: boolean): void {
-  if (muted) return;
-  const ctx = getAudioContext();
-  if (ctx && ctx.state === 'suspended') {
-    void ctx.resume();
-  }
 }
 
 /**
@@ -102,14 +97,10 @@ export function useWakeLock(active: boolean): void {
 
     const requestLock = async () => {
       if (!active || typeof navigator === 'undefined') return;
-      const wakeLock = (
-        navigator as {
-          wakeLock?: { request: (type: 'screen') => Promise<WakeLockSentinelLike> };
-        }
-      ).wakeLock;
-      if (!wakeLock) return;
+      const nav = navigator as NavigatorWithWakeLock;
+      if (!nav.wakeLock) return;
       try {
-        const sentinel = await wakeLock.request('screen');
+        const sentinel = await nav.wakeLock.request('screen');
         if (cancelled) {
           await sentinel.release();
         } else {

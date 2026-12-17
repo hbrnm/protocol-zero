@@ -13,7 +13,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { WEB_UI_COPY } from '@/lib/uiCopy';
-import { useBodyScrollLock } from '@/lib/useBodyScrollLock';
 import { cn } from '@/lib/utils';
 
 interface LabOrderChecklistProps {
@@ -41,8 +40,6 @@ export function LabOrderChecklist({ locale, savedPanels }: LabOrderChecklistProp
     () => BIOMARKER_LIST.filter((b) => !b.derived),
     [],
   );
-
-  useBodyScrollLock(receptionMode);
 
   useEffect(() => {
     if (!receptionMode) return;

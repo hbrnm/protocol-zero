@@ -36,9 +36,6 @@ function isInBounds(value: number, bounds: RangeBounds): boolean {
   return true;
 }
 
-/**
- * HOMA-IR = (Fasting Glucose [mg/dL] * Fasting Insulin [µU/mL]) / 405
- */
 export function calculateHomaIr(
   glucoseMgDl: number | null | undefined,
   insulinUuMl: number | null | undefined,
@@ -49,9 +46,6 @@ export function calculateHomaIr(
   return roundTo((glucoseMgDl * insulinUuMl) / 405, 2);
 }
 
-/**
- * TG / HDL ratio computed in conventional units (mg/dL)
- */
 export function calculateTgHdlRatio(
   tgMgDl: number | null | undefined,
   hdlMgDl: number | null | undefined,
@@ -62,9 +56,16 @@ export function calculateTgHdlRatio(
   return roundTo(tgMgDl / hdlMgDl, 2);
 }
 
-/**
- * Converts a user-entered value from the active UnitSystem into internal conventional units.
- */
+export function calculateNlr(
+  neutrophils: number | null | undefined,
+  lymphocytes: number | null | undefined,
+): number | null {
+  if (!isPositiveFinite(neutrophils) || !isPositiveFinite(lymphocytes)) {
+    return null;
+  }
+  return roundTo(neutrophils / lymphocytes, 2);
+}
+
 export function toConventionalUnit(
   key: BiomarkerKey,
   value: number | null | undefined,
@@ -80,9 +81,6 @@ export function toConventionalUnit(
   return roundTo(value / def.toSiMultiplier, 2);
 }
 
-/**
- * Converts an internally stored conventional value into the selected display UnitSystem.
- */
 export function fromConventionalUnit(
   key: BiomarkerKey,
   valueConventional: number | null | undefined,
@@ -98,9 +96,6 @@ export function fromConventionalUnit(
   return roundTo(valueConventional * def.toSiMultiplier, 2);
 }
 
-/**
- * Evaluates a single biomarker value (in conventional units) into one of 3 zones.
- */
 export function evaluateBiomarker(
   key: BiomarkerKey,
   valueConventional: number | null | undefined,
@@ -110,10 +105,6 @@ export function evaluateBiomarker(
   }
 
   const def = BIOMARKERS[key];
-  if (!def.allowZero && valueConventional === 0) {
-    return null;
-  }
-
   let zone: BiomarkerZone = 'out_of_range';
 
   if (isInBounds(valueConventional, def.optimal)) {
@@ -130,9 +121,6 @@ export function evaluateBiomarker(
   };
 }
 
-/**
- * Evaluates a full LabValues record and automatically computes derived indices (HOMA-IR, TG/HDL).
- */
 export function evaluateLabPanel(values: LabValues): LabPanelEvaluation {
   const evaluations: Partial<Record<BiomarkerKey, BiomarkerEvaluation>> = {};
   const summary = {
@@ -169,19 +157,22 @@ export function evaluateLabPanel(values: LabValues): LabPanelEvaluation {
     recordEval(evaluateBiomarker('tgHdlRatio', tgHdlRatio));
   }
 
+  const nlr = calculateNlr(values.neutrophils, values.lymphocytes);
+  if (nlr !== null) {
+    recordEval(evaluateBiomarker('nlr', nlr));
+  }
+
   return {
     evaluations,
     derived: {
       homaIr,
       tgHdlRatio,
+      nlr,
     },
     summary,
   };
 }
 
-/**
- * Compares two LabValues records (current vs. previous) across all present direct & derived biomarkers.
- */
 export function compareLabPanels(
   current: LabValues,
   previous: LabValues,

@@ -258,22 +258,3 @@ export const WEEKLY_ANCHORS: readonly WeeklyAnchorDefinition[] = [
 export function getAnchorsForLevel(maxLevel: 1 | 2 | 3): readonly WeeklyAnchorDefinition[] {
   return WEEKLY_ANCHORS.filter((a) => a.level <= maxLevel);
 }
-
-/**
- * Returns the maximum weekly count allowed for a given anchor based on its unit type.
- */
-export function getAnchorMaxCount(
-  anchor: Pick<WeeklyAnchorDefinition, 'unitType' | 'targetCount'>,
-): number {
-  if (anchor.unitType === 'days') return 7;
-  if (anchor.unitType === 'quarter' || anchor.unitType === 'biannual') return 1;
-  return anchor.targetCount * 2;
-}
-
-export function getAnchorMaxCountById(anchorId: string, fallbackTargetCount: number): number {
-  const found = WEEKLY_ANCHORS.find((a) => a.id === anchorId);
-  if (!found) {
-    return fallbackTargetCount * 2;
-  }
-  return getAnchorMaxCount(found);
-}

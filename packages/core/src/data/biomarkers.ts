@@ -13,7 +13,6 @@ export const BIOMARKERS: Record<BiomarkerKey, BiomarkerDefinition> = {
   hsCrp: {
     key: 'hsCrp',
     category: 'inflammation_liver',
-    allowZero: true,
     conventionalUnit: 'mg/L',
     siUnit: 'mg/L',
     toSiMultiplier: 1,
@@ -21,9 +20,44 @@ export const BIOMARKERS: Record<BiomarkerKey, BiomarkerDefinition> = {
     standard: { min: 0, max: 3.0 },
     displayScale: { min: 0, max: 5 },
     educationalLevers: [
-      { label: { ro: 'Somn & Stres termic', en: 'Sleep & Heat Stress' }, targetTab: 'protocols', targetSubTab: 'overview' },
-      { label: { ro: 'Omega-3 (Nivel 1)', en: 'Omega-3 (Tier 1)' }, targetTab: 'supplements', targetSubTab: 'catalog' },
-      { label: { ro: 'FMD DIY (5 zile)', en: 'DIY FMD (5 Days)' }, targetTab: 'protocols', targetSubTab: 'fmd' },
+      { label: { ro: 'Somn & Stres termic', en: 'Sleep & Heat Stress' }, targetTab: 'training', targetSubTab: 'plan' },
+      { label: { ro: 'Omega-3 (Nivel 1)', en: 'Omega-3 (Tier 1)' }, targetTab: 'meals', targetSubTab: 'supplements' },
+      { label: { ro: 'FMD 5 zile', en: '5-Day FMD' }, targetTab: 'fmd' },
+    ],
+  },
+  neutrophils: {
+    key: 'neutrophils',
+    category: 'inflammation_liver',
+    conventionalUnit: '% / abs',
+    siUnit: '% / abs',
+    toSiMultiplier: 1,
+    optimal: { min: 45, max: 62 },
+    standard: { min: 40, max: 70 },
+    displayScale: { min: 20, max: 85 },
+  },
+  lymphocytes: {
+    key: 'lymphocytes',
+    category: 'inflammation_liver',
+    conventionalUnit: '% / abs',
+    siUnit: '% / abs',
+    toSiMultiplier: 1,
+    optimal: { min: 25, max: 40 },
+    standard: { min: 20, max: 45 },
+    displayScale: { min: 10, max: 60 },
+  },
+  nlr: {
+    key: 'nlr',
+    category: 'inflammation_liver',
+    derived: true,
+    conventionalUnit: 'ratio',
+    siUnit: 'ratio',
+    toSiMultiplier: 1,
+    optimal: { min: 0.7, max: 2.0, maxExclusive: true },
+    standard: { min: 0.5, max: 3.0 },
+    displayScale: { min: 0, max: 5.0 },
+    educationalLevers: [
+      { label: { ro: 'Somn & NSDR (Azi)', en: 'Sleep & NSDR (Today)' }, targetTab: 'today' },
+      { label: { ro: 'Rezistență 40% 1RM + Zone 2', en: '40% 1RM + Zone 2' }, targetTab: 'training', targetSubTab: 'plan' },
     ],
   },
   homocysteine: {
@@ -36,8 +70,8 @@ export const BIOMARKERS: Record<BiomarkerKey, BiomarkerDefinition> = {
     standard: { min: 0, max: 15.0 },
     displayScale: { min: 0, max: 20 },
     educationalLevers: [
-      { label: { ro: '30 plante / săpt.', en: '30 plants / wk' }, targetTab: 'plan' },
-      { label: { ro: 'Alimentație Zilnică', en: 'Daily Nutrition' }, targetTab: 'protocols', targetSubTab: 'nutrition' },
+      { label: { ro: '30 plante / săpt.', en: '30 plants / wk' }, targetTab: 'today' },
+      { label: { ro: 'Meniu anti-inflamator', en: 'Anti-inflammatory menu' }, targetTab: 'meals', targetSubTab: 'menu' },
     ],
   },
   ferritin: {
@@ -61,8 +95,8 @@ export const BIOMARKERS: Record<BiomarkerKey, BiomarkerDefinition> = {
     standard: { min: 0, max: 55 },
     displayScale: { min: 0, max: 80 },
     educationalLevers: [
-      { label: { ro: 'GlyNAC (Nivel 2)', en: 'GlyNAC (Tier 2)' }, targetTab: 'supplements', targetSubTab: 'catalog' },
-      { label: { ro: 'Resetare FMD DIY', en: 'DIY FMD Reset' }, targetTab: 'protocols', targetSubTab: 'fmd' },
+      { label: { ro: 'Suplimente (GlyNAC)', en: 'Supplements (GlyNAC)' }, targetTab: 'meals', targetSubTab: 'supplements' },
+      { label: { ro: 'FMD 5 zile', en: '5-Day FMD' }, targetTab: 'fmd' },
     ],
   },
   alt: {
@@ -75,8 +109,8 @@ export const BIOMARKERS: Record<BiomarkerKey, BiomarkerDefinition> = {
     standard: { min: 0, max: 41 },
     displayScale: { min: 0, max: 65 },
     educationalLevers: [
-      { label: { ro: 'Cardio Zona 2 + Forță', en: 'Zone 2 + Strength' }, targetTab: 'protocols', targetSubTab: 'routine' },
-      { label: { ro: 'FMD DIY (5 zile)', en: 'DIY FMD (5 Days)' }, targetTab: 'protocols', targetSubTab: 'fmd' },
+      { label: { ro: 'Antrenament Forță & Zone 2', en: 'Strength & Zone 2' }, targetTab: 'training', targetSubTab: 'plan' },
+      { label: { ro: 'FMD 5 zile', en: '5-Day FMD' }, targetTab: 'fmd' },
     ],
   },
   fastingGlucose: {
@@ -89,8 +123,8 @@ export const BIOMARKERS: Record<BiomarkerKey, BiomarkerDefinition> = {
     standard: { min: 70, max: 99 },
     displayScale: { min: 60, max: 130 },
     educationalLevers: [
-      { label: { ro: 'Cină devreme & Mers 30m', en: 'Early Dinner & 30m Walk' }, targetTab: 'plan' },
-      { label: { ro: 'Rutină Forță + Zona 2', en: 'Strength + Zone 2' }, targetTab: 'protocols', targetSubTab: 'routine' },
+      { label: { ro: 'Trucuri glicemie & Plimbare 10m', en: 'Glycemic levers & 10m Walk' }, targetTab: 'meals', targetSubTab: 'menu' },
+      { label: { ro: 'Antrenament & Zone 2', en: 'Training & Zone 2' }, targetTab: 'training', targetSubTab: 'plan' },
     ],
   },
   fastingInsulin: {
@@ -103,8 +137,8 @@ export const BIOMARKERS: Record<BiomarkerKey, BiomarkerDefinition> = {
     standard: { min: 2.0, max: 15.0 },
     displayScale: { min: 0, max: 25 },
     educationalLevers: [
-      { label: { ro: 'Triada Mișcării', en: 'Movement Triad' }, targetTab: 'protocols', targetSubTab: 'routine' },
-      { label: { ro: 'FMD DIY (5 zile)', en: 'DIY FMD (5 Days)' }, targetTab: 'protocols', targetSubTab: 'fmd' },
+      { label: { ro: 'Ordinea alimentelor (Mese)', en: 'Food order (Meals)' }, targetTab: 'meals', targetSubTab: 'menu' },
+      { label: { ro: 'FMD 5 zile', en: '5-Day FMD' }, targetTab: 'fmd' },
     ],
   },
   homaIr: {
@@ -118,8 +152,8 @@ export const BIOMARKERS: Record<BiomarkerKey, BiomarkerDefinition> = {
     standard: { min: 0, max: 2.5 },
     displayScale: { min: 0, max: 4.5 },
     educationalLevers: [
-      { label: { ro: 'Antrenament Forță & Zona 2', en: 'Strength & Zone 2' }, targetTab: 'protocols', targetSubTab: 'routine' },
-      { label: { ro: 'FMD DIY / Comparație Post', en: 'DIY FMD / Fasting Guide' }, targetTab: 'protocols', targetSubTab: 'overview' },
+      { label: { ro: 'Forță & Zone 2', en: 'Strength & Zone 2' }, targetTab: 'training', targetSubTab: 'logger' },
+      { label: { ro: 'Trucuri glicemie (Mese)', en: 'Glycemic levers (Meals)' }, targetTab: 'meals', targetSubTab: 'menu' },
     ],
   },
   hba1c: {
@@ -132,8 +166,8 @@ export const BIOMARKERS: Record<BiomarkerKey, BiomarkerDefinition> = {
     standard: { min: 4.0, max: 5.7, maxExclusive: true },
     displayScale: { min: 4.0, max: 7.0 },
     educationalLevers: [
-      { label: { ro: 'Mers alert + Cină devreme', en: 'Brisk Walk + Early Dinner' }, targetTab: 'plan' },
-      { label: { ro: 'Fibre Psyllium', en: 'Psyllium Fiber' }, targetTab: 'supplements', targetSubTab: 'catalog' },
+      { label: { ro: 'Mers 10m post-masă', en: '10m post-meal walk' }, targetTab: 'meals', targetSubTab: 'menu' },
+      { label: { ro: 'Fibre Psyllium', en: 'Psyllium Fiber' }, targetTab: 'meals', targetSubTab: 'supplements' },
     ],
   },
   uricAcid: {
@@ -146,7 +180,7 @@ export const BIOMARKERS: Record<BiomarkerKey, BiomarkerDefinition> = {
     standard: { min: 2.5, max: 7.0 },
     displayScale: { min: 2.0, max: 9.0 },
     educationalLevers: [
-      { label: { ro: 'Alimentație Zilnică', en: 'Daily Nutrition' }, targetTab: 'protocols', targetSubTab: 'nutrition' },
+      { label: { ro: 'Meniu 7 zile (Mese)', en: '7-day menu (Meals)' }, targetTab: 'meals', targetSubTab: 'menu' },
     ],
   },
   apoB: {
@@ -159,8 +193,8 @@ export const BIOMARKERS: Record<BiomarkerKey, BiomarkerDefinition> = {
     standard: { min: 0, max: 100 },
     displayScale: { min: 30, max: 150 },
     educationalLevers: [
-      { label: { ro: 'Fibre solubile (Psyllium)', en: 'Soluble Fiber (Psyllium)' }, targetTab: 'supplements', targetSubTab: 'catalog' },
-      { label: { ro: '30 plante / săpt.', en: '30 plants / wk' }, targetTab: 'plan' },
+      { label: { ro: 'Fibre solubile (Psyllium)', en: 'Soluble Fiber (Psyllium)' }, targetTab: 'meals', targetSubTab: 'supplements' },
+      { label: { ro: '30 plante / săpt.', en: '30 plants / wk' }, targetTab: 'today' },
     ],
   },
   triglycerides: {
@@ -173,8 +207,8 @@ export const BIOMARKERS: Record<BiomarkerKey, BiomarkerDefinition> = {
     standard: { min: 0, max: 150, maxExclusive: true },
     displayScale: { min: 30, max: 220 },
     educationalLevers: [
-      { label: { ro: 'Calculator Omega-3', en: 'Omega-3 Calculator' }, targetTab: 'supplements', targetSubTab: 'calculators' },
-      { label: { ro: 'Cardio Zona 2', en: 'Zone 2 Cardio' }, targetTab: 'protocols', targetSubTab: 'routine' },
+      { label: { ro: 'Calculator Omega-3', en: 'Omega-3 Calculator' }, targetTab: 'meals', targetSubTab: 'calculators' },
+      { label: { ro: 'Cardio Zone 2', en: 'Zone 2 Cardio' }, targetTab: 'training', targetSubTab: 'plan' },
     ],
   },
   hdl: {
@@ -187,7 +221,7 @@ export const BIOMARKERS: Record<BiomarkerKey, BiomarkerDefinition> = {
     standard: { min: 40 },
     displayScale: { min: 20, max: 100 },
     educationalLevers: [
-      { label: { ro: 'Triada Mișcării', en: 'Movement Triad' }, targetTab: 'protocols', targetSubTab: 'routine' },
+      { label: { ro: 'Antrenament săptămânal', en: 'Weekly Training' }, targetTab: 'training', targetSubTab: 'plan' },
     ],
   },
   tgHdlRatio: {
@@ -201,14 +235,13 @@ export const BIOMARKERS: Record<BiomarkerKey, BiomarkerDefinition> = {
     standard: { min: 0, max: 2.0 },
     displayScale: { min: 0, max: 4.0 },
     educationalLevers: [
-      { label: { ro: 'Rutină Zona 2 + Forță', en: 'Zone 2 + Strength' }, targetTab: 'protocols', targetSubTab: 'routine' },
-      { label: { ro: 'Omega-3 (Nivel 1)', en: 'Omega-3 (Tier 1)' }, targetTab: 'supplements', targetSubTab: 'calculators' },
+      { label: { ro: 'Zone 2 + Forță', en: 'Zone 2 + Strength' }, targetTab: 'training', targetSubTab: 'plan' },
+      { label: { ro: 'Omega-3 (Mese)', en: 'Omega-3 (Meals)' }, targetTab: 'meals', targetSubTab: 'calculators' },
     ],
   },
   lpA: {
     key: 'lpA',
     category: 'lipids_micronutrients',
-    allowZero: true,
     oneTimeTest: true,
     conventionalUnit: 'mg/dL',
     siUnit: 'mg/dL',
@@ -227,19 +260,17 @@ export const BIOMARKERS: Record<BiomarkerKey, BiomarkerDefinition> = {
     standard: { min: 30, max: 100 },
     displayScale: { min: 10, max: 120 },
     educationalLevers: [
-      { label: { ro: 'Convertor D3 + K2', en: 'Vitamin D3 + K2 Converter' }, targetTab: 'supplements', targetSubTab: 'calculators' },
+      { label: { ro: 'Convertor D3 + K2', en: 'Vitamin D3 + K2 Converter' }, targetTab: 'meals', targetSubTab: 'calculators' },
     ],
   },
 };
 
 export const BIOMARKER_LIST: readonly BiomarkerDefinition[] = Object.values(BIOMARKERS);
 
-/**
- * Educational demo panel (in conventional units) allowing first-time users to explore
- * 3-zone decoding, HOMA-IR, TG/HDL, educational levers, and PDF export without saving to DB.
- */
 export const SAMPLE_LAB_PANEL_VALUES: LabValues = {
   hsCrp: 1.4,
+  neutrophils: 56,
+  lymphocytes: 34,
   homocysteine: 7.2,
   ferritin: 112,
   ggt: 22,

@@ -196,26 +196,3 @@ export function summarizeBloodPressureLogs(
     windowEndDate: latest.date,
   };
 }
-
-export interface FmdCycleProgress {
-  elapsedDays: number;
-  clampedDay: number;
-  isExpired: boolean;
-}
-
-/**
- * Computes elapsed day (1..6) and expiration state (>7 days since start) for an active FMD cycle.
- */
-export function getFmdCycleProgress(
-  startDate: string,
-  todayIsoDate: string,
-): FmdCycleProgress {
-  const startMs = parseIsoDateMs(startDate);
-  const todayMs = parseIsoDateMs(todayIsoDate);
-  const diffDays = Math.floor((todayMs - startMs) / 86400000) + 1;
-  return {
-    elapsedDays: diffDays,
-    clampedDay: Math.max(1, Math.min(6, diffDays)),
-    isExpired: diffDays > 7,
-  };
-}

@@ -1,30 +1,25 @@
 import type { ReactNode } from 'react';
 import {
   Activity,
-  AlertTriangle,
-  BookOpen,
-  ClipboardCheck,
-  Pill,
+  Dumbbell,
+  Flame,
   RefreshCw,
   Settings,
-  Timer,
+  Sun,
+  Utensils,
   WifiOff,
 } from 'lucide-react';
 import { getDictionary, type Locale } from '@protocol0/core';
-import { formatMmSs, type TimerKind } from '@/features/protocols/TimerContext';
 import { WEB_UI_COPY } from '@/lib/uiCopy';
 import { cn } from '@/lib/utils';
 
-export type AppTab = 'plan' | 'labs' | 'supplements' | 'protocols';
+export type AppTab = 'today' | 'meals' | 'fmd' | 'training' | 'labs';
 
 interface AppShellProps {
   activeTab: AppTab;
   onTabChange: (tab: AppTab) => void;
   locale: Locale;
   isOnline: boolean;
-  storageError?: boolean;
-  runningTimer?: { kind: TimerKind; remainingSec: number } | null;
-  onJumpToRunningTimer?: () => void;
   swUpdateReady: boolean;
   onReloadUpdate: () => void;
   onToggleLocale: () => void;
@@ -37,9 +32,6 @@ export function AppShell({
   onTabChange,
   locale,
   isOnline,
-  storageError,
-  runningTimer,
-  onJumpToRunningTimer,
   swUpdateReady,
   onReloadUpdate,
   onToggleLocale,
@@ -48,20 +40,13 @@ export function AppShell({
 }: AppShellProps) {
   const dict = getDictionary(locale);
   const shellCopy = WEB_UI_COPY[locale].shell;
-  const timersCopy = WEB_UI_COPY[locale].protocols.timers;
 
-  const timerLabel = (kind: TimerKind): string => {
-    if (kind === 'norwegian') return timersCopy.norwegianShort;
-    if (kind === 'breathing') return timersCopy.breathingShort;
-    if (kind === 'cold') return timersCopy.coldShort;
-    return timersCopy.saunaShort;
-  };
-
-  const tabs: Array<{ id: AppTab; label: string; icon: typeof ClipboardCheck }> = [
-    { id: 'plan', label: dict.nav.plan, icon: ClipboardCheck },
+  const tabs: Array<{ id: AppTab; label: string; icon: typeof Sun }> = [
+    { id: 'today', label: dict.nav.today, icon: Sun },
+    { id: 'meals', label: dict.nav.meals, icon: Utensils },
+    { id: 'fmd', label: dict.nav.fmd, icon: Flame },
+    { id: 'training', label: dict.nav.training, icon: Dumbbell },
     { id: 'labs', label: dict.nav.labs, icon: Activity },
-    { id: 'supplements', label: dict.nav.supplements, icon: Pill },
-    { id: 'protocols', label: dict.nav.protocols, icon: BookOpen },
   ];
 
   return (
@@ -89,7 +74,7 @@ export function AppShell({
           </div>
 
           {/* Desktop Inline Tabs */}
-          <nav aria-label={shellCopy.mainNavAria} className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -99,7 +84,7 @@ export function AppShell({
                   type="button"
                   onClick={() => onTabChange(tab.id)}
                   className={cn(
-                    'flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-medium transition-colors cursor-pointer',
+                    'flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium transition-colors cursor-pointer',
                     isActive
                       ? 'bg-[var(--surface-subtle)] text-[var(--fg)]'
                       : 'text-[var(--muted)] hover:text-[var(--fg)]',
@@ -116,7 +101,7 @@ export function AppShell({
             <button
               type="button"
               onClick={onToggleLocale}
-              aria-label={shellCopy.switchLanguageAria}
+              aria-label="Switch language"
               className="flex h-9 min-w-[40px] items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2 text-xs font-semibold uppercase tracking-wider text-[var(--fg)] hover:bg-[var(--surface-subtle)] cursor-pointer"
             >
               {locale}
@@ -150,46 +135,15 @@ export function AppShell({
         </div>
       )}
 
-      {/* Storage Blocked Banner (e.g. Private Browsing) */}
-      {storageError && (
-        <div className="no-print border-b border-[var(--standard)]/30 bg-[var(--standard-bg)]">
-          <div className="mx-auto flex max-w-2xl items-center gap-2 px-4 py-2 text-xs text-[var(--standard)]">
-            <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-            <span>{shellCopy.storageUnavailable}</span>
-          </div>
-        </div>
-      )}
-
-      {/* Discrete Running Timer Bar when navigating away from Timers */}
-      {runningTimer && onJumpToRunningTimer && (
-        <div className="no-print border-b border-[var(--border)] bg-[var(--surface-subtle)]">
-          <button
-            type="button"
-            onClick={onJumpToRunningTimer}
-            className="mx-auto flex w-full max-w-2xl items-center justify-between gap-2 px-4 py-1.5 text-left text-xs text-[var(--fg)] hover:bg-[var(--border)]/30 cursor-pointer"
-          >
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <Timer className="h-3.5 w-3.5 text-[var(--optimal)]" />
-              <span>
-                {shellCopy.runningTimerLabel}: {timerLabel(runningTimer.kind)}
-              </span>
-            </span>
-            <span className="font-semibold tabular-nums">
-              {formatMmSs(runningTimer.remainingSec)}
-            </span>
-          </button>
-        </div>
-      )}
-
       {/* Main Content */}
       <main className="mx-auto max-w-2xl px-4 pt-5 pb-28 md:pb-12">{children}</main>
 
-      {/* Mobile Bottom Navigation */}
+      {/* Mobile Bottom Navigation (5 compact tactile tabs) */}
       <nav
-        aria-label={shellCopy.mobileNavAria}
+        aria-label="Mobile navigation"
         className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border)] bg-[var(--surface)] pb-safe md:hidden"
       >
-        <div className="mx-auto grid max-w-2xl grid-cols-4">
+        <div className="mx-auto grid max-w-2xl grid-cols-5">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -199,12 +153,12 @@ export function AppShell({
                 type="button"
                 onClick={() => onTabChange(tab.id)}
                 className={cn(
-                  'flex min-h-[54px] flex-col items-center justify-center gap-1 px-1 pt-1.5 pb-1 text-[11px] font-medium transition-colors cursor-pointer',
+                  'flex min-h-[54px] flex-col items-center justify-center gap-1 px-0.5 pt-1.5 pb-1 text-[10px] font-medium transition-colors cursor-pointer',
                   isActive ? 'text-[var(--fg)]' : 'text-[var(--muted)]',
                 )}
               >
                 <Icon className={cn('h-5 w-5', isActive ? 'stroke-[2.25]' : 'stroke-[1.75]')} />
-                <span>{tab.label}</span>
+                <span className="truncate">{tab.label}</span>
               </button>
             );
           })}

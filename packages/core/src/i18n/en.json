@@ -5,16 +5,17 @@
     "disclaimer": "Strictly educational tool. Does not provide medical diagnosis, prescriptions, or treatment. Discuss abnormal values with a physician."
   },
   "nav": {
-    "plan": "Plan",
+    "today": "Today",
+    "meals": "Meals",
+    "fmd": "FMD",
+    "training": "Training",
     "labs": "Labs",
-    "supplements": "Supplements",
-    "protocols": "Protocols",
     "settings": "Settings"
   },
   "common": {
-    "optimal": "Preventive optimal",
-    "standard": "Lab standard",
-    "outOfRange": "Out of range",
+    "optimal": "Informational target",
+    "standard": "Standard reference",
+    "outOfRange": "Outside reference",
     "save": "Save",
     "cancel": "Cancel",
     "reset": "Reset",
@@ -180,6 +181,18 @@
       "vitaminD": {
         "name": "25-OH Vitamin D",
         "note": "Essential for immune regulation, bone density, and inflammation control."
+      },
+      "neutrophils": {
+        "name": "Neutrophils (from CBC)",
+        "note": "Enter either percentage (%) or absolute count — NLR ratio is mathematically identical."
+      },
+      "lymphocytes": {
+        "name": "Lymphocytes (from CBC)",
+        "note": "Use the same unit as Neutrophils (% or absolute) to calculate NLR."
+      },
+      "nlr": {
+        "name": "Neutrophil / Lymphocyte Ratio — NLR (calculated)",
+        "note": "Low-cost inflammatory/immune balance ratio derived from any standard CBC."
       }
     }
   },
@@ -203,7 +216,6 @@
     "subtitle": "Which protocols we chose, what they do biologically, and how to execute them.",
     "tabs": {
       "overview": "Why & Science",
-      "nutrition": "Nutrition",
       "fmd": "DIY FMD (5 Days)",
       "routine": "Weekly Routine",
       "timers": "Timers"

@@ -9,6 +9,63 @@ export const FMD_PROTOCOL: FmdProtocolData = {
     ro: 'Frecvență studiată: 1 ciclu pe lună timp de 3 luni inițial (opțional), apoi 1 ciclu de 5 zile per trimestru (2–4 ori pe an) pentru întreținere.',
     en: 'Studied frequency: 1 cycle per month for 3 initial months (optional), then 1 five-day cycle per quarter (2–4 times per year) for maintenance.',
   },
+  exclusions: [
+    {
+      id: 'pregnancy',
+      label: { ro: 'Sarcină sau alăptare', en: 'Pregnancy or breastfeeding' },
+      reason: {
+        ro: 'Restricția calorică și proteică este contraindicată în sarcină și alăptare.',
+        en: 'Caloric and protein restriction is contraindicated during pregnancy and breastfeeding.',
+      },
+    },
+    {
+      id: 'diabetes_meds',
+      label: {
+        ro: 'Diabet sau medicație hipoglicemiantă / antihipertensivă (fără aviz medical)',
+        en: 'Diabetes or glucose-lowering / blood-pressure medication (without medical supervision)',
+      },
+      reason: {
+        ro: 'Risc real de hipoglicemie sau scădere bruscă a tensiunii fără ajustarea dozelor de către medic.',
+        en: 'Real risk of hypoglycemia or hypotension unless medication doses are adjusted by a physician.',
+      },
+    },
+    {
+      id: 'underweight_ed',
+      label: {
+        ro: 'Subponderal (IMC < 18,5) sau istoric de tulburări de comportament alimentar',
+        en: 'Underweight (BMI < 18.5) or history of eating disorders',
+      },
+      reason: {
+        ro: 'Protocolul nu se aplică persoanelor cu rezerve corporale reduse sau vulnerabilitate la restricție.',
+        en: 'FMD is unsuitable for underweight individuals or anyone with a history of disordered eating.',
+      },
+    },
+    {
+      id: 'minor_illness',
+      label: {
+        ro: 'Vârstă sub 18 ani, peste 70 ani (fragilitate) sau infecție/boală acută activă',
+        en: 'Under age 18, over 70 (frailty), or active acute illness/infection',
+      },
+      reason: {
+        ro: 'Organismul are nevoie de aport complet de energie și proteine în creștere sau în recuperare acută.',
+        en: 'The body needs full energy and protein intake during growth, frailty, or acute recovery.',
+      },
+    },
+  ],
+  refeedingDays7To10: [
+    {
+      ro: 'Ziua 7: Revenire la 90–100% din aportul caloric obișnuit, cu accent pe 1,6–2,0 g proteine/kg și legume gătite + crude; poți relua antrenamentul de forță la ~80% intensitate.',
+      en: 'Day 7: Return to 90–100% of usual calories with 1.6–2.0 g/kg protein and cooked + raw vegetables; resume resistance training at ~80% intensity.',
+    },
+    {
+      ro: 'Zilele 8–10 (Faza de regenerare celulară și imună): Menține somnul 7–9h, hidratarea și diversitatea de 30 plante — în această fereastră celulele își refac rezervele și structurile noi.',
+      en: 'Days 8–10 (Cellular & immune regeneration window): Prioritize 7–9h sleep, hydration, and 30-plant diversity — this refeeding window drives tissue and immune renewal.',
+    },
+    {
+      ro: 'Antrenament Zilele 8–10: Revino complet la planul săptămânal (Forță 60–85% 1RM + Zone 2 + 4×4); evită excesul de zahăr rafinat și alcool pentru a păstra sensibilitatea la insulină câștigată.',
+      en: 'Training Days 8–10: Return fully to your weekly split (Strength 60–85% 1RM + Zone 2 + 4×4); avoid refined sugar and alcohol to preserve the gained insulin sensitivity.',
+    },
+  ],
   timeline: [
     {
       days: { ro: 'Ziua 1 (~1.080 kcal)', en: 'Day 1 (~1,080 kcal)' },
@@ -35,7 +92,7 @@ export const FMD_PROTOCOL: FmdProtocolData = {
       },
     },
     {
-      days: { ro: 'Ziua 6 (Tranziție)', en: 'Day 6 (Refeeding)' },
+      days: { ro: 'Zilele 6–10 (Re-hrănire)', en: 'Days 6–10 (Refeeding)' },
       title: { ro: 'Regenerare și realimentare controlată', en: 'Controlled refeeding & regeneration' },
       mechanism: {
         ro: 'Reintroducerea treptată a proteinelor slabe și a carbohidraților curați declanșează faza de regenerare tisulară fără șoc digestiv sau glicemic.',
@@ -110,7 +167,7 @@ export const FMD_PROTOCOL: FmdProtocolData = {
     {
       id: 'days2_5',
       title: { ro: 'Zilele 2–5 — Autofagie profundă', en: 'Days 2–5 — Deep Autophagy' },
-      kcalTarget: '~780 kcal / zi',
+      kcalTarget: '~725–780 kcal / zi',
       macrosSummary: {
         ro: '~16 g proteine (8%) · ~40 g grăsimi (46%) · ~85 g carbohidrați complecși (46%)',
         en: '~16 g protein (8%) · ~40 g healthy fats (46%) · ~85 g complex carbs (46%)',

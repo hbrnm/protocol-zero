@@ -5,16 +5,17 @@
     "disclaimer": "Instrument strict educațional. Nu oferă diagnostic medical, prescripții sau tratament. Discută valorile anormale cu medicul."
   },
   "nav": {
-    "plan": "Plan",
+    "today": "Azi",
+    "meals": "Mese",
+    "fmd": "FMD",
+    "training": "Mișcare",
     "labs": "Analize",
-    "supplements": "Suplimente",
-    "protocols": "Protocoale",
     "settings": "Setări"
   },
   "common": {
-    "optimal": "Optim preventiv",
-    "standard": "Standard laborator",
-    "outOfRange": "În afara limitelor",
+    "optimal": "Țintă informativă",
+    "standard": "Referință standard",
+    "outOfRange": "În afara referinței",
     "save": "Salvează",
     "cancel": "Anulează",
     "reset": "Resetează",
@@ -180,6 +181,18 @@
       "vitaminD": {
         "name": "25-OH Vitamina D",
         "note": "Esențială pentru imunitate, densitate osoasă și controlul inflamației."
+      },
+      "neutrophils": {
+        "name": "Neutrofile (din Hemoleucogramă)",
+        "note": "Introdu fie procentul (%), fie valoarea absolută — raportul NLR este identic."
+      },
+      "lymphocytes": {
+        "name": "Limfocite (din Hemoleucogramă)",
+        "note": "Introdu în aceeași unitate ca Neutrofilele (% sau absolut) pentru calculul NLR."
+      },
+      "nlr": {
+        "name": "Raport Neutrofile / Limfocite — NLR (calculat)",
+        "note": "Indicator accesibil al echilibrului inflamator/imunitar din orice hemoleucogramă."
       }
     }
   },
@@ -203,7 +216,6 @@
     "subtitle": "Ce protocoale am ales, ce fac biologic și cum le aplici concret.",
     "tabs": {
       "overview": "De ce & Știință",
-      "nutrition": "Alimentație",
       "fmd": "FMD DIY (5 zile)",
       "routine": "Rutină Săptămânală",
       "timers": "Cronometre"

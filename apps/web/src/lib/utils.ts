@@ -5,12 +5,6 @@ export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
 
-export function parseDecimalInput(raw: string): number {
-  const trimmed = raw.trim();
-  if (!trimmed) return Number.NaN;
-  return Number(trimmed.replace(',', '.'));
-}
-
 /**
  * Returns ISO week string formatted as YYYY-Www (e.g. "2026-W49").
  */

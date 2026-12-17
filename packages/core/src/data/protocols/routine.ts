@@ -3,11 +3,11 @@ import type { LongevityRoutineData } from '../../types/protocol';
 export const LONGEVITY_ROUTINE: LongevityRoutineData = {
   triadExplanation: [
     {
-      pillar: { ro: '1. Forță (Upper / Lower)', en: '1. Strength (Upper / Lower)' },
+      pillar: { ro: '1. Forță (60–85% 1RM) & Rezistență (40% 1RM)', en: '1. Strength (60–85% 1RM) & Endurance (40% 1RM)' },
       dose: { ro: '2–4× / săpt. (35–40 min)', en: '2–4× / wk (35–40 min)' },
       mechanism: {
-        ro: 'Păstrează masa musculară și densitatea osoasă, crește sensibilitatea la insulină (GLUT-4) și eliberează miokine antiinflamatoare.',
-        en: 'Preserves muscle mass and bone density, improves insulin sensitivity (GLUT-4), and releases anti-inflammatory myokines.',
+        ro: 'Forța (60–85% 1RM) protejează masa musculară, oasele și eliberează miokine (BDNF, irisină), iar blocurile de rezistență moderată (40% 1RM, 15–20 rep) susțin reînnoirea imunitară.',
+        en: 'Heavy strength (60–85% 1RM) protects muscle, bone density, and releases myokines (BDNF, irisin), while moderate muscular endurance (40% 1RM, 15–20 reps) supports immune renewal.',
       },
     },
     {
@@ -47,13 +47,13 @@ export const LONGEVITY_ROUTINE: LongevityRoutineData = {
     {
       dayKey: 'mon',
       dayLabel: { ro: 'Luni', en: 'Monday' },
-      training: { ro: 'Forță (Upper) 35–40 min + Zonă 2 15–20 min', en: 'Strength (Upper) 35–40 min + Zone 2 15–20 min' },
+      training: { ro: 'Forță Upper (60–85% 1RM) 35–40 min + Zonă 2 15–20 min', en: 'Upper Strength (60–85% 1RM) 35–40 min + Zone 2 15–20 min' },
       thermal: { ro: 'Frig: Duș rece 2 min (dimineața)', en: 'Cold: 2 min cold shower (morning)' },
     },
     {
       dayKey: 'tue',
       dayLabel: { ro: 'Marți', en: 'Tuesday' },
-      training: { ro: 'Forță (Lower) 35–40 min + Zonă 2 15–20 min', en: 'Strength (Lower) 35–40 min + Zone 2 15–20 min' },
+      training: { ro: 'Forță Lower (60–85% 1RM) 35–40 min + Zonă 2 15–20 min', en: 'Lower Strength (60–85% 1RM) 35–40 min + Zone 2 15–20 min' },
       thermal: { ro: 'Căldură: Saună 15 min (post-antrenament)', en: 'Heat: 15 min sauna (post-workout)' },
     },
     {
@@ -65,7 +65,7 @@ export const LONGEVITY_ROUTINE: LongevityRoutineData = {
     {
       dayKey: 'thu',
       dayLabel: { ro: 'Joi', en: 'Thursday' },
-      training: { ro: 'Forță (Upper) 35–40 min + Zonă 2 15–20 min', en: 'Strength (Upper) 35–40 min + Zone 2 15–20 min' },
+      training: { ro: 'Forță Upper (60–85% 1RM) 35–40 min + Zonă 2 15–20 min', en: 'Upper Strength (60–85% 1RM) 35–40 min + Zone 2 15–20 min' },
       thermal: { ro: 'Frig: Duș rece 2 min (dimineața)', en: 'Cold: 2 min cold shower (morning)' },
     },
     {
@@ -91,7 +91,7 @@ export const LONGEVITY_ROUTINE: LongevityRoutineData = {
     {
       dayKey: 'mon',
       dayLabel: { ro: 'Luni', en: 'Monday' },
-      training: { ro: 'Forță Full Body (40 min) + 15 min mers înclinat', en: 'Full Body Strength (40 min) + 15 min incline walk' },
+      training: { ro: 'Full Body Rezistență (40% 1RM, 35–40 min) + 15 min mers înclinat', en: 'Full Body Endurance (40% 1RM, 35–40 min) + 15 min incline walk' },
       thermal: { ro: 'Duș rece 2 min dimineața', en: '2 min cold shower in the morning' },
     },
     {
@@ -109,7 +109,7 @@ export const LONGEVITY_ROUTINE: LongevityRoutineData = {
     {
       dayKey: 'thu',
       dayLabel: { ro: 'Joi', en: 'Thursday' },
-      training: { ro: 'Forță Full Body (40 min) + 15 min mers înclinat', en: 'Full Body Strength (40 min) + 15 min incline walk' },
+      training: { ro: 'Full Body Rezistență (40% 1RM, 35–40 min) + 15 min mers înclinat', en: 'Full Body Endurance (40% 1RM, 35–40 min) + 15 min incline walk' },
       thermal: { ro: 'Baie fierbinte / saună 15–20 min (opțional)', en: 'Hot bath / sauna 15–20 min (optional)' },
     },
     {

@@ -23,7 +23,6 @@ import {
 } from '@/db/backup';
 import { isWebCryptoAvailable } from '@/lib/cryptoBackup';
 import { WEB_UI_COPY } from '@/lib/uiCopy';
-import { useBodyScrollLock } from '@/lib/useBodyScrollLock';
 import { cn } from '@/lib/utils';
 
 interface SettingsModalProps {
@@ -56,7 +55,6 @@ export function SettingsModal({
   // Encrypted export flow
   const [encryptOpen, setEncryptOpen] = useState(false);
   const [encryptPassword, setEncryptPassword] = useState('');
-  const [confirmEncryptPassword, setConfirmEncryptPassword] = useState('');
   const [busyCrypto, setBusyCrypto] = useState(false);
 
   // Pending import flows (no browser window.confirm / window.prompt)
@@ -65,12 +63,9 @@ export function SettingsModal({
   const [pendingImportPayload, setPendingImportPayload] = useState<BackupPayloadV1 | null>(null);
 
   const cryptoSupported = isWebCryptoAvailable();
-  useBodyScrollLock(open);
 
   const refreshStats = () => {
-    void getLocalDataStats()
-      .then(setStats)
-      .catch(() => setStats(null));
+    void getLocalDataStats().then(setStats);
   };
 
   const resetTransient = () => {
@@ -78,7 +73,6 @@ export function SettingsModal({
     setStatusMessage(null);
     setEncryptOpen(false);
     setEncryptPassword('');
-    setConfirmEncryptPassword('');
     setPendingEncrypted(null);
     setDecryptPassword('');
     setPendingImportPayload(null);
@@ -104,34 +98,24 @@ export function SettingsModal({
   if (!open) return null;
 
   const handlePlainExport = async () => {
-    setStatusMessage(null);
-    try {
-      await downloadBackupJson();
-      refreshStats();
-    } catch {
-      setStatusMessage({ tone: 'err', text: copy.exportError });
-    }
+    await downloadBackupJson();
+    refreshStats();
   };
 
   const handleEncryptedExport = async () => {
-    if (encryptPassword.length < 8) {
+    if (encryptPassword.length < 6) {
       setStatusMessage({ tone: 'err', text: copy.encryptPasswordMin });
-      return;
-    }
-    if (encryptPassword !== confirmEncryptPassword) {
-      setStatusMessage({ tone: 'err', text: copy.encryptPasswordMismatch });
       return;
     }
     setBusyCrypto(true);
     try {
       await downloadEncryptedBackupJson(encryptPassword);
       setEncryptPassword('');
-      setConfirmEncryptPassword('');
       setEncryptOpen(false);
       setStatusMessage({ tone: 'ok', text: copy.encryptedExportDone });
       refreshStats();
     } catch {
-      setStatusMessage({ tone: 'err', text: copy.exportError });
+      setStatusMessage({ tone: 'err', text: copy.importError });
     } finally {
       setBusyCrypto(false);
     }
@@ -146,22 +130,18 @@ export function SettingsModal({
     setPendingEncrypted(null);
     setPendingImportPayload(null);
 
-    try {
-      const rawText = await file.text();
-      const inspected = inspectBackupFileText(rawText);
-      if (inspected.kind === 'invalid') {
-        setStatusMessage({ tone: 'err', text: copy.importError });
-        return;
-      }
-      if (inspected.kind === 'encrypted') {
-        setPendingEncrypted(inspected.envelope);
-        setDecryptPassword('');
-        return;
-      }
-      setPendingImportPayload(inspected.payload);
-    } catch {
+    const rawText = await file.text();
+    const inspected = inspectBackupFileText(rawText);
+    if (inspected.kind === 'invalid') {
       setStatusMessage({ tone: 'err', text: copy.importError });
+      return;
     }
+    if (inspected.kind === 'encrypted') {
+      setPendingEncrypted(inspected.envelope);
+      setDecryptPassword('');
+      return;
+    }
+    setPendingImportPayload(inspected.payload);
   };
 
   const handleUnlockEncrypted = async () => {
@@ -177,8 +157,6 @@ export function SettingsModal({
       setDecryptPassword('');
       setStatusMessage(null);
       setPendingImportPayload(unlocked.payload);
-    } catch {
-      setStatusMessage({ tone: 'err', text: copy.decryptError });
     } finally {
       setBusyCrypto(false);
     }
@@ -186,14 +164,10 @@ export function SettingsModal({
 
   const handleConfirmImport = async () => {
     if (!pendingImportPayload) return;
-    try {
-      await importBackupAtomic(pendingImportPayload);
-      setPendingImportPayload(null);
-      setStatusMessage({ tone: 'ok', text: copy.importSuccess });
-      refreshStats();
-    } catch {
-      setStatusMessage({ tone: 'err', text: copy.importError });
-    }
+    await importBackupAtomic(pendingImportPayload);
+    setPendingImportPayload(null);
+    setStatusMessage({ tone: 'ok', text: copy.importSuccess });
+    refreshStats();
   };
 
   const handleWipe = async () => {
@@ -201,15 +175,10 @@ export function SettingsModal({
       setConfirmWipeStep(1);
       return;
     }
-    try {
-      await wipeAllLocalData();
-      setConfirmWipeStep(0);
-      setStatusMessage({ tone: 'ok', text: copy.wipeDone });
-      refreshStats();
-    } catch {
-      setConfirmWipeStep(0);
-      setStatusMessage({ tone: 'err', text: copy.wipeError });
-    }
+    await wipeAllLocalData();
+    setConfirmWipeStep(0);
+    setStatusMessage({ tone: 'ok', text: copy.wipeDone });
+    refreshStats();
   };
 
   return (
@@ -228,7 +197,7 @@ export function SettingsModal({
           <button
             type="button"
             onClick={handleClose}
-            aria-label={copy.closeAria}
+            aria-label="Close"
             className="flex h-9 w-9 items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--fg)] cursor-pointer"
           >
             <X className="h-4 w-4" />
@@ -332,6 +301,7 @@ export function SettingsModal({
               )}
               <p className="leading-relaxed text-[var(--muted)]">{copy.pwaIosStep}</p>
               <p className="leading-relaxed text-[var(--muted)]">{copy.pwaAndroidStep}</p>
+              <p className="leading-relaxed text-[var(--fg)] pt-1 border-t border-[var(--border)]">{copy.pwaNotificationsIosNote}</p>
             </div>
           )}
 
@@ -357,8 +327,12 @@ export function SettingsModal({
                     {copy.statBp}
                   </span>
                   <span>
-                    <strong className="text-[var(--fg)]">{stats.weeksTrackedCount}</strong>{' '}
-                    {copy.statWeeks}
+                    <strong className="text-[var(--fg)]">{stats.dailyLogsCount}</strong>{' '}
+                    {copy.statDays}
+                  </span>
+                  <span>
+                    <strong className="text-[var(--fg)]">{stats.workoutSessionsCount}</strong>{' '}
+                    {copy.statWorkouts}
                   </span>
                 </div>
                 <div className="text-[11px] text-[var(--muted)] tabular-nums">
@@ -418,15 +392,6 @@ export function SettingsModal({
                     value={encryptPassword}
                     placeholder={copy.encryptPasswordPlaceholder}
                     onChange={(e) => setEncryptPassword(e.target.value)}
-                  />
-                </label>
-                <label className="block space-y-1">
-                  <span className="font-medium text-[var(--fg)]">{copy.encryptConfirmLabel}</span>
-                  <Input
-                    type="password"
-                    value={confirmEncryptPassword}
-                    placeholder={copy.encryptConfirmPlaceholder}
-                    onChange={(e) => setConfirmEncryptPassword(e.target.value)}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') {
                         e.preventDefault();
@@ -451,7 +416,6 @@ export function SettingsModal({
                     onClick={() => {
                       setEncryptOpen(false);
                       setEncryptPassword('');
-                      setConfirmEncryptPassword('');
                     }}
                   >
                     {dict.common.cancel}

@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import {
   PLANT_FOODS,
-  getAnchorMaxCount,
   getAnchorsForLevel,
   getDictionary,
   type Locale,
@@ -25,18 +24,15 @@ import { Input } from '@/components/ui/input';
 import { useWeeklyLogs } from '@/db/hooks';
 import { WEB_UI_COPY } from '@/lib/uiCopy';
 import { cn, getRecentIsoWeeks } from '@/lib/utils';
-import type { TimerKind } from '@/features/protocols/ProtocolTimers';
-import { TodayCard } from './TodayCard';
+import type { TimerKind } from '@/features/training/ProtocolTimers';
 
 interface PlanTabProps {
   locale: Locale;
   activeLevel: PlanLevel;
-  busyWeekMode: boolean;
   onSelectLevel: (level: PlanLevel) => void;
   onNavigateLabs: () => void;
   onNavigateTimer: (timer: TimerKind) => void;
   onNavigateFmd: () => void;
-  onNavigateRoutine: () => void;
 }
 
 const PLANT_CATEGORIES: readonly PlantCategory[] = [
@@ -51,12 +47,10 @@ const PLANT_CATEGORIES: readonly PlantCategory[] = [
 export function PlanTab({
   locale,
   activeLevel,
-  busyWeekMode,
   onSelectLevel,
   onNavigateLabs,
   onNavigateTimer,
   onNavigateFmd,
-  onNavigateRoutine,
 }: PlanTabProps) {
   const dict = getDictionary(locale);
   const copy = WEB_UI_COPY[locale].plan;
@@ -98,16 +92,6 @@ export function PlanTab({
         <h1 className="text-xl font-semibold tracking-tight">{dict.plan.title}</h1>
         <p className="text-sm text-[var(--muted)]">{dict.plan.subtitle}</p>
       </div>
-
-      {/* Today Contextual Pulse */}
-      <TodayCard
-        locale={locale}
-        busyWeekMode={busyWeekMode}
-        onNavigateTimer={onNavigateTimer}
-        onNavigateFmd={onNavigateFmd}
-        onNavigateRoutine={onNavigateRoutine}
-        onNavigateLabs={onNavigateLabs}
-      />
 
       {/* Progressive Level Segmented Control */}
       <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-1">
@@ -156,7 +140,7 @@ export function PlanTab({
             variant="ghost"
             onClick={() => setWeekIndex((i) => Math.min(recentWeeks.length - 1, i + 1))}
             disabled={weekIndex >= recentWeeks.length - 1}
-            aria-label={copy.previousWeekAria}
+            aria-label="Previous week"
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
@@ -171,7 +155,7 @@ export function PlanTab({
             variant="ghost"
             onClick={() => setWeekIndex((i) => Math.max(0, i - 1))}
             disabled={weekIndex === 0}
-            aria-label={copy.nextWeekAria}
+            aria-label="Next week"
           >
             <ChevronRight className="h-4 w-4" />
           </Button>
@@ -186,7 +170,6 @@ export function PlanTab({
           const selectedItems = logEntry?.selectedItems ?? [];
           const customItems = selectedItems.filter((id) => !presetPlantIds.has(id));
           const isDone = current >= anchor.targetCount;
-          const maxCount = getAnchorMaxCount(anchor);
           const pct = Math.min(100, Math.round((current / anchor.targetCount) * 100));
           const isWhyOpen = expandedWhyId === anchor.id;
 
@@ -236,7 +219,7 @@ export function PlanTab({
                     type="button"
                     onClick={() => void setAnchorCount(anchor.id, current - 1, anchor.targetCount)}
                     disabled={current <= 0}
-                    aria-label={`${copy.decreaseAria} ${anchor.title[locale]}`}
+                    aria-label={`Decrease ${anchor.title[locale]}`}
                     className="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--fg)] hover:bg-[var(--surface-subtle)] disabled:opacity-30 cursor-pointer"
                   >
                     <Minus className="h-4 w-4" />
@@ -252,9 +235,8 @@ export function PlanTab({
                   <button
                     type="button"
                     onClick={() => void setAnchorCount(anchor.id, current + 1, anchor.targetCount)}
-                    disabled={current >= maxCount}
-                    aria-label={`${copy.increaseAria} ${anchor.title[locale]}`}
-                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--fg)] hover:bg-[var(--surface-subtle)] disabled:opacity-30 cursor-pointer"
+                    aria-label={`Increase ${anchor.title[locale]}`}
+                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--fg)] hover:bg-[var(--surface-subtle)] cursor-pointer"
                   >
                     <Plus className="h-4 w-4" />
                   </button>

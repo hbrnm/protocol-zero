@@ -1,4 +1,4 @@
-import type { Locale, PlanLevel } from './storage';
+import type { Locale, PlanLevel, WorkoutTemplateId } from './storage';
 
 export type LocalizedText = Record<Locale, string>;
 
@@ -26,7 +26,7 @@ export interface CoreProtocolPillar {
   replacesHype: LocalizedText;
   howToApply: LocalizedText;
   precautions?: LocalizedText;
-  actionLink?: 'fmd' | 'routine' | 'nutrition';
+  actionLink?: 'fmd' | 'training' | 'meals' | 'today';
 }
 
 export interface FastingComparisonRow {
@@ -43,6 +43,12 @@ export interface FmdTimelineStage {
   days: LocalizedText;
   title: LocalizedText;
   mechanism: LocalizedText;
+}
+
+export interface FmdExclusionItem {
+  id: string;
+  label: LocalizedText;
+  reason: LocalizedText;
 }
 
 export interface FmdMealRow {
@@ -82,9 +88,11 @@ export interface FmdWorkoutDay {
 export interface FmdProtocolData {
   overview: LocalizedText;
   frequency: LocalizedText;
+  exclusions: readonly FmdExclusionItem[];
   timeline: readonly FmdTimelineStage[];
   contraindications: readonly LocalizedText[];
   phases: readonly FmdPhase[];
+  refeedingDays7To10: readonly LocalizedText[];
   soupVariations: readonly { name: LocalizedText; ingredients: LocalizedText }[];
   coreRules: readonly LocalizedText[];
   shoppingList: readonly FmdShoppingItem[];
@@ -119,45 +127,75 @@ export interface LongevityRoutineData {
   antiSabotageRules: readonly LocalizedText[];
 }
 
-export interface PlateRuleItem {
+export interface GlycemicLever {
   id: string;
-  portion: LocalizedText;
+  order: number;
   title: LocalizedText;
   detail: LocalizedText;
+  caution?: LocalizedText;
 }
 
-export type MealTemplateSlot = 'morning' | 'main' | 'quick';
+export interface WeeklyMenuDay {
+  dayKey: 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
+  dayLabel: LocalizedText;
+  breakfast: LocalizedText;
+  lunch: LocalizedText;
+  dinner: LocalizedText;
+}
 
-export interface MealTemplateItem {
+export type GroceryCategory = 'proteins' | 'legumes_plants' | 'veggies_greens' | 'healthy_fats';
+
+export interface WeeklyGroceryItem {
   id: string;
-  slot: MealTemplateSlot;
-  title: LocalizedText;
-  prepMinutes: string;
-  proteinGrams: string;
-  plantsCount: string;
-  formula: LocalizedText;
-  swapNote: LocalizedText;
+  category: GroceryCategory;
+  label: LocalizedText;
 }
 
-export interface PantryCategoryGroup {
+export interface NutritionGuideData {
+  principlesSummary: LocalizedText;
+  leucineNote: LocalizedText;
+  glycemicLevers: readonly GlycemicLever[];
+  weeklyMenu: readonly WeeklyMenuDay[];
+  groceryList: readonly WeeklyGroceryItem[];
+}
+
+export interface WorkoutExercisePreset {
   id: string;
-  title: LocalizedText;
-  items: LocalizedText;
+  name: LocalizedText;
+  defaultSets: number;
+  defaultReps: number;
+  defaultWeightKg: number;
 }
 
-export interface DailyNutritionProtocolData {
-  overview: LocalizedText;
-  plateRules: readonly PlateRuleItem[];
-  mealOrderRule: {
-    title: LocalizedText;
-    steps: LocalizedText;
-    rationale: LocalizedText;
-  };
-  circadianWindow: {
-    title: LocalizedText;
-    detail: LocalizedText;
-  };
-  mealTemplates: readonly MealTemplateItem[];
-  pantryStaples: readonly PantryCategoryGroup[];
-  avoidList: readonly LocalizedText[];
+export interface WorkoutTemplate {
+  id: WorkoutTemplateId;
+  intensityTag: LocalizedText;
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  defaultZone2Minutes: number;
+  exercises: readonly WorkoutExercisePreset[];
+}
+
+export interface DailyConsistencySummary {
+  completedHabitsToday: number;
+  totalHabitsPerDay: number;
+  consecutiveDays: number;
+  activeLast7Days: number;
+  avgSleepLast7Days: number | null;
+  totalSocialLast7Days: number;
+  avgSocialLast7Days: number | null;
+}
+
+export interface WeeklyWorkoutSummary {
+  isoWeek: string;
+  sessionsCount: number;
+  totalTonnageKg: number;
+  totalZone2Minutes: number;
+}
+
+export interface IcsReminderItem {
+  id: 'morning_light' | 'post_meal_walk' | 'early_dinner' | 'screens_off' | 'nsdr';
+  enabled: boolean;
+  time: string;
+  durationMinutes: number;
 }

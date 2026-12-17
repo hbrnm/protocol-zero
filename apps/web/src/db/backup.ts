@@ -12,23 +12,27 @@ import { db, ensureDefaultPreferences } from './database';
 export interface LocalDataStats {
   labPanelsCount: number;
   bpLogsCount: number;
+  dailyLogsCount: number;
+  workoutSessionsCount: number;
   weeksTrackedCount: number;
-  hasActiveFmd: boolean;
 }
 
 export async function getLocalDataStats(): Promise<LocalDataStats> {
-  const [labPanelsCount, bpLogsCount, weeklyLogs, activeFmd] = await Promise.all([
-    db.labPanels.count(),
-    db.bpLogs.count(),
-    db.weeklyLogs.toArray(),
-    db.fmdCycle.get('active'),
-  ]);
+  const [labPanelsCount, bpLogsCount, dailyLogsCount, workoutSessionsCount, weeklyLogs] =
+    await Promise.all([
+      db.labPanels.count(),
+      db.bpLogs.count(),
+      db.dailyLogs.count(),
+      db.workoutSessions.count(),
+      db.weeklyLogs.toArray(),
+    ]);
   const distinctWeeks = new Set(weeklyLogs.map((l) => l.isoWeek));
   return {
     labPanelsCount,
     bpLogsCount,
+    dailyLogsCount,
+    workoutSessionsCount,
     weeksTrackedCount: distinctWeeks.size,
-    hasActiveFmd: Boolean(activeFmd && !activeFmd.completedAt),
   };
 }
 
@@ -38,12 +42,24 @@ export async function buildBackupPayload(): Promise<BackupPayloadV1> {
   const updatedPrefs = { ...currentPrefs, lastBackupAt: nowIso };
   await db.preferences.put(updatedPrefs);
 
-  const [weeklyLogs, labPanels, fmdChecklist, bpLogs, fmdCycle] = await Promise.all([
+  const [
+    weeklyLogs,
+    labPanels,
+    fmdChecklist,
+    bpLogs,
+    fmdCycle,
+    dailyLogs,
+    workoutSessions,
+    groceryChecklist,
+  ] = await Promise.all([
     db.weeklyLogs.toArray(),
     db.labPanels.toArray(),
     db.fmdChecklist.toArray(),
     db.bpLogs.toArray(),
     db.fmdCycle.get('active'),
+    db.dailyLogs.toArray(),
+    db.workoutSessions.toArray(),
+    db.groceryChecklist.toArray(),
   ]);
 
   const payload: BackupPayloadV1 = {
@@ -57,14 +73,17 @@ export async function buildBackupPayload(): Promise<BackupPayloadV1> {
       fmdChecklist,
       bpLogs,
       fmdCycle: fmdCycle ?? null,
+      dailyLogs,
+      workoutSessions,
+      groceryChecklist,
     },
   };
 
   return BackupPayloadV1Schema.parse(payload);
 }
 
-function triggerJsonDownload(content: string, filename: string): void {
-  const blob = new Blob([content], { type: 'application/json' });
+function triggerDownload(content: string, filename: string, mimeType: string): void {
+  const blob = new Blob([content], { type: mimeType });
   const url = URL.createObjectURL(blob);
 
   const link = document.createElement('a');
@@ -79,16 +98,25 @@ function triggerJsonDownload(content: string, filename: string): void {
 export async function downloadBackupJson(): Promise<void> {
   const payload = await buildBackupPayload();
   const json = JSON.stringify(payload, null, 2);
-  triggerJsonDownload(json, `protocol0-backup-${getTodayDateString()}.json`);
+  triggerDownload(json, `protocol0-backup-${getTodayDateString()}.json`, 'application/json');
 }
 
 export async function downloadEncryptedBackupJson(password: string): Promise<void> {
   const payload = await buildBackupPayload();
   const plainJson = JSON.stringify(payload);
   const envelope = await encryptBackupText(plainJson, password);
-  triggerJsonDownload(
+  triggerDownload(
     JSON.stringify(envelope, null, 2),
     `protocol0-backup-${getTodayDateString()}.p0enc.json`,
+    'application/json',
+  );
+}
+
+export function downloadIcsCalendarFile(icsContent: string): void {
+  triggerDownload(
+    icsContent,
+    `protocol0-reminders-${getTodayDateString()}.ics`,
+    'text/calendar;charset=utf-8',
   );
 }
 
@@ -131,50 +159,53 @@ export async function unlockEncryptedBackup(
   }
 }
 
-export async function importBackupAtomic(payload: BackupPayloadV1): Promise<void> {
-  await db.transaction(
-    'rw',
-    [db.preferences, db.weeklyLogs, db.labPanels, db.fmdChecklist, db.bpLogs, db.fmdCycle],
-    async () => {
-      await db.preferences.clear();
-      await db.weeklyLogs.clear();
-      await db.labPanels.clear();
-      await db.fmdChecklist.clear();
-      await db.bpLogs.clear();
-      await db.fmdCycle.clear();
+const ALL_TABLES = [
+  db.preferences,
+  db.weeklyLogs,
+  db.labPanels,
+  db.fmdChecklist,
+  db.bpLogs,
+  db.fmdCycle,
+  db.dailyLogs,
+  db.workoutSessions,
+  db.groceryChecklist,
+] as const;
 
-      await db.preferences.put(payload.data.preferences);
-      if (payload.data.weeklyLogs.length > 0) {
-        await db.weeklyLogs.bulkPut(payload.data.weeklyLogs);
-      }
-      if (payload.data.labPanels.length > 0) {
-        await db.labPanels.bulkPut(payload.data.labPanels);
-      }
-      if (payload.data.fmdChecklist.length > 0) {
-        await db.fmdChecklist.bulkPut(payload.data.fmdChecklist);
-      }
-      if (payload.data.bpLogs && payload.data.bpLogs.length > 0) {
-        await db.bpLogs.bulkPut(payload.data.bpLogs);
-      }
-      if (payload.data.fmdCycle) {
-        await db.fmdCycle.put(payload.data.fmdCycle);
-      }
-    },
-  );
+export async function importBackupAtomic(payload: BackupPayloadV1): Promise<void> {
+  await db.transaction('rw', [...ALL_TABLES], async () => {
+    await Promise.all(ALL_TABLES.map((table) => table.clear()));
+
+    await db.preferences.put(payload.data.preferences);
+    if (payload.data.weeklyLogs.length > 0) {
+      await db.weeklyLogs.bulkPut(payload.data.weeklyLogs);
+    }
+    if (payload.data.labPanels.length > 0) {
+      await db.labPanels.bulkPut(payload.data.labPanels);
+    }
+    if (payload.data.fmdChecklist.length > 0) {
+      await db.fmdChecklist.bulkPut(payload.data.fmdChecklist);
+    }
+    if (payload.data.bpLogs && payload.data.bpLogs.length > 0) {
+      await db.bpLogs.bulkPut(payload.data.bpLogs);
+    }
+    if (payload.data.fmdCycle) {
+      await db.fmdCycle.put(payload.data.fmdCycle);
+    }
+    if (payload.data.dailyLogs && payload.data.dailyLogs.length > 0) {
+      await db.dailyLogs.bulkPut(payload.data.dailyLogs);
+    }
+    if (payload.data.workoutSessions && payload.data.workoutSessions.length > 0) {
+      await db.workoutSessions.bulkPut(payload.data.workoutSessions);
+    }
+    if (payload.data.groceryChecklist && payload.data.groceryChecklist.length > 0) {
+      await db.groceryChecklist.bulkPut(payload.data.groceryChecklist);
+    }
+  });
 }
 
 export async function wipeAllLocalData(): Promise<void> {
-  await db.transaction(
-    'rw',
-    [db.preferences, db.weeklyLogs, db.labPanels, db.fmdChecklist, db.bpLogs, db.fmdCycle],
-    async () => {
-      await db.preferences.clear();
-      await db.weeklyLogs.clear();
-      await db.labPanels.clear();
-      await db.fmdChecklist.clear();
-      await db.bpLogs.clear();
-      await db.fmdCycle.clear();
-      await db.preferences.put(DEFAULT_USER_PREFERENCES);
-    },
-  );
+  await db.transaction('rw', [...ALL_TABLES], async () => {
+    await Promise.all(ALL_TABLES.map((table) => table.clear()));
+    await db.preferences.put(DEFAULT_USER_PREFERENCES);
+  });
 }

@@ -2,7 +2,6 @@ import { ShieldCheck } from 'lucide-react';
 import type { Locale } from '@protocol0/core';
 import { Button } from '@/components/ui/button';
 import { WEB_UI_COPY } from '@/lib/uiCopy';
-import { useBodyScrollLock } from '@/lib/useBodyScrollLock';
 
 interface DisclaimerModalProps {
   open: boolean;
@@ -17,8 +16,6 @@ export function DisclaimerModal({
   onToggleLocale,
   onAccept,
 }: DisclaimerModalProps) {
-  useBodyScrollLock(open);
-
   if (!open) return null;
 
   const copy = WEB_UI_COPY[locale].disclaimerModal;

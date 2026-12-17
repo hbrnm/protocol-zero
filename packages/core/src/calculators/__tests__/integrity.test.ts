@@ -2,10 +2,11 @@ import { describe, expect, it } from 'vitest';
 import en from '../../i18n/en.json';
 import ro from '../../i18n/ro.json';
 import { SAMPLE_LAB_PANEL_VALUES } from '../../data/biomarkers';
-import { getAnchorMaxCountById, getAnchorsForLevel, WEEKLY_ANCHORS } from '../../data/levels';
+import { getAnchorsForLevel, WEEKLY_ANCHORS } from '../../data/levels';
 import { PLANT_FOODS } from '../../data/plants';
 import { FMD_PROTOCOL } from '../../data/protocols/fmd';
-import { DAILY_NUTRITION_PROTOCOL } from '../../data/protocols/nutrition';
+import { NUTRITION_GUIDE } from '../../data/protocols/nutrition';
+import { WORKOUT_TEMPLATES } from '../../data/protocols/workouts';
 import { CORE_PROTOCOLS, FASTING_COMPARISON } from '../../data/protocols/overview';
 import { LONGEVITY_ROUTINE } from '../../data/protocols/routine';
 import { SUPPLEMENTS } from '../../data/supplements';
@@ -47,20 +48,11 @@ describe('dataset, i18n parity, and backup schema integrity', () => {
       expect(anchor.evidence.ro.length).toBeGreaterThan(10);
       expect(anchor.evidence.en.length).toBeGreaterThan(10);
     }
-
-    expect(getAnchorMaxCountById('morning_light', 5)).toBe(7);
-    expect(getAnchorMaxCountById('fmd_quarterly', 1)).toBe(1);
-    expect(getAnchorMaxCountById('lab_checkup', 1)).toBe(1);
-    expect(getAnchorMaxCountById('thirty_plants', 30)).toBe(60);
   });
 
   it('has complete bilingual datasets for core protocols, plants, timing, presets, supplements, FMD, and routines', () => {
     expect(CORE_PROTOCOLS).toHaveLength(6);
     expect(FASTING_COMPARISON).toHaveLength(3);
-    expect(DAILY_NUTRITION_PROTOCOL.plateRules).toHaveLength(4);
-    expect(DAILY_NUTRITION_PROTOCOL.mealTemplates.length).toBeGreaterThanOrEqual(5);
-    expect(DAILY_NUTRITION_PROTOCOL.pantryStaples).toHaveLength(2);
-    expect(DAILY_NUTRITION_PROTOCOL.avoidList.length).toBeGreaterThanOrEqual(3);
     expect(PLANT_FOODS.length).toBeGreaterThanOrEqual(45);
     const plantIds = new Set(PLANT_FOODS.map((p) => p.id));
     expect(plantIds.size).toBe(PLANT_FOODS.length);
@@ -71,6 +63,12 @@ describe('dataset, i18n parity, and backup schema integrity', () => {
     expect(FMD_PROTOCOL.timeline).toHaveLength(4);
     expect(FMD_PROTOCOL.contraindications.length).toBeGreaterThanOrEqual(3);
     expect(FMD_PROTOCOL.shoppingList.length).toBeGreaterThanOrEqual(15);
+    expect(FMD_PROTOCOL.exclusions).toHaveLength(4);
+    expect(FMD_PROTOCOL.refeedingDays7To10).toHaveLength(3);
+    expect(NUTRITION_GUIDE.glycemicLevers).toHaveLength(5);
+    expect(NUTRITION_GUIDE.weeklyMenu).toHaveLength(7);
+    expect(NUTRITION_GUIDE.groceryList.length).toBeGreaterThanOrEqual(18);
+    expect(WORKOUT_TEMPLATES).toHaveLength(4);
     expect(LONGEVITY_ROUTINE.triadExplanation).toHaveLength(3);
     expect(LONGEVITY_ROUTINE.thermalLogic).toHaveLength(2);
     expect(LONGEVITY_ROUTINE.standardWeek).toHaveLength(7);
@@ -81,6 +79,7 @@ describe('dataset, i18n parity, and backup schema integrity', () => {
     const res = evaluateLabPanel(SAMPLE_LAB_PANEL_VALUES);
     expect(res.derived.homaIr).not.toBeNull();
     expect(res.derived.tgHdlRatio).not.toBeNull();
+    expect(res.derived.nlr).not.toBeNull();
     expect(res.summary.optimal).toBeGreaterThan(0);
     expect(res.summary.standard).toBeGreaterThan(0);
     expect(res.summary.outOfRange).toBeGreaterThan(0);

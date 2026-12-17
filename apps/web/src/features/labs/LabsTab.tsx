@@ -39,10 +39,12 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useLabPanels } from '@/db/hooks';
 import { WEB_UI_COPY } from '@/lib/uiCopy';
-import { cn, getTodayDateString, parseDecimalInput } from '@/lib/utils';
+import { cn, getTodayDateString } from '@/lib/utils';
 import { LabOrderChecklist } from './LabOrderChecklist';
 import { LabPrintSheet } from './LabPrintSheet';
 import { LabTrendChart } from './LabTrendChart';
+import { ScienceOverviewDrawer } from './ScienceOverviewDrawer';
+import { SocialHealthCard } from './SocialHealthCard';
 import { VitalsSection } from './VitalsSection';
 
 interface LabsTabProps {
@@ -170,37 +172,6 @@ export function LabsTab({
     lipids_micronutrients: false,
   });
   const [showPreDraw, setShowPreDraw] = useState(false);
-  const prevUnitSystemRef = useRef<UnitSystem>(unitSystem);
-
-  useEffect(() => {
-    const prevUnit = prevUnitSystemRef.current;
-    if (prevUnit === unitSystem) return;
-    prevUnitSystemRef.current = unitSystem;
-
-    if (isSampleMode) {
-      populateInputsFromValues(SAMPLE_LAB_PANEL_VALUES);
-      return;
-    }
-
-    setRawInputs((prev) => {
-      const converted: Partial<Record<DirectBiomarkerKey, string>> = {};
-      for (const def of BIOMARKER_LIST) {
-        if (def.derived) continue;
-        const key = def.key as DirectBiomarkerKey;
-        const rawStr = prev[key];
-        if (!rawStr || rawStr.trim() === '') continue;
-        const parsed = parseDecimalInput(rawStr);
-        if (!Number.isFinite(parsed) || parsed < 0) {
-          converted[key] = rawStr;
-          continue;
-        }
-        const conv = toConventionalUnit(key, parsed, prevUnit);
-        const nextDisp = conv !== null ? fromConventionalUnit(key, conv, unitSystem) : null;
-        converted[key] = nextDisp !== null ? String(nextDisp) : rawStr;
-      }
-      return converted;
-    });
-  }, [unitSystem, isSampleMode]);
 
   useEffect(() => {
     if (!printState) return;
@@ -215,26 +186,21 @@ export function LabsTab({
     };
   }, [printState]);
 
-  const { normalizedValues, invalidInputKeys } = useMemo(() => {
+  const normalizedValues = useMemo<LabValues>(() => {
     const vals: LabValues = {};
-    const invalid = new Set<DirectBiomarkerKey>();
     for (const def of BIOMARKER_LIST) {
       if (def.derived) continue;
       const key = def.key as DirectBiomarkerKey;
       const rawStr = rawInputs[key];
       if (!rawStr || rawStr.trim() === '') continue;
-      const parsed = parseDecimalInput(rawStr);
-      const isValid = Number.isFinite(parsed) && (def.allowZero ? parsed >= 0 : parsed > 0);
-      if (!isValid) {
-        invalid.add(key);
-        continue;
-      }
+      const parsed = Number(rawStr.replace(',', '.'));
+      if (!Number.isFinite(parsed) || parsed < 0) continue;
       const conventional = toConventionalUnit(key, parsed, unitSystem);
       if (conventional !== null) {
         vals[key] = conventional;
       }
     }
-    return { normalizedValues: vals, invalidInputKeys: invalid };
+    return vals;
   }, [rawInputs, unitSystem]);
 
   const liveEval = useMemo(() => evaluateLabPanel(normalizedValues), [normalizedValues]);
@@ -341,6 +307,9 @@ export function LabsTab({
           <span>{dict.app.disclaimer}</span>
         </div>
 
+        {/* Social Health Daily Counter */}
+        <SocialHealthCard locale={locale} />
+
         {/* Pre-Draw Rules Accordion */}
         <Card className="p-0 overflow-hidden">
           <button
@@ -431,7 +400,6 @@ export function LabsTab({
                         const key = def.key as DirectBiomarkerKey;
                         const labelMeta = dict.labs.biomarkers[key];
                         const unit = formatUnit(def, unitSystem);
-                        const isInvalid = invalidInputKeys.has(key);
                         return (
                           <label key={key} className="space-y-1 text-xs">
                             <div className="flex items-center justify-between gap-2">
@@ -446,9 +414,7 @@ export function LabsTab({
                               type="number"
                               inputMode="decimal"
                               step="any"
-                              min={def.allowZero ? '0' : '0.01'}
-                              aria-invalid={isInvalid}
-                              className={isInvalid ? 'border-[var(--alert)]' : undefined}
+                              min="0"
                               placeholder={`${copy.optimalRangeLabel}: ${formatBounds(def, def.optimal, unitSystem)}`}
                               value={rawInputs[key] ?? ''}
                               onChange={(e) => {
@@ -456,11 +422,6 @@ export function LabsTab({
                                 setRawInputs((prev) => ({ ...prev, [key]: e.target.value }));
                               }}
                             />
-                            {isInvalid && (
-                              <span className="block text-[11px] text-[var(--alert)]">
-                                {copy.invalidValueHint}
-                              </span>
-                            )}
                           </label>
                         );
                       })}
@@ -754,6 +715,9 @@ export function LabsTab({
             })
           )}
         </div>
+
+        {/* Why & Science Reference Drawer */}
+        <ScienceOverviewDrawer locale={locale} />
 
         {/* Mobile Floating Jump Pill to Live Decoding */}
         {liveEval.summary.total > 0 && (

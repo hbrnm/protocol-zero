@@ -4,7 +4,6 @@ import {
   calculateHeartRateZones,
   calculateWhtr,
   evaluateBloodPressure,
-  getFmdCycleProgress,
   summarizeBloodPressureLogs,
 } from '../physiology';
 
@@ -119,31 +118,6 @@ describe('physiology calculators', () => {
         zone: 'optimal',
         windowStartDate: '2026-12-01',
         windowEndDate: '2026-12-03',
-      });
-    });
-  });
-
-  describe('getFmdCycleProgress', () => {
-    it('computes active day 1..6 and flags cycles older than 7 days as expired', () => {
-      expect(getFmdCycleProgress('2026-12-01', '2026-12-01')).toEqual({
-        elapsedDays: 1,
-        clampedDay: 1,
-        isExpired: false,
-      });
-      expect(getFmdCycleProgress('2026-12-01', '2026-12-06')).toEqual({
-        elapsedDays: 6,
-        clampedDay: 6,
-        isExpired: false,
-      });
-      expect(getFmdCycleProgress('2026-12-01', '2026-12-07')).toEqual({
-        elapsedDays: 7,
-        clampedDay: 6,
-        isExpired: false,
-      });
-      expect(getFmdCycleProgress('2026-12-01', '2026-12-08')).toEqual({
-        elapsedDays: 8,
-        clampedDay: 6,
-        isExpired: true,
       });
     });
   });

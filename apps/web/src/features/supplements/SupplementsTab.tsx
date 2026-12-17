@@ -17,13 +17,14 @@ import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { WEB_UI_COPY } from '@/lib/uiCopy';
-import { cn, parseDecimalInput } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 
 export type SupplementsSubTab = 'catalog' | 'calculators' | 'timing';
 
 interface SupplementsTabProps {
   locale: Locale;
   initialSubTab?: SupplementsSubTab;
+  embedded?: boolean;
 }
 
 type TierFilter = 'all' | EvidenceTier;
@@ -35,11 +36,12 @@ function tierTone(tier: EvidenceTier): 'optimal' | 'standard' | 'alert' {
 }
 
 function parseOptionalPositive(val: string): number | undefined {
-  const n = parseDecimalInput(val);
+  if (!val.trim()) return undefined;
+  const n = Number(val.replace(',', '.'));
   return Number.isFinite(n) && n > 0 ? n : undefined;
 }
 
-export function SupplementsTab({ locale, initialSubTab }: SupplementsTabProps) {
+export function SupplementsTab({ locale, initialSubTab, embedded = false }: SupplementsTabProps) {
   const dict = getDictionary(locale);
   const copy = WEB_UI_COPY[locale].supplements;
 
@@ -88,31 +90,33 @@ export function SupplementsTab({ locale, initialSubTab }: SupplementsTabProps) {
   }, [locale, searchQuery, tierFilter]);
 
   const omega3Result = parseOmega3Label({
-    totalOilMg: parseDecimalInput(o3Oil),
-    epaMg: parseDecimalInput(o3Epa),
-    dhaMg: parseDecimalInput(o3Dha),
+    totalOilMg: Number(o3Oil),
+    epaMg: Number(o3Epa),
+    dhaMg: Number(o3Dha),
     form: o3Form,
     bottlePrice: parseOptionalPositive(o3Price),
     capsulesPerBottle: parseOptionalPositive(o3CapsBottle),
   });
 
   const magResult = parseMagnesiumLabel({
-    elementalMgPerCapsule: parseDecimalInput(mgElem),
+    elementalMgPerCapsule: Number(mgElem),
     form: mgForm,
     hasOxideInIngredients: mgHasOxide,
     bottlePrice: parseOptionalPositive(mgPrice),
     capsulesPerBottle: parseOptionalPositive(mgCapsBottle),
   });
 
-  const vitDResult = convertVitaminD(parseDecimalInput(vitDVal), vitDUnit);
+  const vitDResult = convertVitaminD(Number(vitDVal), vitDUnit);
 
   return (
     <div className="space-y-5">
-      {/* Header */}
-      <div className="space-y-1">
-        <h1 className="text-xl font-semibold tracking-tight">{dict.supplements.title}</h1>
-        <p className="text-sm text-[var(--muted)]">{dict.supplements.subtitle}</p>
-      </div>
+      {/* Header (hidden when embedded in MealsTab) */}
+      {!embedded && (
+        <div className="space-y-1">
+          <h1 className="text-xl font-semibold tracking-tight">{dict.supplements.title}</h1>
+          <p className="text-sm text-[var(--muted)]">{dict.supplements.subtitle}</p>
+        </div>
+      )}
 
       {/* 3 Sub-tabs */}
       <div className="grid grid-cols-3 gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-1">
@@ -152,7 +156,7 @@ export function SupplementsTab({ locale, initialSubTab }: SupplementsTabProps) {
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                aria-label={copy.clearSearchAria}
+                aria-label="Clear search"
                 className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-1 text-[var(--muted)] hover:text-[var(--fg)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
@@ -285,7 +289,7 @@ export function SupplementsTab({ locale, initialSubTab }: SupplementsTabProps) {
                   <Input
                     type="number"
                     inputMode="decimal"
-                    placeholder={copy.bottlePriceExampleOmega3}
+                    placeholder="ex. 90"
                     value={o3Price}
                     onChange={(e) => setO3Price(e.target.value)}
                   />
@@ -417,7 +421,7 @@ export function SupplementsTab({ locale, initialSubTab }: SupplementsTabProps) {
                   <Input
                     type="number"
                     inputMode="decimal"
-                    placeholder={copy.bottlePriceExampleMag}
+                    placeholder="ex. 60"
                     value={mgPrice}
                     onChange={(e) => setMgPrice(e.target.value)}
                   />

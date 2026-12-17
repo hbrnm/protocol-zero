@@ -33,9 +33,7 @@ export function LabTrendChart({ panels, locale, unitSystem }: LabTrendChartProps
 
   const seriesByKey = useMemo(() => {
     // Chronological order (oldest -> newest)
-    const chronological = [...panels].sort(
-      (a, b) => a.date.localeCompare(b.date) || a.createdAt.localeCompare(b.createdAt),
-    );
+    const chronological = [...panels].sort((a, b) => a.date.localeCompare(b.date));
     const map = new Map<BiomarkerKey, TrendPoint[]>();
 
     for (const panel of chronological) {

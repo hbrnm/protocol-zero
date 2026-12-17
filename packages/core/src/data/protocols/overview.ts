@@ -62,7 +62,7 @@ export const CORE_PROTOCOLS: readonly CoreProtocolPillar[] = [
       ro: 'Urmează șablonul Luni–Duminică (sau Modul Săptămână Aglomerată: 2× Full Body + 1× 4×4) din sub-tab-ul Rutină Săptămânală.',
       en: 'Follow the Monday–Sunday schedule (or Busy Week Mode: 2× Full Body + 1× 4×4) in the Weekly Routine sub-tab.',
     },
-    actionLink: 'routine',
+    actionLink: 'training',
   },
   {
     id: 'nutrition_30_plants',
@@ -94,7 +94,6 @@ export const CORE_PROTOCOLS: readonly CoreProtocolPillar[] = [
       ro: 'Nu trebuie să fii vegan: fiecare condiment (turmeric, oregano, usturoi), nucă, sămânță sau legumă diferită se pune ca 1 punct în contorul de 30 de plante din Nivelul 2.',
       en: 'You do not need to be vegan: every distinct herb, spice, nut, seed, fruit, or vegetable counts as 1 point toward the 30-plant counter in Plan Level 2.',
     },
-    actionLink: 'nutrition',
   },
   {
     id: 'fmd_diy',
@@ -166,25 +165,25 @@ export const CORE_PROTOCOLS: readonly CoreProtocolPillar[] = [
       ro: 'Hidratează-te cu electroliți după saună; evită expunerile termice extreme dacă ai hipertensiune necontrolată sau afecțiuni cardiovasculare instabile.',
       en: 'Rehydrate with electrolytes after sauna; avoid extreme thermal stress if you have uncontrolled hypertension or unstable cardiovascular conditions.',
     },
-    actionLink: 'routine',
+    actionLink: 'training',
   },
   {
     id: 'slow_breathing',
     order: 6,
     costBadge: { ro: 'Cost 0 €', en: '€0 cost' },
     evidenceLevel: { ro: 'Dovezi: Ridicat', en: 'Evidence: High' },
-    title: { ro: '6. Reglare nervoasă — Respirație lentă (4–6)', en: '6. Nervous System Regulation — Slow 4–6 Breathing' },
+    title: { ro: '6. Reglare nervoasă (4–6, NSDR) & Sănătate Socială', en: '6. Nervous Regulation (4–6, NSDR) & Social Health' },
     subtitle: {
-      ro: '4 secunde inspir · 6 secunde expir · 5–10 min / zi',
-      en: '4s inhale · 6s exhale · 5–10 min / day',
+      ro: 'Respirație 4–6 · NSDR 10–15 min · Micro-interacțiuni sociale zilnice',
+      en: '4–6 Breathing · NSDR 10–15 min · Daily face-to-face social contact',
     },
     whatItIs: {
       ro: 'Respirație conștientă pe nas la o frecvență de ~5–6 respirații pe minut (4 secunde inspir, 6 secunde expir lung), practicată 5–10 minute în momente de stres sau seara înainte de somn.',
       en: 'Deliberate nasal breathing at ~5–6 breaths per minute (4 seconds inhale, 6 seconds extended exhale), practiced for 5–10 minutes during stress or before sleep.',
     },
     whatItDoes: {
-      ro: 'Expirul mai lung decât inspirul stimulează direct nervul vag, frânează sistemul nervos simpatic (luptă-sau-fugi), scade cortizolul și tensiunea arterială și crește variabilitatea ritmului cardiac (HRV).',
-      en: 'Exhaling longer than inhaling directly stimulates the vagus nerve, downregulates sympathetic fight-or-flight tone, lowers cortisol and blood pressure, and raises heart rate variability (HRV).',
+      ro: 'Expirul prelungit (4–6), sesiunile NSDR și interacțiunile sociale directe stimulează nervul vag, calmează axa HPA (cortizol, hs-CRP, IL-6) și contracarează inflammaging-ul accelerat de stresul cronic și izolare.',
+      en: 'Extended exhales (4–6), NSDR sessions, and real face-to-face social contact stimulate the vagus nerve, calm the HPA stress axis (cortisol, hs-CRP, IL-6), and counter chronic-stress inflammaging.',
     },
     whyChosen: {
       ro: 'Stresul cronic menține cortizolul și inflamația ridicate chiar și când mănânci și te antrenezi corect. Este cea mai rapidă și accesibilă metodă fiziologică validată clinic de a schimba starea sistemului nervos.',

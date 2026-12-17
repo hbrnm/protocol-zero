@@ -1,200 +1,214 @@
-import type { DailyNutritionProtocolData } from '../../types/protocol';
+import type { NutritionGuideData } from '../../types/protocol';
 
-export const DAILY_NUTRITION_PROTOCOL: DailyNutritionProtocolData = {
-  overview: {
-    ro: 'Nu ai nevoie de numărat calorii sau rețete complicate. Combină zilnic formula farfuriei (proteină adecvată + fibre + grăsimi integrale) cu ținta de 30 de specii vegetale diferite pe săptămână și fereastra alimentară închisă cu 3 ore înainte de somn.',
-    en: 'You do not need calorie counting or complex recipes. Combine the daily plate formula (adequate protein + fiber + whole fats) with 30 distinct plant foods per week and closing your kitchen 3 hours before sleep.',
+export const NUTRITION_GUIDE: NutritionGuideData = {
+  principlesSummary: {
+    ro: 'Alimentația zilnică combină baza vegetală integrală (fibre, polifenoli, 30+ plante/săptămână) cu un aport proteic adecvat pentru protejarea masei musculare — gătit simplu în 15–20 de minute, fără uleiuri rafinate arse și fără zaharuri ascunse.',
+    en: 'Daily nutrition pairs a whole-food plant foundation (fiber, polyphenols, 30+ plants/week) with adequate protein to protect lean muscle — cooked simply in 15–20 minutes without burnt seed oils or hidden sugars.',
   },
-  plateRules: [
+  leucineNote: {
+    ro: 'Țintă proteică orientativă: 1,6–2,0 g proteine / kg greutate țintă / zi, distribuite în 2–3 mese ce ating pragul anabolic de ~2,5–3 g leucină per masă (ex. 30–40 g proteină completă).',
+    en: 'Baseline protein target: 1.6–2.0 g/kg target weight/day across 2–3 meals hitting the ~2.5–3 g leucine threshold per meal (roughly 30–40 g complete protein).',
+  },
+  glycemicLevers: [
     {
-      id: 'fiber_half',
-      portion: { ro: '1/2 farfurie', en: '1/2 plate' },
-      title: { ro: 'Legume, verdețuri & fibre', en: 'Vegetables, greens & fiber' },
+      id: 'food_order',
+      order: 1,
+      title: {
+        ro: 'Ordinea alimentelor: Fibre → Proteine & Grăsimi → Carbohidrați',
+        en: 'Food order: Fiber → Protein & Fats → Carbohydrates',
+      },
       detail: {
-        ro: 'Volum mare, densitate calorică mică, polifenoli și prebiotice pentru microbiom (butirat).',
-        en: 'High volume, low calorie density, polyphenols, and prebiotic fibers for gut butyrate.',
+        ro: 'Începe masa cu salata/legumele, continuă cu proteina și grăsimile sănătoase, și lasă carbohidrații (orez, cartof, pâine cu maia) la final. Încetinește golirea gastrică și aplatizează curba glicemiei.',
+        en: 'Eat fibrous vegetables first, protein and healthy fats second, and starches (rice, potato, sourdough) last. Slows gastric emptying and blunts post-meal glucose spikes.',
       },
     },
     {
-      id: 'protein_anchor',
-      portion: { ro: '30–40 g / masă', en: '30–40 g / meal' },
-      title: { ro: 'Ancora de proteină completă', en: 'Complete protein anchor' },
+      id: 'post_meal_walk',
+      order: 2,
+      title: {
+        ro: 'Mișcare 10 minute după masă',
+        en: '10-minute post-meal walk',
+      },
       detail: {
-        ro: '~1 palmă și jumătate (ouă, pește, pui/curcan, iaurt grecesc/skyr, tofu + leguminoase) pentru sinteza proteică musculară și sațietate.',
-        en: '~1.5 palms (eggs, fish, poultry, Greek yogurt/skyr, tofu + legumes) to trigger muscle protein synthesis and satiety.',
+        ro: '10 minute de mers lejer (sau 20–30 genuflexiuni ușoare) în primele 30 min după masă activează transportorii musculari GLUT-4 și preiau glucoza fără să forțeze pancreasul.',
+        en: '10 minutes of easy walking (or gentle bodyweight squats) within 30 min after eating activates muscular GLUT-4 glucose uptake independent of insulin.',
       },
     },
     {
-      id: 'whole_fats',
-      portion: { ro: '1–2 linguri', en: '1–2 tbsp' },
-      title: { ro: 'Grăsimi integrale neprocesate', en: 'Unprocessed whole fats' },
+      id: 'savory_breakfast',
+      order: 3,
+      title: {
+        ro: 'Mic dejun sărat și bogat în proteine',
+        en: 'Savory, protein-rich breakfast',
+      },
       detail: {
-        ro: 'Ulei de măsline extravirgin (EVOO adăugat crud), măsline, avocado, nuci românești, semințe de in/chia.',
-        en: 'Extra-virgin olive oil (EVOO added raw), olives, avocado, walnuts, flax/chia seeds.',
+        ro: 'Evitarea zaharurilor și patiseriei la prima masă previne oscilațiile glicemice și poftele de dulce pe tot parcursul zilei.',
+        en: 'Skipping sweet pastries and refined carbs at your first meal prevents daytime glucose swings and afternoon cravings.',
       },
     },
     {
-      id: 'slow_carbs',
-      portion: { ro: '1 pumn (opțional)', en: '1 fist (optional)' },
-      title: { ro: 'Carbohidrați lenți (în jurul mișcării)', en: 'Slow carbs (around activity)' },
+      id: 'carb_pairing',
+      order: 4,
+      title: {
+        ro: 'Nu consuma carbohidrați „goi”',
+        en: 'Pair carbohydrates with protein or healthy fats',
+      },
       detail: {
-        ro: 'Linte, năut, fasole, cartof dulce, ovăz integral, fructe de pădure — ajustați în funcție de antrenament.',
-        en: 'Lentils, chickpeas, beans, sweet potato, whole oats, berries — scaled to training volume.',
+        ro: 'Asociază fructele, ovăzul sau pâinea integrală cu iaurt grecesc, nuci, semințe de chia/in sau ouă pentru a încetini absorbția.',
+        en: 'Combine fruits, oats, or sourdough with Greek yogurt, walnuts, chia/flax seeds, or eggs to slow absorption.',
+      },
+    },
+    {
+      id: 'apple_cider_vinegar',
+      order: 5,
+      title: {
+        ro: 'Oțet de mere înainte de mese bogate în amidon (opțional)',
+        en: 'Diluted apple cider vinegar before starch-heavy meals (optional)',
+      },
+      detail: {
+        ro: '1 lingură diluată într-un pahar mare cu apă cu 10–15 minute înainte de masă temperează temporar alfa-amilaza și răspunsul glicemic.',
+        en: '1 tbsp well-diluted in a large glass of water 10–15 min before a starchy meal modestly blunts the glycemic peak.',
+      },
+      caution: {
+        ro: 'Precauție: diluează întotdeauna bine (ideal cu pai, pentru protecția smalțului dentar) și evită complet dacă ai gastrită, ulcer sau reflux gastroesofagian.',
+        en: 'Caution: always dilute thoroughly (ideally with a straw to protect tooth enamel) and skip completely if you have gastritis, ulcers, or acid reflux.',
       },
     },
   ],
-  mealOrderRule: {
-    title: {
-      ro: 'Ordinea alimentelor la masă (aplatizarea glicemiei)',
-      en: 'Food sequencing (blunting glucose spikes)',
-    },
-    steps: {
-      ro: '1. Legume / salată (fibre) → 2. Proteină & grăsimi → 3. Carbohidrați / amidon la final',
-      en: '1. Vegetables / salad (fiber) → 2. Protein & fats → 3. Starches / fruit last',
-    },
-    rationale: {
-      ro: 'Fibrele și grăsimile încetinesc golirea gastrică și reduc vârful glicemic și insulinic post-masă fără a schimba alimentele.',
-      en: 'Fiber and fat slow gastric emptying, flattening post-meal glucose and insulin spikes without changing what you eat.',
-    },
-  },
-  circadianWindow: {
-    title: {
-      ro: 'Sincronizare circadiană (eTRE 12–16h)',
-      en: 'Circadian timing (eTRE 12–16h)',
-    },
-    detail: {
-      ro: 'Dimineața: apă + un praf de sare înainte de cafea. Oprește mâncatul cu cel puțin 3 ore înainte de culcare pentru somn profund și puls nocturn redus.',
-      en: 'Morning: water + a pinch of salt before coffee. Stop eating at least 3 hours before bedtime for deeper sleep and lower overnight HR.',
-    },
-  },
-  mealTemplates: [
+  weeklyMenu: [
     {
-      id: 'oats_protein_bowl',
-      slot: 'morning',
-      title: { ro: 'Bol proteic cu ovăz, chia & afine', en: 'Protein Oats, Chia & Berry Bowl' },
-      prepMinutes: '5 min',
-      proteinGrams: '~35 g',
-      plantsCount: '6–7',
-      formula: {
-        ro: '200 g iaurt grecesc 2% sau skyr (sau 150 g iaurt + 15 g whey/proteină) + 40 g ovăz integral + 1 lg semințe chia + 1 lgt in măcinat + 80 g afine/zmeură + 20 g nuci + scorțișoară.',
-        en: '200 g 2% Greek yogurt or skyr (or 150 g yogurt + 15 g whey) + 40 g whole oats + 1 tbsp chia + 1 tsp ground flax + 80 g berries + 20 g walnuts + cinnamon.',
+      dayKey: 'mon',
+      dayLabel: { ro: 'Luni', en: 'Monday' },
+      breakfast: {
+        ro: 'Omletă din 2 ouă + albușuri cu spanac, ceapă roșie și pătrunjel',
+        en: '2 eggs + egg whites omelet with spinach, red onion, and parsley',
       },
-      swapNote: {
-        ro: 'Variantă fără lactate: lapte de soia neîndulcit + 25 g izolat proteic vegetal.',
-        en: 'Dairy-free swap: unsweetened soy milk + 25 g plant protein isolate.',
+      lunch: {
+        ro: 'Bol de năut, somon la grătar, avocado, verdețuri și lămâie',
+        en: 'Chickpea bowl with grilled salmon, avocado, leafy greens, and lemon',
+      },
+      dinner: {
+        ro: 'Piept de curcan cu broccoli la abur și 1 lingură ulei de măsline EVOO',
+        en: 'Turkey breast with steamed broccoli and 1 tbsp extra-virgin olive oil',
       },
     },
     {
-      id: 'mediterranean_eggs',
-      slot: 'morning',
-      title: { ro: 'Omletă mediteraneană cu verdețuri', en: 'Mediterranean Greens Omelet' },
-      prepMinutes: '8 min',
-      proteinGrams: '~34 g',
-      plantsCount: '5–6',
-      formula: {
-        ro: '3 ouă întregi + 100 g brânză cottage/telemea slabă + 100 g spanac sau rucola + 100 g roșii + ceapă verde + măsline + 1 lg EVOO crud + 1 felie pâine integrală cu maia.',
-        en: '3 whole eggs + 100 g cottage cheese + 100 g spinach/arugula + 100 g tomatoes + scallions + olives + 1 tbsp raw EVOO + 1 slice whole-grain sourdough.',
+      dayKey: 'tue',
+      dayLabel: { ro: 'Marți', en: 'Tuesday' },
+      breakfast: {
+        ro: 'Iaurt grecesc (2%) cu nuci românești, semințe de chia și scorțișoară',
+        en: 'Greek yogurt (2%) with walnuts, chia seeds, and cinnamon',
       },
-      swapNote: {
-        ro: 'Adaugă pătrunjel, oregano și piper negru pentru +2 puncte în contorul de 30 plante.',
-        en: 'Finish with parsley, oregano, and black pepper for +2 points toward 30 plants.',
+      lunch: {
+        ro: 'Salată de linte verde cu ton în suc propriu, ardei gras și lămâie',
+        en: 'Green lentil salad with tuna in spring water, bell pepper, and lemon',
       },
-    },
-    {
-      id: 'fatty_fish_salad',
-      slot: 'main',
-      title: { ro: 'Salată completă cu sardine / macrou & năut', en: 'Fatty Fish & Chickpea Power Salad' },
-      prepMinutes: '5 min',
-      proteinGrams: '~36 g',
-      plantsCount: '7–8',
-      formula: {
-        ro: '1 conservă sardine sau macrou în ulei de măsline (sau 150 g somon) + 100 g năut/linte fiartă + bază mare de rucola/salată, ardei gras, castravete, roșii, ceapă roșie, lămâie + 15 g semințe dovleac.',
-        en: '1 tin sardines or mackerel in olive oil (or 150 g salmon) + 100 g cooked chickpeas/lentils + large base of arugula/greens, bell pepper, cucumber, tomato, red onion, lemon + 15 g pumpkin seeds.',
-      },
-      swapNote: {
-        ro: 'Aduce ~1,5–2 g EPA+DHA naturali + fibre solubile într-o singură farfurie fără gătit.',
-        en: 'Delivers ~1.5–2 g natural EPA+DHA + soluble fiber in one zero-cook bowl.',
+      dinner: {
+        ro: 'Tofu marinat la cuptor (sau pui) cu ciuperci și legume la tavă',
+        en: 'Baked marinated tofu (or chicken) with roasted mushrooms and vegetables',
       },
     },
     {
-      id: 'strength_tray_plate',
-      slot: 'main',
-      title: { ro: 'Farfurie post-antrenament (tavă rapidă)', en: 'Post-Workout Sheet-Pan Plate' },
-      prepMinutes: '15 min',
-      proteinGrams: '~40 g',
-      plantsCount: '6',
-      formula: {
-        ro: '160–180 g piept de pui/curcan sau 200 g tofu ferm + 300 g legume coapte/abur (broccoli, dovlecel, morcov, ciuperci) + 150 g cartof dulce copt + usturoi, turmeric + 1 lg EVOO crud în farfurie.',
-        en: '160–180 g chicken/turkey breast or 200 g firm tofu + 300 g roasted/steamed veg (broccoli, zucchini, carrot, mushrooms) + 150 g baked sweet potato + garlic, turmeric + 1 tbsp raw EVOO on plate.',
+      dayKey: 'wed',
+      dayLabel: { ro: 'Miercuri', en: 'Wednesday' },
+      breakfast: {
+        ro: 'Ouă poșate pe pat de avocado, rucola și 1 felie pâine de secară cu maia',
+        en: 'Poached eggs over avocado, arugula, and 1 slice rye sourdough',
       },
-      swapNote: {
-        ro: 'Coace legumele și cartoful dulce o singură dată duminica pentru 3–4 prânzuri rapide.',
-        en: 'Roast vegetables and sweet potatoes in one Sunday batch for 3–4 fast lunches.',
+      lunch: {
+        ro: 'Supă densă de legume multicolore cu fasole neagră și ierburi aromatice',
+        en: 'Hearty mixed vegetable soup with black beans and fresh herbs',
       },
-    },
-    {
-      id: 'light_evening_soup',
-      slot: 'main',
-      title: { ro: 'Cină ușoară: supă cremă + proteină simplă', en: 'Light Dinner: Cream Soup + Lean Protein' },
-      prepMinutes: '10 min',
-      proteinGrams: '~32 g',
-      plantsCount: '5–6',
-      formula: {
-        ro: 'Bol mare de supă cremă de legume (dovlecel, țelină, morcov, praz, condimente) + 150 g pește alb la abur/cuptor sau 150 g piept pui / 200 g cottage cheese + 1 lg EVOO.',
-        en: 'Large bowl of vegetable cream soup (zucchini, celery, carrot, leek, herbs) + 150 g steamed/baked white fish or chicken breast / 200 g cottage cheese + 1 tbsp EVOO.',
-      },
-      swapNote: {
-        ro: 'Digestie ușoară seara (luată cu 3h înainte de somn) — menține pulsul nocturn jos.',
-        en: 'Light evening digestion (3h before bed) — keeps overnight resting heart rate low.',
+      dinner: {
+        ro: 'Macrou la cuptor cu salată verde, castraveți și lămâie',
+        en: 'Baked mackerel with green salad, cucumber, and fresh lemon',
       },
     },
     {
-      id: 'zero_cook_snack',
-      slot: 'quick',
-      title: { ro: 'Masă de urgență (zero gătit)', en: 'Emergency Meal (Zero Cooking)' },
-      prepMinutes: '2 min',
-      proteinGrams: '~26 g',
-      plantsCount: '4',
-      formula: {
-        ro: '200 g skyr / iaurt grecesc sau 250 ml kefir + 30 g nuci/migdale crude + 1 măr sau fructe de pădure + 1 lgt semințe de in măcinate.',
-        en: '200 g skyr / Greek yogurt or 250 ml kefir + 30 g raw walnuts/almonds + 1 apple or berries + 1 tsp ground flaxseeds.',
+      dayKey: 'thu',
+      dayLabel: { ro: 'Joi', en: 'Thursday' },
+      breakfast: {
+        ro: 'Omletă cu ciuperci, usturoi, mărar și salată de roșii',
+        en: 'Mushroom, garlic, and dill omelet with a tomato side salad',
       },
-      swapNote: {
-        ro: 'Soluția anti-sabotaj pentru zilele aglomerate în locul produselor de patiserie/fast-food.',
-        en: 'The anti-sabotage fallback on hectic days instead of pastries or fast food.',
+      lunch: {
+        ro: 'Bol de edamame, quinoa (sau orez basmati), legume crude și semințe de dovleac',
+        en: 'Edamame and quinoa (or basmati rice) bowl with raw veggies and pumpkin seeds',
+      },
+      dinner: {
+        ro: 'Piept de pui la grătar cu dovlecei copți și sos de ierburi cu EVOO',
+        en: 'Grilled chicken breast with roasted zucchini and herb olive-oil dressing',
+      },
+    },
+    {
+      dayKey: 'fri',
+      dayLabel: { ro: 'Vineri', en: 'Friday' },
+      breakfast: {
+        ro: 'Iaurt grecesc cu migdale zdrobite, semințe de in măcinate și afine',
+        en: 'Greek yogurt with crushed almonds, ground flaxseed, and blueberries',
+      },
+      lunch: {
+        ro: 'Salată mare de năut cu ceapă roșie, roșii, măsline și pătrunjel',
+        en: 'Large chickpea salad with red onion, tomatoes, olives, and parsley',
+      },
+      dinner: {
+        ro: 'Somon la cuptor cu sparanghel (sau fasole verde) și ulei de măsline',
+        en: 'Baked salmon with asparagus (or green beans) and extra-virgin olive oil',
+      },
+    },
+    {
+      dayKey: 'sat',
+      dayLabel: { ro: 'Sâmbătă', en: 'Saturday' },
+      breakfast: {
+        ro: 'Omletă bogată cu ardei gras, spanac, ciuperci și ½ avocado',
+        en: 'Loaded veggie omelet with bell pepper, spinach, mushrooms, and ½ avocado',
+      },
+      lunch: {
+        ro: 'Supă cremă de linte roșie cu turmeric, ghimbir și semințe de dovleac',
+        en: 'Red lentil cream soup with turmeric, ginger, and pumpkin seeds',
+      },
+      dinner: {
+        ro: 'Tofu la grătar (sau piept de curcan) cu broccoli și susan',
+        en: 'Grilled tofu (or turkey breast) with steamed broccoli and toasted sesame',
+      },
+    },
+    {
+      dayKey: 'sun',
+      dayLabel: { ro: 'Duminică', en: 'Sunday' },
+      breakfast: {
+        ro: 'Ouă fierte moi cu salată de spanac, nuci și 1 felie pâine cu maia',
+        en: 'Soft-boiled eggs with spinach salad, walnuts, and 1 slice sourdough',
+      },
+      lunch: {
+        ro: 'Ghiveci de legume integrale cu fasole, cimbru și usturoi',
+        en: 'Whole-vegetable stew with beans, thyme, and garlic',
+      },
+      dinner: {
+        ro: 'Păstrăv sau sardine la grătar cu salată mixtă și lămâie',
+        en: 'Grilled trout or sardines with mixed greens and lemon',
       },
     },
   ],
-  pantryStaples: [
-    {
-      id: 'proteins',
-      title: { ro: 'Proteine de bază (zero ultraprocesare)', en: 'Staple proteins (unprocessed)' },
-      items: {
-        ro: 'Ouă, piept pui/curcan, pește gras (sardine/macrou conservă în EVOO, somon), skyr / iaurt grecesc 2%, brânză cottage, tofu ferm, linte & năut (la borcan/conservă).',
-        en: 'Eggs, chicken/turkey breast, fatty fish (tinned sardines/mackerel in EVOO, salmon), skyr / 2% Greek yogurt, cottage cheese, firm tofu, jarred/canned lentils & chickpeas.',
-      },
-    },
-    {
-      id: 'fats_plants',
-      title: { ro: 'Grăsimi & plante cu termen lung', en: 'Fats & long-shelf plants' },
-      items: {
-        ro: 'Ulei de măsline extravirgin (sticlă închisă la culoare), nuci, migdale, semințe chia/in/dovleac, măsline, ovăz integral, broccoli/afine congelate, turmeric, oregano, usturoi.',
-        en: 'Extra-virgin olive oil (dark glass), walnuts, almonds, chia/flax/pumpkin seeds, olives, whole oats, frozen broccoli/berries, turmeric, oregano, garlic.',
-      },
-    },
-  ],
-  avoidList: [
-    {
-      ro: 'Băuturi cu zahăr, sucuri de fructe și alcool frecvent (cresc trigliceridele, acidul uric și fragmentează somnul).',
-      en: 'Sugary drinks, fruit juices, and frequent alcohol (elevate triglycerides, uric acid, and fragment sleep).',
-    },
-    {
-      ro: 'Mezeluri și carne ultraprocesată (nitriți/sodiu excesiv) și uleiuri vegetale rafinate prăjite repetat.',
-      en: 'Ultra-processed deli meats (excess nitrites/sodium) and repeatedly heated refined seed oils.',
-    },
-    {
-      ro: 'Mese copioase în ultimele 3 ore înainte de somn sau gustări dulci pe stomacul gol dimineața.',
-      en: 'Heavy meals within 3 hours of bedtime or sugary snacks on an empty stomach first thing in the morning.',
-    },
+  groceryList: [
+    { id: 'gr_poultry', category: 'proteins', label: { ro: 'Piept de curcan / pui (1–1,2 kg)', en: 'Turkey / chicken breast (1–1.2 kg)' } },
+    { id: 'gr_fatty_fish', category: 'proteins', label: { ro: 'Pește gras: somon, macrou, păstrăv sau sardine', en: 'Fatty fish: salmon, mackerel, trout, or sardines' } },
+    { id: 'gr_eggs', category: 'proteins', label: { ro: 'Ouă (15–20 buc.) + albușuri', en: 'Eggs (15–20 pcs) + egg whites' } },
+    { id: 'gr_yogurt', category: 'proteins', label: { ro: 'Iaurt grecesc 0–2% / chefir (1 kg)', en: 'Greek yogurt 0–2% / kefir (1 kg)' } },
+    { id: 'gr_tuna', category: 'proteins', label: { ro: 'Ton în suc propriu (2 conserve)', en: 'Tuna in spring water (2 cans)' } },
+    { id: 'gr_chickpeas', category: 'legumes_plants', label: { ro: 'Năut fiert / borcan (2 buc.)', en: 'Cooked chickpeas (2 jars/cans)' } },
+    { id: 'gr_lentils', category: 'legumes_plants', label: { ro: 'Linte verde și/sau roșie (500 g)', en: 'Green and/or red lentils (500 g)' } },
+    { id: 'gr_beans', category: 'legumes_plants', label: { ro: 'Fasole neagră / roșie (2 borcane)', en: 'Black / kidney beans (2 jars/cans)' } },
+    { id: 'gr_tofu_edamame', category: 'legumes_plants', label: { ro: 'Tofu simplu și/sau edamame congelate', en: 'Plain tofu and/or frozen edamame' } },
+    { id: 'gr_sourdough_oats', category: 'legumes_plants', label: { ro: 'Pâine de secară cu maia / ovăz / quinoa', en: 'Rye sourdough / whole oats / quinoa' } },
+    { id: 'gr_greens', category: 'veggies_greens', label: { ro: 'Spanac baby, rucola, salată verde', en: 'Baby spinach, arugula, mixed lettuce' } },
+    { id: 'gr_cruciferous', category: 'veggies_greens', label: { ro: 'Broccoli / varză kale / conopidă', en: 'Broccoli / kale / cauliflower' } },
+    { id: 'gr_peppers_tomatoes', category: 'veggies_greens', label: { ro: 'Ardei gras multicolor, roșii, castraveți', en: 'Mixed bell peppers, tomatoes, cucumbers' } },
+    { id: 'gr_mushrooms_zucchini', category: 'veggies_greens', label: { ro: 'Ciuperci, dovlecei, sparanghel / fasole verde', en: 'Mushrooms, zucchini, asparagus / green beans' } },
+    { id: 'gr_aromatics', category: 'veggies_greens', label: { ro: 'Ceapă roșie, usturoi, lămâi, pătrunjel, mărar', en: 'Red onion, garlic, lemons, parsley, dill' } },
+    { id: 'gr_evoo', category: 'healthy_fats', label: { ro: 'Ulei de măsline extravirgin (presat la rece)', en: 'Cold-pressed extra-virgin olive oil' } },
+    { id: 'gr_avocado', category: 'healthy_fats', label: { ro: 'Avocado (3–4 buc.)', en: 'Avocado (3–4 pcs)' } },
+    { id: 'gr_nuts', category: 'healthy_fats', label: { ro: 'Nuci românești & migdale crude', en: 'Raw walnuts & almonds' } },
+    { id: 'gr_seeds', category: 'healthy_fats', label: { ro: 'Semințe de chia, in măcinat, dovleac, susan', en: 'Chia seeds, ground flax, pumpkin & sesame seeds' } },
+    { id: 'gr_olives_berries', category: 'healthy_fats', label: { ro: 'Măsline în saramură & afine (proaspete/congelate)', en: 'Olives in brine & blueberries (fresh/frozen)' } },
   ],
 };

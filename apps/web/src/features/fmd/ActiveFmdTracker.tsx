@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Check, CheckCircle2, Play, RotateCcw } from 'lucide-react';
-import { getFmdCycleProgress, type Locale } from '@protocol0/core';
+import { FMD_PROTOCOL, type Locale } from '@protocol0/core';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useActiveFmdCycle } from '@/db/hooks';
 import { WEB_UI_COPY } from '@/lib/uiCopy';
-import { cn, getTodayDateString } from '@/lib/utils';
+import { cn } from '@/lib/utils';
+import { FmdExclusionGate } from './FmdExclusionGate';
 
 interface ActiveFmdTrackerProps {
   locale: Locale;
@@ -21,30 +22,52 @@ const DAILY_TASK_IDS = [
   'electrolytes',
 ] as const;
 
+function computeElapsedDay(startDate: string): number {
+  const [y, m, d] = startDate.split('-').map(Number);
+  const startMs = Date.UTC(y ?? 2026, (m ?? 1) - 1, d ?? 1);
+  const now = new Date();
+  const todayMs = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffDays = Math.floor((todayMs - startMs) / 86400000) + 1;
+  return Math.max(1, Math.min(6, diffDays));
+}
+
 export function ActiveFmdTracker({ locale }: ActiveFmdTrackerProps) {
   const copy = WEB_UI_COPY[locale].protocols.activeFmd;
   const { cycle, startCycle, toggleDayTask, completeCycleAndMarkPlan, clearCycle } =
     useActiveFmdCycle();
 
-  const progress = useMemo(
-    () => (cycle ? getFmdCycleProgress(cycle.startDate, getTodayDateString()) : null),
+  const [gateOpen, setGateOpen] = useState(false);
+
+  const computedDay = useMemo(
+    () => (cycle ? computeElapsedDay(cycle.startDate) : 1),
     [cycle],
   );
-  const computedDay = progress?.clampedDay ?? 1;
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
 
   if (!cycle) {
     return (
-      <Card className="space-y-3 border-[var(--border)] bg-[var(--surface-subtle)]/50">
-        <div className="space-y-1">
-          <h2 className="text-sm font-semibold">{copy.title}</h2>
-          <p className="text-xs leading-relaxed text-[var(--muted)]">{copy.idleDescription}</p>
-        </div>
-        <Button size="sm" variant="primary" onClick={() => void startCycle()}>
-          <Play className="h-3.5 w-3.5" />
-          <span>{copy.startButton}</span>
-        </Button>
-      </Card>
+      <>
+        <Card className="space-y-3 border-[var(--border)] bg-[var(--surface-subtle)]/50">
+          <div className="space-y-1">
+            <h2 className="text-sm font-semibold">{copy.title}</h2>
+            <p className="text-xs leading-relaxed text-[var(--muted)]">{copy.idleDescription}</p>
+          </div>
+          <Button size="sm" variant="primary" onClick={() => setGateOpen(true)}>
+            <Play className="h-3.5 w-3.5" />
+            <span>{copy.startButton}</span>
+          </Button>
+        </Card>
+
+        <FmdExclusionGate
+          open={gateOpen}
+          locale={locale}
+          onClose={() => setGateOpen(false)}
+          onConfirmEligible={() => {
+            setGateOpen(false);
+            void startCycle();
+          }}
+        />
+      </>
     );
   }
 
@@ -55,6 +78,13 @@ export function ActiveFmdTracker({ locale }: ActiveFmdTrackerProps) {
       ? DAILY_TASK_IDS.filter((id) => id !== 'electrolytes')
       : DAILY_TASK_IDS;
 
+  const phaseForDay =
+    activeDay === 1
+      ? FMD_PROTOCOL.phases[0]
+      : activeDay <= 5
+        ? FMD_PROTOCOL.phases[1]
+        : FMD_PROTOCOL.phases[2];
+
   return (
     <Card className="space-y-3.5">
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -63,8 +93,6 @@ export function ActiveFmdTracker({ locale }: ActiveFmdTrackerProps) {
             <h2 className="text-sm font-semibold">{copy.title}</h2>
             {cycle.completedAt ? (
               <Badge tone="optimal">{copy.completedBadge}</Badge>
-            ) : progress?.isExpired ? (
-              <Badge tone="standard">{copy.expiredBadge}</Badge>
             ) : (
               <Badge tone="neutral" className="tabular-nums">
                 {copy.dayLabel} {computedDay}/6
@@ -110,10 +138,7 @@ export function ActiveFmdTracker({ locale }: ActiveFmdTrackerProps) {
                     : 'border-[var(--border)] bg-[var(--bg)] text-[var(--muted)] hover:text-[var(--fg)]',
               )}
             >
-              <span>
-                {copy.dayShortPrefix}
-                {dayNum}
-              </span>
+              <span>{locale === 'ro' ? `Z${dayNum}` : `D${dayNum}`}</span>
               <span className="text-[10px] opacity-80">
                 {dayTasks.length}/{requiredCount}
               </span>
@@ -121,6 +146,19 @@ export function ActiveFmdTracker({ locale }: ActiveFmdTrackerProps) {
           );
         })}
       </div>
+
+      {/* Active Day Target Macro Strip */}
+      {phaseForDay && (
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs">
+          <div className="flex items-center justify-between gap-2 font-semibold text-[var(--fg)]">
+            <span>{phaseForDay.title[locale]}</span>
+            <span className="tabular-nums">{phaseForDay.kcalTarget}</span>
+          </div>
+          <p className="mt-0.5 text-[11px] text-[var(--muted)] tabular-nums">
+            {phaseForDay.macrosSummary[locale]}
+          </p>
+        </div>
+      )}
 
       {/* Daily Checkboxes */}
       <div className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">

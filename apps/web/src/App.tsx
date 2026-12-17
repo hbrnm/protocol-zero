@@ -1,33 +1,25 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { LeverTargetSubTab, LeverTargetTab, ThemeMode, UserProfile } from '@protocol0/core';
 import { AppShell, type AppTab } from '@/components/layout/AppShell';
 import { DisclaimerModal } from '@/components/layout/DisclaimerModal';
 import { usePreferences } from '@/db/hooks';
-import { PlanTab } from '@/features/plan/PlanTab';
-import type { ProtocolSubTab } from '@/features/protocols/ProtocolsTab';
-import { TimerProvider, useProtocolTimers, type TimerKind } from '@/features/protocols/TimerContext';
+import { FmdTab } from '@/features/fmd/FmdTab';
+import { LabsTab } from '@/features/labs/LabsTab';
+import { MealsTab, type MealsSubTab } from '@/features/meals/MealsTab';
+import { SettingsModal } from '@/features/settings/SettingsModal';
+import type { SupplementsSubTab } from '@/features/supplements/SupplementsTab';
+import { TodayTab } from '@/features/today/TodayTab';
+import type { TimerKind } from '@/features/training/ProtocolTimers';
+import { TrainingTab, type TrainingSubTab } from '@/features/training/TrainingTab';
 import { useOnlineStatus } from '@/lib/useOnlineStatus';
 import { usePwaInstall } from '@/lib/usePwaInstall';
 
-const LabsTab = lazy(() =>
-  import('@/features/labs/LabsTab').then((m) => ({ default: m.LabsTab })),
-);
-const SupplementsTab = lazy(() =>
-  import('@/features/supplements/SupplementsTab').then((m) => ({ default: m.SupplementsTab })),
-);
-const ProtocolsTab = lazy(() =>
-  import('@/features/protocols/ProtocolsTab').then((m) => ({ default: m.ProtocolsTab })),
-);
-const SettingsModal = lazy(() =>
-  import('@/features/settings/SettingsModal').then((m) => ({ default: m.SettingsModal })),
-);
-
-const VALID_TABS: readonly AppTab[] = ['plan', 'labs', 'supplements', 'protocols'];
+const VALID_TABS: readonly AppTab[] = ['today', 'meals', 'fmd', 'training', 'labs'];
 
 function readTabFromHash(): AppTab {
-  if (typeof window === 'undefined') return 'plan';
+  if (typeof window === 'undefined') return 'today';
   const raw = window.location.hash.replace(/^#/, '') as AppTab;
-  return VALID_TABS.includes(raw) ? raw : 'plan';
+  return VALID_TABS.includes(raw) ? raw : 'today';
 }
 
 function applyTheme(theme: ThemeMode): void {
@@ -46,17 +38,17 @@ function applyTheme(theme: ThemeMode): void {
   }
 }
 
-function AppContent() {
-  const { preferences, isLoading, storageError, updatePreferences } = usePreferences();
+export function App() {
+  const { preferences, isLoading, updatePreferences } = usePreferences();
   const isOnline = useOnlineStatus();
   const { isStandalone, canPromptInstall, promptInstall, swUpdateReady, reloadForUpdate } =
     usePwaInstall();
-  const { activeRunningTimer, setActiveTimer } = useProtocolTimers();
 
   const [activeTab, setActiveTab] = useState<AppTab>(readTabFromHash);
-  const [protocolSubTab, setProtocolSubTab] = useState<ProtocolSubTab>('overview');
-  const [protocolTimer, setProtocolTimer] = useState<TimerKind>('breathing');
-  const [supplementsSubTab, setSupplementsSubTab] = useState<'catalog' | 'calculators' | 'timing'>('catalog');
+  const [mealsSubTab, setMealsSubTab] = useState<MealsSubTab>('menu');
+  const [supplementsSubTab, setSupplementsSubTab] = useState<SupplementsSubTab>('catalog');
+  const [trainingSubTab, setTrainingSubTab] = useState<TrainingSubTab>('plan');
+  const [trainingTimer, setTrainingTimer] = useState<TimerKind>('breathing');
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   useEffect(() => {
@@ -97,27 +89,26 @@ function AppContent() {
   };
 
   const handleNavigateLever = (tab: LeverTargetTab, subTab?: LeverTargetSubTab) => {
-    if (tab === 'protocols' && subTab) {
-      if (
-        subTab === 'overview' ||
-        subTab === 'nutrition' ||
-        subTab === 'fmd' ||
-        subTab === 'routine' ||
-        subTab === 'timers'
-      ) {
-        setProtocolSubTab(subTab);
+    if (tab === 'meals' && subTab) {
+      if (subTab === 'menu') {
+        setMealsSubTab('menu');
+      } else if (subTab === 'supplements') {
+        setMealsSubTab('supplements');
+        setSupplementsSubTab('catalog');
+      } else if (subTab === 'catalog' || subTab === 'calculators' || subTab === 'timing') {
+        setMealsSubTab('supplements');
+        setSupplementsSubTab(subTab);
       }
     }
-    if (tab === 'supplements' && subTab) {
-      if (subTab === 'catalog' || subTab === 'calculators' || subTab === 'timing') {
-        setSupplementsSubTab(subTab);
+    if (tab === 'training' && subTab) {
+      if (subTab === 'plan' || subTab === 'logger' || subTab === 'timers') {
+        setTrainingSubTab(subTab);
       }
     }
     handleTabChange(tab);
   };
 
   const userProfile: UserProfile = preferences.profile ?? {};
-  const isViewingTimers = activeTab === 'protocols' && protocolSubTab === 'timers';
 
   return (
     <>
@@ -126,82 +117,66 @@ function AppContent() {
         onTabChange={handleTabChange}
         locale={preferences.locale}
         isOnline={isOnline}
-        storageError={storageError}
-        runningTimer={!isViewingTimers ? activeRunningTimer : null}
-        onJumpToRunningTimer={() => {
-          if (activeRunningTimer) {
-            setProtocolTimer(activeRunningTimer.kind);
-            setActiveTimer(activeRunningTimer.kind);
-          }
-          setProtocolSubTab('timers');
-          handleTabChange('protocols');
-        }}
         swUpdateReady={swUpdateReady}
         onReloadUpdate={reloadForUpdate}
         onToggleLocale={toggleLocale}
         onOpenSettings={() => setSettingsOpen(true)}
       >
-        <Suspense
-          fallback={
-            <div className="space-y-3 py-4" aria-hidden="true">
-              <div className="h-6 w-40 rounded-lg bg-[var(--surface-subtle)]" />
-              <div className="h-32 rounded-xl border border-[var(--border)] bg-[var(--surface)]" />
-            </div>
-          }
-        >
-          {activeTab === 'plan' && (
-            <PlanTab
-              locale={preferences.locale}
-              activeLevel={preferences.activeLevel}
-              busyWeekMode={preferences.busyWeekMode}
-              onSelectLevel={(lvl) => void updatePreferences({ activeLevel: lvl })}
-              onNavigateLabs={() => handleTabChange('labs')}
-              onNavigateTimer={(timer) => {
-                setProtocolTimer(timer);
-                setActiveTimer(timer);
-                setProtocolSubTab('timers');
-                handleTabChange('protocols');
-              }}
-              onNavigateFmd={() => {
-                setProtocolSubTab('fmd');
-                handleTabChange('protocols');
-              }}
-              onNavigateRoutine={() => {
-                setProtocolSubTab('routine');
-                handleTabChange('protocols');
-              }}
-            />
-          )}
+        {activeTab === 'today' && (
+          <TodayTab
+            locale={preferences.locale}
+            activeLevel={preferences.activeLevel}
+            busyWeekMode={preferences.busyWeekMode}
+            onSelectLevel={(lvl) => void updatePreferences({ activeLevel: lvl })}
+            onNavigateLabs={() => handleTabChange('labs')}
+            onNavigateMealsWalk={() => {
+              setMealsSubTab('menu');
+              handleTabChange('meals');
+            }}
+            onNavigateTimer={(timer) => {
+              setTrainingTimer(timer);
+              setTrainingSubTab('timers');
+              handleTabChange('training');
+            }}
+            onNavigateFmd={() => handleTabChange('fmd')}
+            onNavigateTraining={() => {
+              setTrainingSubTab('logger');
+              handleTabChange('training');
+            }}
+          />
+        )}
 
-          {activeTab === 'labs' && (
-            <LabsTab
-              locale={preferences.locale}
-              unitSystem={preferences.unitSystem}
-              profile={userProfile}
-              onUpdateProfile={handleUpdateProfile}
-              onNavigateLever={handleNavigateLever}
-            />
-          )}
+        {activeTab === 'meals' && (
+          <MealsTab
+            locale={preferences.locale}
+            initialSubTab={mealsSubTab}
+            initialSupplementsSubTab={supplementsSubTab}
+          />
+        )}
 
-          {activeTab === 'supplements' && (
-            <SupplementsTab
-              locale={preferences.locale}
-              initialSubTab={supplementsSubTab}
-            />
-          )}
+        {activeTab === 'fmd' && <FmdTab locale={preferences.locale} />}
 
-          {activeTab === 'protocols' && (
-            <ProtocolsTab
-              locale={preferences.locale}
-              busyWeekMode={preferences.busyWeekMode}
-              profile={userProfile}
-              onUpdateProfile={handleUpdateProfile}
-              onToggleBusyWeek={(enabled) => void updatePreferences({ busyWeekMode: enabled })}
-              initialSubTab={protocolSubTab}
-              initialTimer={protocolTimer}
-            />
-          )}
-        </Suspense>
+        {activeTab === 'training' && (
+          <TrainingTab
+            locale={preferences.locale}
+            busyWeekMode={preferences.busyWeekMode}
+            profile={userProfile}
+            onUpdateProfile={handleUpdateProfile}
+            onToggleBusyWeek={(enabled) => void updatePreferences({ busyWeekMode: enabled })}
+            initialSubTab={trainingSubTab}
+            initialTimer={trainingTimer}
+          />
+        )}
+
+        {activeTab === 'labs' && (
+          <LabsTab
+            locale={preferences.locale}
+            unitSystem={preferences.unitSystem}
+            profile={userProfile}
+            onUpdateProfile={handleUpdateProfile}
+            onNavigateLever={handleNavigateLever}
+          />
+        )}
       </AppShell>
 
       <DisclaimerModal
@@ -213,27 +188,15 @@ function AppContent() {
         }
       />
 
-      {settingsOpen && (
-        <Suspense fallback={null}>
-          <SettingsModal
-            open={settingsOpen}
-            onClose={() => setSettingsOpen(false)}
-            preferences={preferences}
-            onUpdatePreferences={updatePreferences}
-            isStandalone={isStandalone}
-            canPromptInstall={canPromptInstall}
-            onPromptInstall={promptInstall}
-          />
-        </Suspense>
-      )}
+      <SettingsModal
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        preferences={preferences}
+        onUpdatePreferences={updatePreferences}
+        isStandalone={isStandalone}
+        canPromptInstall={canPromptInstall}
+        onPromptInstall={promptInstall}
+      />
     </>
-  );
-}
-
-export function App() {
-  return (
-    <TimerProvider>
-      <AppContent />
-    </TimerProvider>
   );
 }

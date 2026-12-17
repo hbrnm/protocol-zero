@@ -2,22 +2,22 @@ import type { LocalizedText } from './protocol';
 import type { LabValues } from './storage';
 
 export type DirectBiomarkerKey = keyof LabValues;
-export type DerivedBiomarkerKey = 'homaIr' | 'tgHdlRatio';
+export type DerivedBiomarkerKey = 'homaIr' | 'tgHdlRatio' | 'nlr';
 export type BiomarkerKey = DirectBiomarkerKey | DerivedBiomarkerKey;
 
 export type BiomarkerCategory = 'inflammation_liver' | 'metabolic_glycemic' | 'lipids_micronutrients';
 export type BiomarkerZone = 'optimal' | 'standard' | 'out_of_range';
 
-export type LeverTargetTab = 'plan' | 'supplements' | 'protocols';
+export type LeverTargetTab = 'today' | 'meals' | 'fmd' | 'training';
 export type LeverTargetSubTab =
-  | 'overview'
-  | 'nutrition'
-  | 'fmd'
-  | 'routine'
-  | 'timers'
+  | 'menu'
+  | 'supplements'
   | 'catalog'
   | 'calculators'
-  | 'timing';
+  | 'timing'
+  | 'plan'
+  | 'logger'
+  | 'timers';
 
 export interface BiomarkerEducationalLever {
   label: LocalizedText;
@@ -36,7 +36,6 @@ export interface BiomarkerDefinition {
   key: BiomarkerKey;
   category: BiomarkerCategory;
   derived?: boolean;
-  allowZero?: boolean;
   oneTimeTest?: boolean;
   sexContextNote?: boolean;
   conventionalUnit: string;
@@ -63,6 +62,7 @@ export interface LabPanelEvaluation {
   derived: {
     homaIr: number | null;
     tgHdlRatio: number | null;
+    nlr: number | null;
   };
   summary: {
     total: number;

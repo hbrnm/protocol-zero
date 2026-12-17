@@ -103,13 +103,15 @@ export const SUPPLEMENT_TIMING_SLOTS: readonly SupplementTimingSlot[] = [
 export const LAB_ORDER_PRESETS: readonly LabOrderPreset[] = [
   {
     id: 'essential',
-    title: { ro: 'Panou Esențial (8 analize)', en: 'Essential Panel (8 markers)' },
+    title: { ro: 'Panou Esențial (10 analize + HLG/NLR)', en: 'Essential Panel (10 markers + CBC/NLR)' },
     description: {
       ro: 'Acoperă inflamația (hs-CRP), rezistența la insulină (HOMA-IR), riscul lipidic (ApoB, TG/HDL) și Vitamina D.',
       en: 'Covers inflammation (hs-CRP), insulin resistance (HOMA-IR), lipid risk (ApoB, TG/HDL), and Vitamin D.',
     },
     markers: [
       'hsCrp',
+      'neutrophils',
+      'lymphocytes',
       'fastingGlucose',
       'fastingInsulin',
       'hba1c',
@@ -121,13 +123,15 @@ export const LAB_ORDER_PRESETS: readonly LabOrderPreset[] = [
   },
   {
     id: 'complete',
-    title: { ro: 'Panou Complet Protocol 0 (14 analize)', en: 'Complete Protocol 0 Panel (14 markers)' },
+    title: { ro: 'Panou Complet Protocol 0 (16 analize)', en: 'Complete Protocol 0 Panel (16 markers)' },
     description: {
       ro: 'Include și ficat/stres oxidativ (GGT, TGP, Feritină), Homocisteină, Acid uric și Lp(a) (unic în viață).',
       en: 'Adds liver/oxidative stress (GGT, ALT, Ferritin), Homocysteine, Uric Acid, and Lp(a) (once-in-a-lifetime).',
     },
     markers: [
       'hsCrp',
+      'neutrophils',
+      'lymphocytes',
       'homocysteine',
       'ferritin',
       'ggt',

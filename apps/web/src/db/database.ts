@@ -3,10 +3,13 @@ import {
   DEFAULT_USER_PREFERENCES,
   type ActiveFmdCycle,
   type BloodPressureLog,
+  type DailyLogEntry,
   type FmdChecklistItem,
+  type GroceryChecklistItem,
   type LabPanelEntry,
   type UserPreferences,
   type WeeklyAnchorLog,
+  type WorkoutSession,
 } from '@protocol0/core';
 
 export class ProtocolZeroDatabase extends Dexie {
@@ -16,6 +19,9 @@ export class ProtocolZeroDatabase extends Dexie {
   fmdChecklist!: EntityTable<FmdChecklistItem, 'itemId'>;
   bpLogs!: EntityTable<BloodPressureLog, 'id'>;
   fmdCycle!: EntityTable<ActiveFmdCycle, 'id'>;
+  dailyLogs!: EntityTable<DailyLogEntry, 'date'>;
+  workoutSessions!: EntityTable<WorkoutSession, 'id'>;
+  groceryChecklist!: EntityTable<GroceryChecklistItem, 'itemId'>;
 
   constructor() {
     super('ProtocolZeroDB');
@@ -33,6 +39,17 @@ export class ProtocolZeroDatabase extends Dexie {
       bpLogs: 'id, date, createdAt',
       fmdCycle: 'id',
     });
+    this.version(3).stores({
+      preferences: 'id',
+      weeklyLogs: 'id, isoWeek, anchorId',
+      labPanels: 'id, date, createdAt',
+      fmdChecklist: 'itemId',
+      bpLogs: 'id, date, createdAt',
+      fmdCycle: 'id',
+      dailyLogs: 'date',
+      workoutSessions: 'id, date, isoWeek, templateId',
+      groceryChecklist: 'itemId',
+    });
   }
 }
 
@@ -45,20 +62,4 @@ export async function ensureDefaultPreferences(): Promise<UserPreferences> {
   }
   await db.preferences.put(DEFAULT_USER_PREFERENCES);
   return DEFAULT_USER_PREFERENCES;
-}
-
-let persistRequested = false;
-
-/**
- * Best-effort request for persistent storage (reduces IndexedDB eviction risk on iOS/Safari).
- */
-export async function requestPersistentStorage(): Promise<void> {
-  if (persistRequested) return;
-  persistRequested = true;
-  if (typeof navigator === 'undefined' || !navigator.storage?.persist) return;
-  try {
-    await navigator.storage.persist();
-  } catch {
-    // Unsupported or denied in private browsing; ignore silently
-  }
 }

@@ -1,4 +1,4 @@
-import type { Locale, PlantCategory } from '@protocol0/core';
+import type { GroceryCategory, IcsReminderItem, Locale, PlantCategory } from '@protocol0/core';
 
 export interface WebUiCopy {
   shell: {
@@ -6,11 +6,6 @@ export interface WebUiCopy {
     offlineTitle: string;
     updateAvailable: string;
     updateReload: string;
-    mainNavAria: string;
-    mobileNavAria: string;
-    switchLanguageAria: string;
-    storageUnavailable: string;
-    runningTimerLabel: string;
   };
   disclaimerModal: {
     title: string;
@@ -21,17 +16,36 @@ export interface WebUiCopy {
     evidencePoint: string;
     acceptButton: string;
   };
+  today: {
+    title: string;
+    subtitle: string;
+    consistencyTitle: string;
+    consecutiveDays: string;
+    activeLast7: string;
+    avgSleep7d: string;
+    checklistTitle: string;
+    habits: {
+      morningLight: { title: string; detail: string };
+      screensOff: { title: string; detail: string };
+      postMealWalk: { title: string; detail: string };
+      nsdr: { title: string; detail: string };
+    };
+    sleepTitle: string;
+    sleepHoursLabel: string;
+    sleepQualityLabel: string;
+    sleepQualityLevels: readonly [string, string, string, string, string];
+    remindersTitle: string;
+    remindersSubtitle: string;
+    remindersExportButton: string;
+    remindersExported: string;
+    reminderLabels: Record<IcsReminderItem['id'], string>;
+    quickNsdrTimer: string;
+    quickBreathTimer: string;
+    quickWalkTimer: string;
+    weeklyPlanToggleOpen: string;
+    weeklyPlanToggleClose: string;
+  };
   plan: {
-    todayBadge: string;
-    todayTrainingLabel: string;
-    todayThermalLabel: string;
-    todayBusyTag: string;
-    todayFmdActive: string;
-    todayFmdExpired: string;
-    todayBp7d: string;
-    todayQuickBreath: string;
-    todayQuickCold: string;
-    todayQuickRoutine: string;
     currentWeek: string;
     completedOf: string;
     levelTag: string;
@@ -49,10 +63,68 @@ export interface WebUiCopy {
     plantsAddButton: string;
     plantsClearButton: string;
     plantCategories: Record<PlantCategory, string>;
-    previousWeekAria: string;
-    nextWeekAria: string;
-    decreaseAria: string;
-    increaseAria: string;
+  };
+  meals: {
+    title: string;
+    subtitle: string;
+    tabMenu: string;
+    tabSupplements: string;
+    glycemicTitle: string;
+    glycemicSubtitle: string;
+    walkTimerTitle: string;
+    walkTimerDesc: string;
+    walkTimerStart: string;
+    walkTimerPause: string;
+    walkTimerReset: string;
+    walkTimerDone: string;
+    walkTimerMarkToday: string;
+    principlesTitle: string;
+    menuTitle: string;
+    breakfastLabel: string;
+    lunchLabel: string;
+    dinnerLabel: string;
+    groceryTitle: string;
+    groceryCategories: Record<GroceryCategory, string>;
+    checkedCount: string;
+  };
+  fmd: {
+    title: string;
+    subtitle: string;
+    gateTitle: string;
+    gateSubtitle: string;
+    gateQuestion: string;
+    gateBlockedWarning: string;
+    gateConfirmCheckbox: string;
+    gateStartButton: string;
+    gateCancelButton: string;
+    gatePrivacyNote: string;
+    days7To10Title: string;
+  };
+  training: {
+    title: string;
+    subtitle: string;
+    tabPlan: string;
+    tabLogger: string;
+    tabTimers: string;
+    weeklyTotalsTitle: string;
+    sessionsLabel: string;
+    tonnageLabel: string;
+    zone2Label: string;
+    newSessionTitle: string;
+    templateLabel: string;
+    repeatLastButton: string;
+    sessionDateLabel: string;
+    zone2MinutesLabel: string;
+    exerciseCol: string;
+    setsCol: string;
+    repsCol: string;
+    weightCol: string;
+    addExerciseButton: string;
+    newExercisePlaceholder: string;
+    sessionTonnagePreview: string;
+    saveSessionButton: string;
+    historyTitle: string;
+    noSessions: string;
   };
   labs: {
     newPanelTitle: string;
@@ -69,7 +141,6 @@ export interface WebUiCopy {
     jumpToDecoding: string;
     liveDecoding: string;
     emptyDecoding: string;
-    invalidValueHint: string;
     derivedTag: string;
     oneTimeTag: string;
     sexNoteTag: string;
@@ -89,6 +160,12 @@ export interface WebUiCopy {
     editAction: string;
     printAction: string;
     printCompareAction: string;
+    socialTitle: string;
+    socialSubtitle: string;
+    socialTodayLabel: string;
+    socialWeekTotalLabel: string;
+    socialHint: string;
+    scienceDrawerTitle: string;
     orderChecklist: {
       title: string;
       subtitle: string;
@@ -149,7 +226,6 @@ export interface WebUiCopy {
     timingTab: string;
     timingIntro: string;
     searchPlaceholder: string;
-    clearSearchAria: string;
     noResults: string;
     dosageLabel: string;
     preferredLabel: string;
@@ -157,8 +233,6 @@ export interface WebUiCopy {
     evidenceLabel: string;
     shelfEconomicsTitle: string;
     bottlePriceLabel: string;
-    bottlePriceExampleOmega3: string;
-    bottlePriceExampleMag: string;
     capsulesPerBottleLabel: string;
     daysPerBottleLabel: string;
     monthlyCostLabel: string;
@@ -217,7 +291,6 @@ export interface WebUiCopy {
       precautionsLabel: string;
       openFmdButton: string;
       openRoutineButton: string;
-      openNutritionButton: string;
       openTimersButton: string;
       fastingCompareTitle: string;
       fastingCompareSubtitle: string;
@@ -232,10 +305,8 @@ export interface WebUiCopy {
       idleDescription: string;
       startButton: string;
       dayLabel: string;
-      dayShortPrefix: string;
       startedOn: string;
       completedBadge: string;
-      expiredBadge: string;
       completeAndLogButton: string;
       resetButton: string;
       tasks: {
@@ -261,24 +332,6 @@ export interface WebUiCopy {
       zone2Hint: string;
       norwegianLabel: string;
       norwegianHint: string;
-    };
-    nutrition: {
-      introTitle: string;
-      personalTargetsTitle: string;
-      proteinLabel: string;
-      fiberLabel: string;
-      waterLabel: string;
-      plateTitle: string;
-      templatesTitle: string;
-      templatesSubtitle: string;
-      filterAll: string;
-      filterMorning: string;
-      filterMain: string;
-      filterQuick: string;
-      proteinTag: string;
-      plantsTag: string;
-      pantryTitle: string;
-      avoidTitle: string;
     };
     fmdIntroTitle: string;
     fmdPrintButton: string;
@@ -306,7 +359,6 @@ export interface WebUiCopy {
     trainingHeader: string;
     thermalHeader: string;
     antiSabotageTitle: string;
-    busyWeekSummary: string;
     checkedCount: string;
     timers: {
       intro: string;
@@ -319,11 +371,15 @@ export interface WebUiCopy {
       skipPhase: string;
       completed: string;
       breathingShort: string;
+      nsdrShort: string;
       norwegianShort: string;
       coldShort: string;
       saunaShort: string;
       breathingTitle: string;
       breathingDesc: string;
+      nsdrTitle: string;
+      nsdrDesc: string;
+      nsdrTip: string;
       inhale: string;
       exhale: string;
       ready: string;
@@ -353,7 +409,6 @@ export interface WebUiCopy {
     };
   };
   settings: {
-    closeAria: string;
     themeSystem: string;
     themeLight: string;
     themeDark: string;
@@ -363,23 +418,21 @@ export interface WebUiCopy {
     pwaInstallButton: string;
     pwaIosStep: string;
     pwaAndroidStep: string;
+    pwaNotificationsIosNote: string;
     localStatsTitle: string;
     statPanels: string;
     statBp: string;
-    statWeeks: string;
+    statDays: string;
+    statWorkouts: string;
     lastBackupLabel: string;
     lastBackupNever: string;
     backupDescription: string;
     exportEncryptedButton: string;
     encryptPasswordLabel: string;
     encryptPasswordPlaceholder: string;
-    encryptConfirmLabel: string;
-    encryptConfirmPlaceholder: string;
     encryptPasswordMin: string;
-    encryptPasswordMismatch: string;
     confirmEncryptedExport: string;
     encryptedExportDone: string;
-    exportError: string;
     decryptPromptTitle: string;
     decryptPasswordPlaceholder: string;
     decryptButton: string;
@@ -391,7 +444,6 @@ export interface WebUiCopy {
     importError: string;
     wipeConfirm2: string;
     wipeDone: string;
-    wipeError: string;
     manifestTitle: string;
     manifestBody: string;
     sourcesTitle: string;
@@ -407,40 +459,73 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
       offlineTitle: 'Funcționează 100% local, fără conexiune la internet',
       updateAvailable: 'Versiune nouă Protocol 0 disponibilă.',
       updateReload: 'Actualizează',
-      mainNavAria: 'Navigare principală',
-      mobileNavAria: 'Navigare mobilă',
-      switchLanguageAria: 'Schimbă limba',
-      storageUnavailable: 'Stocarea locală IndexedDB este blocată (ex. navigare privată). Modificările din această sesiune nu se vor salva.',
-      runningTimerLabel: 'Timer activ',
     },
     disclaimerModal: {
       title: 'Bine ai venit în Protocol 0',
       body1:
-        'Un instrument gratuit, open-source și lipsit de marketing pentru obiceiuri și analize preventive bazate pe studii umane.',
+        'Un instrument gratuit, open-source și lipsit de marketing pentru obiceiuri, nutriție, mișcare și analize preventive bazate pe studii umane.',
       body2: 'Înainte de a începe, reține 3 principii:',
       privacyPoint: '100% local și privat: datele tale nu părăsesc niciodată acest dispozitiv.',
       medicalPoint: 'Strict educațional: nu oferă diagnostic sau tratament. Discută analizele cu medicul.',
       evidencePoint: 'Fără hype: prioritizăm pilonii cu dovezi solide, accesibili oricui.',
       acceptButton: 'Am înțeles, continuă',
     },
+    today: {
+      title: 'Azi — Ritm Circadian',
+      subtitle: 'Ancore zilnice, somn introdus manual și alarme offline în calendarul telefonului.',
+      consistencyTitle: 'Consistență calmă',
+      consecutiveDays: 'zile consecutive',
+      activeLast7: 'din ultimele 7 zile',
+      avgSleep7d: 'medie somn 7z',
+      checklistTitle: 'Checklist zilnic',
+      habits: {
+        morningLight: {
+          title: 'Lumină naturală dimineața (10–15 min)',
+          detail: 'Afară, nu prin geam, în primele 60 min după trezire.',
+        },
+        screensOff: {
+          title: 'Ecrane oprite & lumină caldă (-2h somn)',
+          detail: 'Lumină caldă, intensitate joasă, protecție melatonină.',
+        },
+        postMealWalk: {
+          title: 'Mișcare 10 min după masă',
+          detail: 'Mers lejer sau genuflexiuni ușoare pentru captarea glucozei.',
+        },
+        nsdr: {
+          title: 'NSDR / Respirație lentă 4–6 (10–15 min)',
+          detail: 'Relaxare profundă fără somn pentru reglarea sistemului nervos.',
+        },
+      },
+      sleepTitle: 'Somn (introdus manual)',
+      sleepHoursLabel: 'Ore dormite',
+      sleepQualityLabel: 'Calitate somn (1–5)',
+      sleepQualityLevels: ['Slab', 'Fragmentat', 'Ok', 'Bun', 'Profund'],
+      remindersTitle: 'Alarme în calendarul telefonului (.ics)',
+      remindersSubtitle:
+        'Exportă un fișier .ics recurent (100% offline, fără server). Se deschide direct în Apple Calendar (iOS) sau Google Calendar (Android) cu alarme native.',
+      remindersExportButton: 'Descarcă alarme (.ics)',
+      remindersExported: 'Fișier .ics descărcat — deschide-l pe telefon pentru a adăuga alarmele zilnice.',
+      reminderLabels: {
+        morning_light: 'Lumină dimineața',
+        post_meal_walk: 'Plimbare 10m după prânz',
+        nsdr: 'NSDR / Respirație 4–6',
+        early_dinner: 'Închide bucătăria (-3h somn)',
+        screens_off: 'Ecrane oprite (-2h somn)',
+      },
+      quickNsdrTimer: 'Timer NSDR',
+      quickBreathTimer: 'Respirație 4–6',
+      quickWalkTimer: 'Plimbare 10m',
+      weeklyPlanToggleOpen: 'Deschide Plan Progresiv (Nivel 1–3) & 30 Plante',
+      weeklyPlanToggleClose: 'Ascunde Plan Progresiv & 30 Plante',
+    },
     plan: {
-      todayBadge: 'Astăzi',
-      todayTrainingLabel: 'Mișcare',
-      todayThermalLabel: 'Termic',
-      todayBusyTag: 'Săptămână aglomerată',
-      todayFmdActive: 'Ciclu FMD activ',
-      todayFmdExpired: 'Ciclu FMD expirat (> 7 zile) — finalizează sau resetează',
-      todayBp7d: 'TA 7 zile',
-      todayQuickBreath: 'Respirație 4–6',
-      todayQuickCold: 'Duș rece',
-      todayQuickRoutine: 'Rutină',
       currentWeek: 'Săptămâna curentă',
       completedOf: 'bifat',
       levelTag: 'Nivel',
-      openLabsLink: 'Deschide Decodor Analize',
+      openLabsLink: 'Deschide Analize',
       openBreathingTimer: 'Pornește Timer 4–6',
       open4x4Timer: 'Pornește Timer 4×4',
-      openFmdGuide: 'Deschide Ghid FMD DIY',
+      openFmdGuide: 'Deschide Ghid FMD',
       whyButton: 'De ce?',
       hideWhyButton: 'Ascunde',
       whyMechanismLabel: 'Ce face în organism',
@@ -458,10 +543,76 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         legumes_grains: 'Leguminoase & cereale',
         spices_aromatics: 'Condimente & aromatice',
       },
-      previousWeekAria: 'Săptămâna anterioară',
-      nextWeekAria: 'Săptămâna următoare',
-      decreaseAria: 'Scade',
-      increaseAria: 'Crește',
+    },
+    meals: {
+      title: 'Mese, Glicemie & Suplimente',
+      subtitle: 'Ordinea alimentelor, plimbare 10 min post-masă, meniu 7 zile, cumpărături și filtrul de suplimente.',
+      tabMenu: 'Glicemie & Meniu',
+      tabSupplements: 'Suplimente',
+      glycemicTitle: '5 Pârghii de Control Glicemic',
+      glycemicSubtitle: 'Aplică ordinea simplă: Fibre → Proteine & Grăsimi → Carbohidrați.',
+      walkTimerTitle: 'Timer 10 min plimbare postprandială',
+      walkTimerDesc: 'Pornește după masă; ecranul rămâne treaz, cu semnal discret la final.',
+      walkTimerStart: 'Pornește 10:00',
+      walkTimerPause: 'Pauză',
+      walkTimerReset: 'Resetează',
+      walkTimerDone: '10 minute finalizate!',
+      walkTimerMarkToday: 'Bifează automat în „Azi”',
+      principlesTitle: 'Principii nutriționale & prag leucină',
+      menuTitle: 'Meniu orientativ anti-inflamator (7 zile)',
+      breakfastLabel: 'Mic dejun (sărat)',
+      lunchLabel: 'Prânz',
+      dinnerLabel: 'Cină (lejeră)',
+      groceryTitle: 'Listă de cumpărături săptămânală',
+      groceryCategories: {
+        proteins: 'Proteine',
+        legumes_plants: 'Leguminoase & cereale',
+        veggies_greens: 'Legume & verdețuri',
+        healthy_fats: 'Grăsimi sănătoase & nuci',
+      },
+      checkedCount: 'bifate',
+    },
+    fmd: {
+      title: 'FMD DIY — Resetare 5 Zile',
+      subtitle: 'Protocol vegetal low-protein (~1.100 kcal Z1, ~725–780 kcal Z2–5) + re-hrănire Zilele 6–10.',
+      gateTitle: 'Verificare obligatorie de excludere (FMD)',
+      gateSubtitle:
+        'Bifează doar dacă NU te regăsești în niciuna dintre situațiile de mai jos. Răspunsurile medicale NU se salvează în baza de date.',
+      gateQuestion: 'Se aplică vreuna dintre situațiile de mai jos în cazul tău?',
+      gateBlockedWarning:
+        'Protocolul FMD este contraindicat în situația selectată fără supraveghere medicală directă. Nu porni ciclul fără acordul medicului.',
+      gateConfirmCheckbox:
+        'Confirm că am citit excluderile, înțeleg că acest instrument este strict educațional și nu mă aflu în categoriile de contraindicație.',
+      gateStartButton: 'Confirmă și pornește Ziua 1',
+      gateCancelButton: 'Renunță',
+      gatePrivacyNote: 'Confidențialitate: bifele de screening rămân doar în memoria temporară și nu sunt stocate.',
+      days7To10Title: 'Ghid re-hrănire & regenerare (Zilele 7–10)',
+    },
+    training: {
+      title: 'Antrenament & Cronometre',
+      subtitle: 'Plan 60–85% 1RM / 40% 1RM + Zone 2 + 4×4, jurnal de sesiuni cu tonaj automat și cronometre offline.',
+      tabPlan: 'Plan & Puls',
+      tabLogger: 'Jurnal Sesiune',
+      tabTimers: 'Cronometre',
+      weeklyTotalsTitle: 'Totaluri săptămâna curentă',
+      sessionsLabel: 'Sesiuni',
+      tonnageLabel: 'Tonaj total',
+      zone2Label: 'Minute Zone 2',
+      newSessionTitle: 'Loghează sesiune de antrenament',
+      templateLabel: 'Șablon editabil',
+      repeatLastButton: 'Repetă ultima sesiune',
+      sessionDateLabel: 'Data sesiunii',
+      zone2MinutesLabel: 'Minute Cardio Zone 2',
+      exerciseCol: 'Exercițiu',
+      setsCol: 'Serii',
+      repsCol: 'Rep',
+      weightCol: 'Kg',
+      addExerciseButton: 'Adaugă exercițiu',
+      newExercisePlaceholder: 'Nume exercițiu (ex. Tracțiuni, Fandări)...',
+      sessionTonnagePreview: 'Tonaj estimat sesiune',
+      saveSessionButton: 'Salvează sesiunea',
+      historyTitle: 'Istoric sesiuni salvate',
+      noSessions: 'Nu ai sesiuni logate încă. Alege un șablon mai sus și salvează prima sesiune.',
     },
     labs: {
       newPanelTitle: 'Introdu analizele',
@@ -474,30 +625,35 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
       cancelEdit: 'Renunță la editare',
       clearForm: 'Golește',
       loadSample: 'Încarcă buletin exemplu',
-      sampleLoadedNotice: 'Mod exemplu (nesalvat): explorează barele, HOMA-IR, TG/HDL și legăturile către protocoale.',
-      jumpToDecoding: 'Vezi decodarea live',
-      liveDecoding: 'Interpretare live (100% offline)',
-      emptyDecoding: 'Introdu cel puțin o valoare mai sus sau încarcă buletinul exemplu pentru a vedea zona optimă vs. standard.',
-      invalidValueHint: 'Introdu o valoare numerică validă (> 0).',
+      sampleLoadedNotice: 'Mod exemplu (nesalvat): bare informative pe 3 zone, HOMA-IR, TG/HDL și NLR.',
+      jumpToDecoding: 'Vezi referințele live',
+      liveDecoding: 'Referințe informative live (100% offline)',
+      emptyDecoding: 'Introdu cel puțin o valoare mai sus sau încarcă buletinul exemplu pentru a compara cu referințele informative.',
       derivedTag: 'Calculat automat',
       oneTimeTag: 'Test unic în viață',
       sexNoteTag: 'Context sex biologic',
-      optimalRangeLabel: 'Optim',
-      standardRangeLabel: 'Standard',
-      leversLabel: 'Pârghii educaționale din aplicație:',
+      optimalRangeLabel: 'Țintă informativă',
+      standardRangeLabel: 'Standard lab',
+      leversLabel: 'Pârghii educaționale conexe:',
       trendTitle: 'Evoluție biomarkeri (în timp)',
-      trendSubtitle: 'Banda verde indică intervalul optim preventiv.',
-      trendOptimalBand: 'Zonă optimă',
+      trendSubtitle: 'Banda verde indică intervalul informativ de referință.',
+      trendOptimalBand: 'Zonă informativă',
       historyTitle: 'Istoric buletine salvate',
       noHistory: 'Nu ai încă analize salvate. Datele rămân exclusiv pe acest dispozitiv.',
       previousDelta: 'Față de anterior',
-      summaryOptimal: 'Optime',
+      summaryOptimal: 'În țintă',
       summaryStandard: 'Standard',
-      summaryOutOfRange: 'Atenție',
+      summaryOutOfRange: 'În afara ref.',
       deleteConfirmInline: 'Confirmă ștergerea?',
       editAction: 'Editează',
       printAction: 'Printează / PDF',
       printCompareAction: 'PDF Comparativ',
+      socialTitle: 'Sănătate Socială — Interacțiuni zilnice',
+      socialSubtitle: 'Micro-interacțiunile față în față reduc cortizolul și inflamația cronică (axa HPA).',
+      socialTodayLabel: 'Interacțiuni reale azi',
+      socialWeekTotalLabel: 'Total ultimele 7 zile',
+      socialHint: 'Conversație reală cu familia, un prieten, un coleg sau vecin (față în față sau apel vocal).',
+      scienceDrawerTitle: 'De ce & Știință — Cele 6 protocoale & Comparație Post',
       orderChecklist: {
         title: 'Fișă comandă pentru recepția laboratorului',
         subtitle: 'Selectează panoul și arată lista direct la recepție (fără să dictezi pe litere).',
@@ -525,13 +681,13 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         avg7dTitle: 'Media pe ultimele 7 zile',
         avg7dReadings: 'măsurători',
         noBpLogs: 'Nu ai măsurători salvate. Măsoară dimineața/seara după 5 min de repaus.',
-        bpOptimalHint: 'Țintă preventivă ESC/AHA: < 120 / 80 mmHg. Pulsul de repaus se preia automat în calculatorul Zone Puls.',
+        bpOptimalHint: 'Referință informativă ESC/AHA: < 120 / 80 mmHg. Pulsul de repaus se preia automat în Zone Puls.',
         waistLabel: 'Talie (cm, la nivelul buricului)',
         heightLabel: 'Înălțime (cm)',
         targetWeightLabel: 'Greutate țintă (kg, pentru proteină)',
         profileSavedHint: 'Valorile introduse se salvează automat local în profilul tău.',
         whtrRatioLabel: 'Raport Talie / Înălțime (WHtR)',
-        whtrMaxWaistLabel: 'Talie optimă (< 0,50)',
+        whtrMaxWaistLabel: 'Talie țintă (< 0,50)',
         whtrHint: 'WHtR < 0,50 (talia sub jumătate din înălțime) estimează grăsimea viscerală mai precis decât IMC.',
         nutritionTitle: 'Ținte zilnice orientative (fără numărat calorii)',
         proteinTargetLabel: 'Proteină zilnică (1,6–2,0 g/kg)',
@@ -547,9 +703,9 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         currentCol: 'Curent',
         deltaCol: 'Delta',
         valueCol: 'Valoare',
-        optimalCol: 'Țintă optimă',
+        optimalCol: 'Țintă informativă',
         standardCol: 'Standard lab',
-        statusCol: 'Zonă',
+        statusCol: 'Referință',
       },
     },
     supplements: {
@@ -558,7 +714,6 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
       timingTab: 'Timing Zilnic',
       timingIntro: 'Când să iei suplimentele de Nivel 1 pentru absorbție maximă și zero interacțiuni.',
       searchPlaceholder: 'Caută supliment (ex. omega, creatină, magneziu, NMN)...',
-      clearSearchAria: 'Șterge căutarea',
       noResults: 'Niciun supliment nu corespunde căutării curente.',
       dosageLabel: 'Doză uzuală',
       preferredLabel: 'Formă recomandată',
@@ -566,8 +721,6 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
       evidenceLabel: 'Dovezi',
       shelfEconomicsTitle: 'Cost real pe lună la raft (opțional)',
       bottlePriceLabel: 'Preț flacon (lei / €)',
-      bottlePriceExampleOmega3: 'ex. 90',
-      bottlePriceExampleMag: 'ex. 60',
       capsulesPerBottleLabel: 'Capsule / flacon',
       daysPerBottleLabel: 'Ajunge un flacon',
       monthlyCostLabel: 'Cost real / 30 zile (doză țintă)',
@@ -617,7 +770,7 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
       overview: {
         principleTitle: 'Regula Protocol 0: 90% impact, sub 5% cost',
         principleBody:
-          'Am selectat exclusiv cele 6 protocoale cu dovezi clinice umane solide care acționează pe mecanisme complementare (somn, mușchi/mitocondrii/VO2 max, microbiom, autofagie, stres termic și nerv vag). Analizele și suplimentele din celelalte tab-uri verifică și completează țintit această bază.',
+          'Am selectat exclusiv cele 6 protocoale cu dovezi clinice umane solide care acționează pe mecanisme complementare (somn, mușchi/mitocondrii/VO2 max, microbiom, autofagie, stres termic, nerv vag & conexiune socială).',
         pillarsHeading: 'Cele 6 protocoale fundamentale',
         whatItIsLabel: 'Ce este',
         whatItDoesLabel: 'Ce face în organism',
@@ -625,9 +778,8 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         replacesHypeLabel: 'Ce biohacking scump înlocuiește',
         howToApplyLabel: 'Cum îl aplici',
         precautionsLabel: 'Precauții',
-        openFmdButton: 'Deschide ghidul FMD DIY',
-        openRoutineButton: 'Deschide Rutina Săptămânală',
-        openNutritionButton: 'Deschide Ghidul de Alimentație',
+        openFmdButton: 'Deschide tab-ul FMD',
+        openRoutineButton: 'Deschide tab-ul Mișcare',
         openTimersButton: 'Deschide Cronometre',
         fastingCompareTitle: 'Comparație Post: TRE (16:8) vs. ADF vs. FMD',
         fastingCompareSubtitle:
@@ -640,14 +792,12 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
       },
       activeFmd: {
         title: 'Mod FMD Activ (Tracker 6 zile)',
-        idleDescription: 'Pornește un ciclu activ ca să bifezi zilnic mesele, hidratarea (2,5–3 L) și electroliții. La finalizarea Zilei 6 se marchează automat ancora trimestrială în Plan.',
-        startButton: 'Începe ciclu FMD (Ziua 1 azi)',
+        idleDescription: 'Pornește un ciclu activ după verificarea obligatorie de excludere. Bifezi zilnic mesele, apa (2,5–3 L) și electroliții.',
+        startButton: 'Verifică excluderi & începe FMD',
         dayLabel: 'Ziua',
-        dayShortPrefix: 'Z',
         startedOn: 'Început pe',
-        completedBadge: 'Ciclu finalizat & bifat în Plan',
-        expiredBadge: 'Depășit (> 7 zile)',
-        completeAndLogButton: 'Finalizează Ziua 6 & bifează în Plan',
+        completedBadge: 'Ciclu finalizat & salvat',
+        completeAndLogButton: 'Finalizează Ziua 6 & marchează în Plan',
         resetButton: 'Oprește / Resetează',
         tasks: {
           breakfast: 'Mic dejun conform fazei',
@@ -659,7 +809,7 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         },
       },
       hrZones: {
-        title: 'Calculator Zone Puls (Zona 2 & Norvegian 4×4)',
+        title: 'Calculator Zone Puls (Zone 2 & Norvegian 4×4)',
         subtitle: 'Calculează pragurile exacte în BPM folosind Tanaka (208 − 0,7 × vârstă) sau Karvonen dacă introduci pulsul de repaus.',
         ageLabel: 'Vârstă (ani — salvat local)',
         rhrLabel: 'Puls repaus (opțional)',
@@ -668,34 +818,16 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         methodKarvonen: 'Karvonen (HRR)',
         methodTanaka: 'Tanaka (%HRmax)',
         hrMaxLabel: 'Puls maxim estimat',
-        zone2Label: 'Zona 2 (60–70%)',
+        zone2Label: 'Zone 2 (60–70%)',
         zone2Hint: 'Poți purta o conversație în propoziții.',
         norwegianLabel: 'Norvegian 4×4 (85–95%)',
         norwegianHint: 'Efort greu susținut timp de 4 minute.',
-      },
-      nutrition: {
-        introTitle: 'Alimentație Zilnică (fără numărat calorii)',
-        personalTargetsTitle: 'Țintele tale zilnice (din greutatea țintă salvată)',
-        proteinLabel: 'Proteină',
-        fiberLabel: 'Fibre',
-        waterLabel: 'Apă',
-        plateTitle: 'Formula Farfuriei Protocol 0',
-        templatesTitle: 'Mese-șablon de 10 minute (modulare)',
-        templatesSubtitle: 'Combină ingrediente integrale pentru a atinge 30–40 g proteină și 5–8 plante per masă.',
-        filterAll: 'Toate',
-        filterMorning: 'Dimineața',
-        filterMain: 'Prânz / Cină',
-        filterQuick: 'Rapid',
-        proteinTag: 'proteină',
-        plantsTag: 'plante',
-        pantryTitle: 'De păstrat mereu în casă (Cămară & Frigider)',
-        avoidTitle: 'De evitat zilnic',
       },
       fmdIntroTitle: 'Ce este FMD DIY și de ce funcționează',
       fmdPrintButton: 'Fișă frigider (Print / PDF)',
       fmdPrintTitle: 'Protocol 0 — Fișă de Bucătărie FMD DIY (5 Zile + Tranziție)',
       fmdPrintSubtitle: 'Gramaje cântărite crud · Adaugă uleiul de măsline crud direct în farfurie',
-      fmdTimelineTitle: 'Ce se întâmplă în corp în cele 6 zile',
+      fmdTimelineTitle: 'Ce se întâmplă în corp în cele 6–10 zile',
       fmdContraindicationsTitle: 'Contraindicații și precauții importante',
       fmdMenuTitle: 'Meniu pe zile (cântărit crud)',
       fmdSoupsTitle: '3 variații de supe cremă',
@@ -710,14 +842,13 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         pantry: 'Băcănie și conserve',
         beverages_spices: 'Băuturi și condimente',
       },
-      routineWhyTitle: 'De ce combinăm Triada Mișcării (Forță + Zona 2 + 4×4)',
+      routineWhyTitle: 'De ce combinăm Triada Mișcării (60–85% 1RM, 40% 1RM, Zone 2, 4×4)',
       routineThermalTitle: 'Logica sincronizării Căldură / Frig',
       strengthHeader: 'Forță',
       cardioHeader: 'Cardio & Mișcare',
       trainingHeader: 'Antrenament',
       thermalHeader: 'Căldură / Frig',
       antiSabotageTitle: '3 reguli anti-sabotaj',
-      busyWeekSummary: '2× Full Body · 1× 4×4 · Ancore somn',
       checkedCount: 'bifate',
       timers: {
         intro: 'Cronometre offline precise (ceas real, fără drift) cu semnal audio local și Wake Lock.',
@@ -729,12 +860,16 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         reset: 'Resetează',
         skipPhase: 'Sari faza',
         completed: 'Sesiune finalizată!',
-        breathingShort: 'Respirație 4–6',
-        norwegianShort: 'Norvegian 4×4',
+        breathingShort: 'Resp. 4–6',
+        nsdrShort: 'NSDR',
+        norwegianShort: '4×4 VO2',
         coldShort: 'Duș rece',
         saunaShort: 'Saună',
         breathingTitle: 'Respirație lentă 4–6 (Activare vagală)',
         breathingDesc: '4 secunde inspir nazal lent · 6 secunde expir prelungit (~6 respirații/min).',
+        nsdrTitle: 'NSDR — Odihnă profundă fără somn',
+        nsdrDesc: '10–20 minute de relaxare cu ochii închiși pentru scăderea stresului simpatic și refacerea dopaminei.',
+        nsdrTip: 'Întinde-te comod, relaxează maxilarul și umerii și scanează lent corpul din tălpi până la frunte cu expir prelungit.',
         inhale: 'Inspiră (pe nas)',
         exhale: 'Expiră lent',
         ready: 'Pregătit',
@@ -744,7 +879,7 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         norwegianDesc: 'Încălzire 3m → 4 runde × (4:00 efort 85–95% + 3:00 mers ușor) → Revenire 2m.',
         roundLabel: 'Runda',
         coldTitle: 'Expunere controlată la frig (Duș rece)',
-        coldDesc: 'Țintă săptămânală ~11 min cumulat (2–3 min dimineața, separat de antrenamentul de forță).',
+        coldDesc: 'Progresie 1 → 2 → 3 min dimineața (țintă ~11 min/săpt., separat de antrenamentul de forță).',
         coldTip: 'Menține expirul lung și calm în primele 30 de secunde; nu face imediat după greutăți.',
         saunaTitle: 'Stres termic — Saună / Baie fierbinte',
         saunaDesc: 'Protocol finlandez: 15–20 min la 80–100°C (3–4×/săpt.) sau baie fierbinte ~40°C.',
@@ -764,34 +899,32 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
       },
     },
     settings: {
-      closeAria: 'Închide',
       themeSystem: 'Sistem',
       themeLight: 'Luminos',
       themeDark: 'OLED Întunecat',
       unitConventional: 'Convențional (mg/dL)',
       unitSi: 'SI (mmol/L)',
-      pwaInstallTitle: 'Instalează ca aplicație pe telefon (offline)',
+      pwaInstallTitle: 'Instalează ca aplicație PWA (iOS & Android)',
       pwaInstallButton: 'Instalează aplicația acum',
-      pwaIosStep: 'iPhone (Safari): apasă butonul Share (pătratul cu săgeată sus) → „Add to Home Screen”.',
+      pwaIosStep: 'iPhone (Safari): apasă Share (pătratul cu săgeată sus) → „Add to Home Screen”.',
       pwaAndroidStep: 'Android (Chrome): apasă meniul (⋮) → „Install app” / „Add to Home screen”.',
+      pwaNotificationsIosNote:
+        'Notificări & Alarme pe iOS: deoarece aplicația este 100% offline fără server, folosește exportul .ics din tab-ul „Azi” — deschis pe iPhone, adaugă alarme native zilnice în Apple Calendar (funcționează și fără internet).',
       localStatsTitle: 'Stare date locale (IndexedDB)',
       statPanels: 'buletine',
       statBp: 'măsurători TA',
-      statWeeks: 'săptămâni',
+      statDays: 'zile logate',
+      statWorkouts: 'antrenamente',
       lastBackupLabel: 'Ultimul backup:',
       lastBackupNever: 'încă neexportat',
       backupDescription:
         'Toate datele tale sunt stocate exclusiv în browser. Poți exporta JSON simplu sau fișier criptat cu parolă (AES-256-GCM) pentru salvare sigură în cloud/email.',
       exportEncryptedButton: 'Backup Criptat (AES-256)',
-      encryptPasswordLabel: 'Parolă pentru criptarea backup-ului (min. 8 caractere)',
+      encryptPasswordLabel: 'Parolă pentru criptarea backup-ului (min. 6 caractere)',
       encryptPasswordPlaceholder: 'Introdu o parolă sigură...',
-      encryptConfirmLabel: 'Confirmă parola',
-      encryptConfirmPlaceholder: 'Repetă parola...',
-      encryptPasswordMin: 'Parola trebuie să aibă cel puțin 8 caractere.',
-      encryptPasswordMismatch: 'Parolele nu coincid.',
+      encryptPasswordMin: 'Parola trebuie să aibă cel puțin 6 caractere.',
       confirmEncryptedExport: 'Criptează & Descarcă',
       encryptedExportDone: 'Backup criptat descărcat (.p0enc.json). Păstrează parola în siguranță.',
-      exportError: 'Exportul a eșuat. Verifică permisiunile de stocare ale browserului.',
       decryptPromptTitle: 'Fișier criptat detectat — introdu parola de deblocare',
       decryptPasswordPlaceholder: 'Parola backup-ului...',
       decryptButton: 'Deblochează',
@@ -803,7 +936,6 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
       importError: 'Fișier invalid. Asigură-te că este un backup valid Protocol 0.',
       wipeConfirm2: 'Confirmă ștergerea definitivă (ireversibilă fără backup)',
       wipeDone: 'Toate datele locale au fost șterse.',
-      wipeError: 'Ștergerea datelor locale a eșuat. Încearcă din nou sau golește datele site-ului din browser.',
       manifestTitle: 'Manifest & Surse Științifice',
       manifestBody:
         'Protocol 0 oferă ~90% din beneficiile de longevitate și reducere a inflamației cu sub 5% din costul biohacking-ului comercial. Gratuit, open-source, fără reclame și fără colectare de date.',
@@ -825,40 +957,73 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
       offlineTitle: 'Running 100% locally without an internet connection',
       updateAvailable: 'A new version of Protocol 0 is ready.',
       updateReload: 'Reload',
-      mainNavAria: 'Main navigation',
-      mobileNavAria: 'Mobile navigation',
-      switchLanguageAria: 'Switch language',
-      storageUnavailable: 'Local IndexedDB storage is blocked (e.g. private browsing). Changes in this session will not persist.',
-      runningTimerLabel: 'Active timer',
     },
     disclaimerModal: {
       title: 'Welcome to Protocol 0',
       body1:
-        'A free, open-source, hype-free toolkit for preventive health habits and lab decoding backed by human clinical studies.',
+        'A free, open-source, hype-free toolkit for preventive health habits, nutrition, training, and lab tracking backed by human clinical studies.',
       body2: 'Three principles before you start:',
       privacyPoint: '100% local & private: your data never leaves this device.',
       medicalPoint: 'Strictly educational: not medical diagnosis or treatment. Discuss results with a physician.',
       evidencePoint: 'Zero hype: focus on high-impact fundamentals accessible to everyone.',
       acceptButton: 'Understood, continue',
     },
+    today: {
+      title: 'Today — Circadian Rhythm',
+      subtitle: 'Daily circadian anchors, manual sleep log, and offline phone calendar alarms.',
+      consistencyTitle: 'Calm consistency',
+      consecutiveDays: 'consecutive days',
+      activeLast7: 'of last 7 days',
+      avgSleep7d: '7d sleep avg',
+      checklistTitle: 'Daily checklist',
+      habits: {
+        morningLight: {
+          title: 'Morning natural light (10–15 min)',
+          detail: 'Outdoors, not through glass, within 60 min of waking.',
+        },
+        screensOff: {
+          title: 'Screens off & warm light (-2h sleep)',
+          detail: 'Warm low lighting to protect natural melatonin release.',
+        },
+        postMealWalk: {
+          title: '10-min post-meal walk',
+          detail: 'Easy walking or light squats to blunt post-meal glucose spikes.',
+        },
+        nsdr: {
+          title: 'NSDR / Slow 4–6 breathing (10–15 min)',
+          detail: 'Non-sleep deep rest to downregulate sympathetic stress.',
+        },
+      },
+      sleepTitle: 'Sleep (manual entry)',
+      sleepHoursLabel: 'Hours slept',
+      sleepQualityLabel: 'Sleep quality (1–5)',
+      sleepQualityLevels: ['Poor', 'Fragmented', 'Fair', 'Good', 'Deep'],
+      remindersTitle: 'Phone Calendar Alarms (.ics)',
+      remindersSubtitle:
+        'Export a recurring .ics calendar file (100% offline, zero servers). Opens natively in Apple Calendar (iOS) and Google Calendar (Android) with real alarms.',
+      remindersExportButton: 'Download alarms (.ics)',
+      remindersExported: '.ics file downloaded — open it on your phone to add daily calendar alarms.',
+      reminderLabels: {
+        morning_light: 'Morning sunlight',
+        post_meal_walk: '10m post-lunch walk',
+        nsdr: 'NSDR / 4–6 breathing',
+        early_dinner: 'Close kitchen (-3h sleep)',
+        screens_off: 'Screens off (-2h sleep)',
+      },
+      quickNsdrTimer: 'NSDR Timer',
+      quickBreathTimer: '4–6 Breath',
+      quickWalkTimer: '10m Walk',
+      weeklyPlanToggleOpen: 'Open Progressive Plan (Level 1–3) & 30 Plants',
+      weeklyPlanToggleClose: 'Hide Progressive Plan & 30 Plants',
+    },
     plan: {
-      todayBadge: 'Today',
-      todayTrainingLabel: 'Movement',
-      todayThermalLabel: 'Thermal',
-      todayBusyTag: 'Busy week',
-      todayFmdActive: 'Active FMD cycle',
-      todayFmdExpired: 'FMD cycle expired (> 7 days) — finish or reset',
-      todayBp7d: '7d BP',
-      todayQuickBreath: '4–6 Breath',
-      todayQuickCold: 'Cold shower',
-      todayQuickRoutine: 'Routine',
       currentWeek: 'Current week',
       completedOf: 'completed',
       levelTag: 'Level',
-      openLabsLink: 'Open Lab Decoder',
+      openLabsLink: 'Open Labs',
       openBreathingTimer: 'Start 4–6 Timer',
       open4x4Timer: 'Start 4×4 Timer',
-      openFmdGuide: 'Open DIY FMD Guide',
+      openFmdGuide: 'Open FMD Guide',
       whyButton: 'Why?',
       hideWhyButton: 'Hide',
       whyMechanismLabel: 'What it does in the body',
@@ -876,10 +1041,76 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         legumes_grains: 'Legumes & grains',
         spices_aromatics: 'Spices & aromatics',
       },
-      previousWeekAria: 'Previous week',
-      nextWeekAria: 'Next week',
-      decreaseAria: 'Decrease',
-      increaseAria: 'Increase',
+    },
+    meals: {
+      title: 'Meals, Glycemia & Supplements',
+      subtitle: 'Food sequencing, 10-min post-meal walk timer, 7-day menu, grocery list, and supplement filter.',
+      tabMenu: 'Glycemia & Menu',
+      tabSupplements: 'Supplements',
+      glycemicTitle: '5 Glycemic Control Levers',
+      glycemicSubtitle: 'Follow the simple order: Fiber → Protein & Fats → Carbohydrates.',
+      walkTimerTitle: '10-Min Post-Meal Walk Timer',
+      walkTimerDesc: 'Start after meals; screen stays awake with a gentle audio cue at 00:00.',
+      walkTimerStart: 'Start 10:00',
+      walkTimerPause: 'Pause',
+      walkTimerReset: 'Reset',
+      walkTimerDone: '10 minutes complete!',
+      walkTimerMarkToday: 'Auto-check in "Today"',
+      principlesTitle: 'Nutrition principles & leucine threshold',
+      menuTitle: 'Anti-inflammatory 7-day sample menu',
+      breakfastLabel: 'Breakfast (savory)',
+      lunchLabel: 'Lunch',
+      dinnerLabel: 'Dinner (light)',
+      groceryTitle: 'Weekly grocery checklist',
+      groceryCategories: {
+        proteins: 'Proteins',
+        legumes_plants: 'Legumes & whole grains',
+        veggies_greens: 'Vegetables & greens',
+        healthy_fats: 'Healthy fats & nuts',
+      },
+      checkedCount: 'checked',
+    },
+    fmd: {
+      title: 'DIY FMD — 5-Day Reset',
+      subtitle: 'Low-protein plant-based protocol (~1,100 kcal D1, ~725–780 kcal D2–5) + Days 6–10 refeeding.',
+      gateTitle: 'Mandatory FMD Exclusion Screening',
+      gateSubtitle:
+        'Confirm none of the contraindications below apply before starting. Screening answers are NEVER saved to storage.',
+      gateQuestion: 'Do any of the following apply to you right now?',
+      gateBlockedWarning:
+        'FMD is contraindicated under the selected condition without direct medical supervision. Do not start the cycle without physician approval.',
+      gateConfirmCheckbox:
+        'I confirm I read the exclusions, understand this tool is strictly educational, and none of the contraindications apply to me.',
+      gateStartButton: 'Confirm & Start Day 1',
+      gateCancelButton: 'Cancel',
+      gatePrivacyNote: 'Privacy: screening selections stay strictly in temporary memory and are never persisted.',
+      days7To10Title: 'Refeeding & Regeneration Guide (Days 7–10)',
+    },
+    training: {
+      title: 'Training & Timers',
+      subtitle: '60–85% 1RM / 40% 1RM + Zone 2 + 4×4 plan, session logger with automatic tonnage, and offline timers.',
+      tabPlan: 'Plan & HR',
+      tabLogger: 'Session Log',
+      tabTimers: 'Timers',
+      weeklyTotalsTitle: 'Current week totals',
+      sessionsLabel: 'Sessions',
+      tonnageLabel: 'Total tonnage',
+      zone2Label: 'Zone 2 minutes',
+      newSessionTitle: 'Log workout session',
+      templateLabel: 'Editable template',
+      repeatLastButton: 'Repeat last session',
+      sessionDateLabel: 'Session date',
+      zone2MinutesLabel: 'Zone 2 Cardio minutes',
+      exerciseCol: 'Exercise',
+      setsCol: 'Sets',
+      repsCol: 'Reps',
+      weightCol: 'Kg',
+      addExerciseButton: 'Add exercise',
+      newExercisePlaceholder: 'Exercise name (e.g. Pull-ups, Split squat)...',
+      sessionTonnagePreview: 'Estimated session tonnage',
+      saveSessionButton: 'Save session',
+      historyTitle: 'Saved sessions history',
+      noSessions: 'No workout sessions logged yet. Pick a template above and save your first session.',
     },
     labs: {
       newPanelTitle: 'Enter lab values',
@@ -892,30 +1123,35 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
       cancelEdit: 'Cancel edit',
       clearForm: 'Clear',
       loadSample: 'Load sample panel',
-      sampleLoadedNotice: 'Sample preview (not saved): explore 3-zone bars, HOMA-IR, TG/HDL, and protocol links.',
-      jumpToDecoding: 'View live decoding',
-      liveDecoding: 'Live decoding (100% offline)',
-      emptyDecoding: 'Enter at least one value above or load the sample panel to see optimal vs. lab standard zones.',
-      invalidValueHint: 'Enter a valid positive number (> 0).',
+      sampleLoadedNotice: 'Sample preview (not saved): visual 3-zone informational bars, HOMA-IR, TG/HDL, and NLR.',
+      jumpToDecoding: 'View live references',
+      liveDecoding: 'Live informational references (100% offline)',
+      emptyDecoding: 'Enter at least one value above or load the sample panel to view informational reference ranges.',
       derivedTag: 'Auto-calculated',
       oneTimeTag: 'Once-in-a-lifetime test',
       sexNoteTag: 'Biological sex context',
-      optimalRangeLabel: 'Optimal',
-      standardRangeLabel: 'Standard',
-      leversLabel: 'Related educational levers in app:',
+      optimalRangeLabel: 'Informational target',
+      standardRangeLabel: 'Lab standard',
+      leversLabel: 'Related educational levers:',
       trendTitle: 'Biomarker Trends (over time)',
-      trendSubtitle: 'Shaded green band shows the preventive optimal range.',
-      trendOptimalBand: 'Optimal zone',
+      trendSubtitle: 'Shaded green band shows the informational reference range.',
+      trendOptimalBand: 'Reference zone',
       historyTitle: 'Saved lab panels',
       noHistory: 'No saved lab panels yet. All data stays exclusively on this device.',
       previousDelta: 'Vs. previous',
-      summaryOptimal: 'Optimal',
+      summaryOptimal: 'In target',
       summaryStandard: 'Standard',
-      summaryOutOfRange: 'Attention',
+      summaryOutOfRange: 'Outside ref.',
       deleteConfirmInline: 'Delete?',
       editAction: 'Edit',
       printAction: 'Print / PDF',
       printCompareAction: 'Compare PDF',
+      socialTitle: 'Social Health — Daily Interactions',
+      socialSubtitle: 'Face-to-face micro-interactions calm the HPA stress axis and lower chronic inflammation.',
+      socialTodayLabel: 'Real interactions today',
+      socialWeekTotalLabel: 'Last 7 days total',
+      socialHint: 'Meaningful in-person or voice conversation with family, a friend, colleague, or neighbor.',
+      scienceDrawerTitle: 'Why & Science — The 6 Protocols & Fasting Comparison',
       orderChecklist: {
         title: 'Lab Reception Order Checklist',
         subtitle: 'Pick a preset and show the clean list at the clinic desk — no spelling out biomarker names.',
@@ -943,13 +1179,13 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         avg7dTitle: '7-day rolling average',
         avg7dReadings: 'readings',
         noBpLogs: 'No readings yet. Measure morning/evening after sitting quietly for 5 minutes.',
-        bpOptimalHint: 'ESC/AHA preventive target: < 120 / 80 mmHg. Latest resting HR auto-feeds the Heart Rate Zone calculator.',
+        bpOptimalHint: 'ESC/AHA informational reference: < 120 / 80 mmHg. Latest resting HR auto-feeds Heart Rate Zones.',
         waistLabel: 'Waist (cm, at navel level)',
         heightLabel: 'Height (cm)',
         targetWeightLabel: 'Target weight (kg, for protein)',
         profileSavedHint: 'Entered measurements are automatically saved locally to your profile.',
         whtrRatioLabel: 'Waist-to-Height Ratio (WHtR)',
-        whtrMaxWaistLabel: 'Optimal waist (< 0.50)',
+        whtrMaxWaistLabel: 'Target waist (< 0.50)',
         whtrHint: 'WHtR < 0.50 (waist under half your height) predicts visceral fat risk more accurately than BMI.',
         nutritionTitle: 'Daily baseline targets (no calorie counting)',
         proteinTargetLabel: 'Daily protein (1.6–2.0 g/kg)',
@@ -965,9 +1201,9 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         currentCol: 'Current',
         deltaCol: 'Delta',
         valueCol: 'Value',
-        optimalCol: 'Optimal target',
+        optimalCol: 'Informational target',
         standardCol: 'Lab standard',
-        statusCol: 'Zone',
+        statusCol: 'Reference',
       },
     },
     supplements: {
@@ -976,7 +1212,6 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
       timingTab: 'Daily Timing',
       timingIntro: 'When to take Tier 1 supplements for optimal absorption and zero interactions.',
       searchPlaceholder: 'Search supplement (e.g. omega, creatine, magnesium, NMN)...',
-      clearSearchAria: 'Clear search',
       noResults: 'No supplements match your current search.',
       dosageLabel: 'Typical dosage',
       preferredLabel: 'Preferred form',
@@ -984,8 +1219,6 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
       evidenceLabel: 'Evidence',
       shelfEconomicsTitle: 'Real monthly shelf cost (optional)',
       bottlePriceLabel: 'Bottle price',
-      bottlePriceExampleOmega3: 'e.g. 90',
-      bottlePriceExampleMag: 'e.g. 60',
       capsulesPerBottleLabel: 'Capsules / bottle',
       daysPerBottleLabel: 'Bottle lasts',
       monthlyCostLabel: 'Real cost / 30 days (target dose)',
@@ -1035,7 +1268,7 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
       overview: {
         principleTitle: 'The Protocol 0 Rule: 90% impact, under 5% cost',
         principleBody:
-          'We selected only the 6 protocols backed by robust human clinical evidence acting on complementary biological levers (sleep, muscle/mitochondria/VO2 max, microbiome, autophagy, thermal stress, and vagus nerve). Labs and Tier 1 supplements simply verify and support this base.',
+          'We selected only the 6 protocols backed by robust human clinical evidence acting on complementary biological levers (sleep, muscle/mitochondria/VO2 max, microbiome, autophagy, thermal stress, vagus nerve & social health).',
         pillarsHeading: 'The 6 foundational protocols',
         whatItIsLabel: 'What it is',
         whatItDoesLabel: 'What it does in the body',
@@ -1043,9 +1276,8 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         replacesHypeLabel: 'Expensive biohacking it replaces',
         howToApplyLabel: 'How to apply',
         precautionsLabel: 'Precautions',
-        openFmdButton: 'Open DIY FMD Guide',
-        openRoutineButton: 'Open Weekly Routine',
-        openNutritionButton: 'Open Daily Nutrition Guide',
+        openFmdButton: 'Open FMD tab',
+        openRoutineButton: 'Open Training tab',
         openTimersButton: 'Open Timers',
         fastingCompareTitle: 'Fasting Comparison: TRE (16:8) vs. ADF vs. FMD',
         fastingCompareSubtitle:
@@ -1058,13 +1290,11 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
       },
       activeFmd: {
         title: 'Active FMD Mode (6-Day Tracker)',
-        idleDescription: 'Start an active cycle to check off daily meals, hydration (2.5–3 L), and electrolytes. Completing Day 6 automatically marks the quarterly FMD anchor in your Plan.',
-        startButton: 'Start FMD cycle (Day 1 today)',
+        idleDescription: 'Start an active cycle after completing the mandatory exclusion screening. Track daily meals, hydration (2.5–3 L), and electrolytes.',
+        startButton: 'Check exclusions & start FMD',
         dayLabel: 'Day',
-        dayShortPrefix: 'D',
         startedOn: 'Started on',
-        completedBadge: 'Cycle completed & logged in Plan',
-        expiredBadge: 'Elapsed (> 7 days)',
+        completedBadge: 'Cycle completed & logged',
         completeAndLogButton: 'Finish Day 6 & log in Plan',
         resetButton: 'Stop / Reset',
         tasks: {
@@ -1091,29 +1321,11 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         norwegianLabel: 'Norwegian 4×4 (85–95%)',
         norwegianHint: 'Hard sustained effort for 4-minute intervals.',
       },
-      nutrition: {
-        introTitle: 'Daily Nutrition (Zero Calorie Counting)',
-        personalTargetsTitle: 'Your daily targets (from saved target weight)',
-        proteinLabel: 'Protein',
-        fiberLabel: 'Fiber',
-        waterLabel: 'Water',
-        plateTitle: 'The Protocol 0 Plate Formula',
-        templatesTitle: '10-Minute Modular Meal Templates',
-        templatesSubtitle: 'Combine whole ingredients to hit 30–40 g protein and 5–8 plant points per meal.',
-        filterAll: 'All',
-        filterMorning: 'Morning',
-        filterMain: 'Lunch / Dinner',
-        filterQuick: 'Quick',
-        proteinTag: 'protein',
-        plantsTag: 'plants',
-        pantryTitle: 'Always Keep on Hand (Pantry & Fridge)',
-        avoidTitle: 'Limit or Avoid Daily',
-      },
       fmdIntroTitle: 'What DIY FMD is and why it works',
       fmdPrintButton: 'Fridge Sheet (Print / PDF)',
       fmdPrintTitle: 'Protocol 0 — DIY FMD Kitchen Sheet (5 Days + Transition)',
       fmdPrintSubtitle: 'Ingredients weighed raw · Add extra-virgin olive oil raw onto the plate',
-      fmdTimelineTitle: 'What happens in your body over 6 days',
+      fmdTimelineTitle: 'What happens in your body over 6–10 days',
       fmdContraindicationsTitle: 'Contraindications & safety precautions',
       fmdMenuTitle: 'Daily menu (weighed raw)',
       fmdSoupsTitle: '3 cream soup variations',
@@ -1128,14 +1340,13 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         pantry: 'Pantry & canned goods',
         beverages_spices: 'Beverages & spices',
       },
-      routineWhyTitle: 'Why we combine the Movement Triad (Strength + Zone 2 + 4×4)',
+      routineWhyTitle: 'Why we combine the Movement Triad (60–85% 1RM, 40% 1RM, Zone 2, 4×4)',
       routineThermalTitle: 'Heat & Cold timing logic',
       strengthHeader: 'Strength',
       cardioHeader: 'Cardio & Movement',
       trainingHeader: 'Training',
       thermalHeader: 'Heat / Cold',
       antiSabotageTitle: '3 anti-sabotage rules',
-      busyWeekSummary: '2× Full Body · 1× 4×4 · Sleep anchors',
       checkedCount: 'checked',
       timers: {
         intro: 'Drift-free offline timers (wall-clock accurate) with local Web Audio chimes and Wake Lock.',
@@ -1148,11 +1359,15 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         skipPhase: 'Skip phase',
         completed: 'Session complete!',
         breathingShort: '4–6 Breath',
+        nsdrShort: 'NSDR',
         norwegianShort: '4×4 VO2',
         coldShort: 'Cold',
         saunaShort: 'Sauna',
         breathingTitle: 'Slow 4–6 Breathing (Vagal Tone)',
         breathingDesc: '4s slow nasal inhale · 6s extended exhale (~6 breaths/min).',
+        nsdrTitle: 'NSDR — Non-Sleep Deep Rest',
+        nsdrDesc: '10–20 minutes of eyes-closed relaxation to quiet sympathetic drive and restore focus.',
+        nsdrTip: 'Lie back comfortably, unclench jaw and shoulders, and slowly body-scan from feet to forehead with long exhales.',
         inhale: 'Inhale (nasal)',
         exhale: 'Exhale slowly',
         ready: 'Ready',
@@ -1162,7 +1377,7 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
         norwegianDesc: '3m warm-up → 4 rounds × (4:00 at 85–95% HR + 3:00 easy walk) → 2m cool-down.',
         roundLabel: 'Round',
         coldTitle: 'Controlled Cold Exposure (Cold Shower)',
-        coldDesc: 'Weekly target ~11 min cumulative (2–3 min in the morning, separated from strength training).',
+        coldDesc: 'Progression 1 → 2 → 3 min in the morning (~11 min/wk total, separated from strength training).',
         coldTip: 'Keep exhales long and steady during the first 30s; avoid immediately post-lifting.',
         saunaTitle: 'Heat Stress — Sauna / Hot Bath',
         saunaDesc: 'Finnish protocol: 15–20 min at 80–100°C (3–4×/wk) or ~40°C hot bath.',
@@ -1182,34 +1397,32 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
       },
     },
     settings: {
-      closeAria: 'Close',
       themeSystem: 'System',
       themeLight: 'Light',
       themeDark: 'OLED Dark',
       unitConventional: 'Conventional (mg/dL)',
       unitSi: 'SI (mmol/L)',
-      pwaInstallTitle: 'Install as an offline phone app',
+      pwaInstallTitle: 'Install as an offline PWA (iOS & Android)',
       pwaInstallButton: 'Install app now',
-      pwaIosStep: 'iPhone (Safari): tap the Share button (square with up arrow) → "Add to Home Screen".',
+      pwaIosStep: 'iPhone (Safari): tap Share (square with up arrow) → "Add to Home Screen".',
       pwaAndroidStep: 'Android (Chrome): open menu (⋮) → "Install app" / "Add to Home screen".',
+      pwaNotificationsIosNote:
+        'iOS Notifications & Alarms: because this app runs 100% offline with zero servers, use the .ics export in the "Today" tab — opening it on iPhone adds native daily alarms to Apple Calendar that fire reliably offline.',
       localStatsTitle: 'Local storage overview (IndexedDB)',
       statPanels: 'lab panels',
       statBp: 'BP readings',
-      statWeeks: 'weeks',
+      statDays: 'days logged',
+      statWorkouts: 'workouts',
       lastBackupLabel: 'Last backup:',
       lastBackupNever: 'not exported yet',
       backupDescription:
         'All your data stays exclusively in this browser. Export plain JSON or password-encrypted (AES-256-GCM) for safe cloud/email storage.',
       exportEncryptedButton: 'Encrypted Backup (AES-256)',
-      encryptPasswordLabel: 'Encryption password (min. 8 characters)',
+      encryptPasswordLabel: 'Encryption password (min. 6 characters)',
       encryptPasswordPlaceholder: 'Enter a strong password...',
-      encryptConfirmLabel: 'Confirm password',
-      encryptConfirmPlaceholder: 'Repeat password...',
-      encryptPasswordMin: 'Password must be at least 8 characters.',
-      encryptPasswordMismatch: 'Passwords do not match.',
+      encryptPasswordMin: 'Password must be at least 6 characters.',
       confirmEncryptedExport: 'Encrypt & Download',
       encryptedExportDone: 'Encrypted backup downloaded (.p0enc.json). Keep your password safe.',
-      exportError: 'Export failed. Check browser storage permissions.',
       decryptPromptTitle: 'Encrypted backup detected — enter password to unlock',
       decryptPasswordPlaceholder: 'Backup password...',
       decryptButton: 'Unlock',
@@ -1221,7 +1434,6 @@ export const WEB_UI_COPY: Record<Locale, WebUiCopy> = {
       importError: 'Invalid file. Make sure it is a valid Protocol 0 backup.',
       wipeConfirm2: 'Confirm permanent deletion (irreversible without backup)',
       wipeDone: 'All local data has been wiped.',
-      wipeError: 'Failed to wipe local data. Try again or clear site data in your browser.',
       manifestTitle: 'Manifesto & Scientific Sources',
       manifestBody:
         'Protocol 0 delivers ~90% of evidence-based longevity and anti-inflammatory benefits at under 5% of commercial biohacking costs. Free, open-source, zero ads, zero tracking.',

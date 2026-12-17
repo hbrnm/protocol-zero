@@ -17,7 +17,7 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useBloodPressureLogs } from '@/db/hooks';
 import { WEB_UI_COPY } from '@/lib/uiCopy';
-import { cn, getTodayDateString, parseDecimalInput } from '@/lib/utils';
+import { cn, getTodayDateString } from '@/lib/utils';
 
 interface VitalsSectionProps {
   locale: Locale;
@@ -52,47 +52,28 @@ export function VitalsSection({ locale, profile, onUpdateProfile }: VitalsSectio
   );
 
   useEffect(() => {
-    const localWaist = parseDecimalInput(waistCm);
-    if (profile.waistCm === undefined) {
-      if (waistCm !== '' && Number.isFinite(localWaist)) setWaistCm('');
-    } else if (localWaist !== profile.waistCm) {
-      setWaistCm(String(profile.waistCm));
-    }
-  }, [profile.waistCm]);
-
-  useEffect(() => {
-    const localHeight = parseDecimalInput(heightCm);
-    if (profile.heightCm === undefined) {
-      if (heightCm !== '' && Number.isFinite(localHeight)) setHeightCm('');
-    } else if (localHeight !== profile.heightCm) {
-      setHeightCm(String(profile.heightCm));
-    }
-  }, [profile.heightCm]);
-
-  useEffect(() => {
-    const localWeight = parseDecimalInput(targetWeightKg);
-    if (profile.targetWeightKg === undefined) {
-      if (targetWeightKg !== '' && Number.isFinite(localWeight)) setTargetWeightKg('');
-    } else if (localWeight !== profile.targetWeightKg) {
+    if (profile.waistCm !== undefined && waistCm === '') setWaistCm(String(profile.waistCm));
+    if (profile.heightCm !== undefined && heightCm === '') setHeightCm(String(profile.heightCm));
+    if (profile.targetWeightKg !== undefined && targetWeightKg === '') {
       setTargetWeightKg(String(profile.targetWeightKg));
     }
-  }, [profile.targetWeightKg]);
+  }, [profile.waistCm, profile.heightCm, profile.targetWeightKg]);
 
   const bpSummary = useMemo(() => summarizeBloodPressureLogs(logs, 7), [logs]);
 
   const parsedBp = useMemo(() => {
-    const sys = parseDecimalInput(systolic);
-    const dia = parseDecimalInput(diastolic);
+    const sys = Number(systolic);
+    const dia = Number(diastolic);
     return evaluateBloodPressure(sys, dia);
   }, [systolic, diastolic]);
 
   const whtrResult = useMemo(
-    () => calculateWhtr(parseDecimalInput(waistCm), parseDecimalInput(heightCm)),
+    () => calculateWhtr(Number(waistCm), Number(heightCm)),
     [waistCm, heightCm],
   );
 
   const nutritionResult = useMemo(
-    () => calculateDailyNutritionTargets(parseDecimalInput(targetWeightKg)),
+    () => calculateDailyNutritionTargets(Number(targetWeightKg)),
     [targetWeightKg],
   );
 
@@ -112,7 +93,7 @@ export function VitalsSection({ locale, profile, onUpdateProfile }: VitalsSectio
       void onUpdateProfile({ [field]: undefined });
       return;
     }
-    const n = parseDecimalInput(raw);
+    const n = Number(raw.replace(',', '.'));
     if (Number.isFinite(n) && n >= min && n <= max) {
       void onUpdateProfile({ [field]: Math.round(n * 10) / 10 });
     }
@@ -120,7 +101,7 @@ export function VitalsSection({ locale, profile, onUpdateProfile }: VitalsSectio
 
   const handleAddBp = async () => {
     if (!parsedBp) return;
-    const parsedRhr = restingHr.trim() ? parseDecimalInput(restingHr) : undefined;
+    const parsedRhr = restingHr.trim() ? Number(restingHr) : undefined;
     const validRhr =
       parsedRhr !== undefined && Number.isFinite(parsedRhr) && parsedRhr >= 30 && parsedRhr <= 200
         ? Math.round(parsedRhr)

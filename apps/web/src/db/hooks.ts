@@ -1,68 +1,103 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   DEFAULT_USER_PREFERENCES,
-  getAnchorMaxCountById,
   type ActiveFmdCycle,
   type BloodPressureLog,
+  type DailyLogEntry,
   type FmdChecklistItem,
+  type GroceryChecklistItem,
   type LabPanelEntry,
   type UserPreferences,
   type WeeklyAnchorLog,
+  type WorkoutSession,
 } from '@protocol0/core';
 import { getIsoWeekString, getTodayDateString } from '@/lib/utils';
-import { db, ensureDefaultPreferences, requestPersistentStorage } from './database';
+import { db, ensureDefaultPreferences } from './database';
 
 export function usePreferences(): {
   preferences: UserPreferences;
   isLoading: boolean;
-  storageError: boolean;
   updatePreferences: (patch: Partial<Omit<UserPreferences, 'id'>>) => Promise<void>;
 } {
-  const [storageError, setStorageError] = useState(false);
-
   useEffect(() => {
-    let active = true;
-    ensureDefaultPreferences()
-      .then(() => {
-        if (active) setStorageError(false);
-        void requestPersistentStorage();
-      })
-      .catch(() => {
-        if (active) setStorageError(true);
-      });
-    return () => {
-      active = false;
-    };
+    void ensureDefaultPreferences();
   }, []);
 
-  const record = useLiveQuery(
-    async () => {
-      try {
-        return (await db.preferences.get('singleton')) ?? DEFAULT_USER_PREFERENCES;
-      } catch {
-        setStorageError(true);
-        return DEFAULT_USER_PREFERENCES;
-      }
-    },
-    [],
-  );
+  const record = useLiveQuery(() => db.preferences.get('singleton'), []);
 
   const updatePreferences = async (patch: Partial<Omit<UserPreferences, 'id'>>) => {
-    try {
-      const current = (await db.preferences.get('singleton')) ?? DEFAULT_USER_PREFERENCES;
-      await db.preferences.put({ ...current, ...patch, id: 'singleton' });
-      void requestPersistentStorage();
-    } catch {
-      setStorageError(true);
-    }
+    const current = (await db.preferences.get('singleton')) ?? DEFAULT_USER_PREFERENCES;
+    await db.preferences.put({ ...current, ...patch, id: 'singleton' });
   };
 
   return {
     preferences: record ?? DEFAULT_USER_PREFERENCES,
-    isLoading: record === undefined && !storageError,
-    storageError,
+    isLoading: record === undefined,
     updatePreferences,
+  };
+}
+
+export function useDailyLogs(): {
+  logs: DailyLogEntry[];
+  isLoading: boolean;
+  getOrDefaultEntry: (date: string) => DailyLogEntry;
+  upsertDailyLog: (
+    date: string,
+    patch: Partial<Omit<DailyLogEntry, 'date' | 'updatedAt'>>,
+  ) => Promise<void>;
+} {
+  const logs = useLiveQuery(
+    async () => {
+      const items = await db.dailyLogs.toArray();
+      return items.sort((a, b) => b.date.localeCompare(a.date));
+    },
+    [],
+  );
+
+  const resolved = logs ?? [];
+
+  const getOrDefaultEntry = (date: string): DailyLogEntry => {
+    const found = resolved.find((l) => l.date === date);
+    if (found) return found;
+    return {
+      date,
+      morningLight: false,
+      screensOff: false,
+      postMealWalk: false,
+      nsdr: false,
+      socialInteractions: 0,
+      updatedAt: new Date().toISOString(),
+    };
+  };
+
+  const upsertDailyLog = async (
+    date: string,
+    patch: Partial<Omit<DailyLogEntry, 'date' | 'updatedAt'>>,
+  ) => {
+    const existing = await db.dailyLogs.get(date);
+    const base: DailyLogEntry = existing ?? {
+      date,
+      morningLight: false,
+      screensOff: false,
+      postMealWalk: false,
+      nsdr: false,
+      socialInteractions: 0,
+      updatedAt: new Date().toISOString(),
+    };
+    await db.dailyLogs.put({
+      ...base,
+      ...patch,
+      date,
+      updatedAt: new Date().toISOString(),
+    });
+  };
+
+  return {
+    logs: resolved,
+    isLoading: logs === undefined,
+    getOrDefaultEntry,
+    upsertDailyLog,
   };
 }
 
@@ -81,8 +116,7 @@ export function useWeeklyLogs(isoWeek: string): {
   const setAnchorCount = async (anchorId: string, completedCount: number, targetCount: number) => {
     const id = `${isoWeek}_${anchorId}`;
     const existing = await db.weeklyLogs.get(id);
-    const maxCount = getAnchorMaxCountById(anchorId, targetCount);
-    const clamped = Math.max(0, Math.min(completedCount, maxCount));
+    const clamped = Math.max(0, Math.min(completedCount, targetCount * 2));
     await db.weeklyLogs.put({
       id,
       isoWeek,
@@ -133,6 +167,38 @@ export function useWeeklyLogs(isoWeek: string): {
     setAnchorCount,
     toggleAnchorItem,
     clearAnchorItems,
+  };
+}
+
+export function useWorkoutSessions(): {
+  sessions: WorkoutSession[];
+  isLoading: boolean;
+  addSession: (session: WorkoutSession) => Promise<void>;
+  deleteSession: (id: string) => Promise<void>;
+} {
+  const sessions = useLiveQuery(
+    async () => {
+      const items = await db.workoutSessions.toArray();
+      return items.sort(
+        (a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt),
+      );
+    },
+    [],
+  );
+
+  const addSession = async (session: WorkoutSession) => {
+    await db.workoutSessions.put(session);
+  };
+
+  const deleteSession = async (id: string) => {
+    await db.workoutSessions.delete(id);
+  };
+
+  return {
+    sessions: sessions ?? [],
+    isLoading: sessions === undefined,
+    addSession,
+    deleteSession,
   };
 }
 
@@ -204,6 +270,42 @@ export function useFmdChecklist(): {
   };
 }
 
+export function useGroceryChecklist(): {
+  itemsMap: Map<string, GroceryChecklistItem>;
+  isLoading: boolean;
+  toggleItem: (itemId: string) => Promise<void>;
+  resetChecklist: () => Promise<void>;
+} {
+  const items = useLiveQuery(() => db.groceryChecklist.toArray(), []);
+
+  const itemsMap = new Map<string, GroceryChecklistItem>();
+  if (items) {
+    for (const item of items) {
+      itemsMap.set(item.itemId, item);
+    }
+  }
+
+  const toggleItem = async (itemId: string) => {
+    const existing = await db.groceryChecklist.get(itemId);
+    await db.groceryChecklist.put({
+      itemId,
+      checked: existing ? !existing.checked : true,
+      updatedAt: new Date().toISOString(),
+    });
+  };
+
+  const resetChecklist = async () => {
+    await db.groceryChecklist.clear();
+  };
+
+  return {
+    itemsMap,
+    isLoading: items === undefined,
+    toggleItem,
+    resetChecklist,
+  };
+}
+
 export function useBloodPressureLogs(): {
   logs: BloodPressureLog[];
   latestRestingHr: number | null;
@@ -252,12 +354,14 @@ export function useActiveFmdCycle(): {
   const record = useLiveQuery(() => db.fmdCycle.get('active'), []);
 
   const startCycle = async (startDate: string = getTodayDateString()) => {
+    const now = new Date().toISOString();
     await db.fmdCycle.put({
       id: 'active',
       startDate,
       checkedByDay: {},
+      eligibilityConfirmedAt: now,
       completedAt: null,
-      updatedAt: new Date().toISOString(),
+      updatedAt: now,
     });
   };
 
